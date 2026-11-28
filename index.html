@@ -3,388 +3,425 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DST First-Year Cheat Sheet</title>
-  <meta name="description" content="A beginner's first-year survival checklist for Don't Starve Together, season by season.">
-  <meta name="theme-color" content="#121618">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>DST First-Year Almanac</title>
+  <meta name="description" content="A season-by-season almanac for your first year in Don't Starve Together: moon phases, what's coming, and what to prepare.">
+  <meta name="theme-color" content="#151b2b">
+  <link rel="preload" href="fonts/alegreya-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/alegreya-sc-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="tracker" aria-label="Day tracker">
-        <div class="tracker-row">
-          <button class="step" type="button" data-step="-1" aria-label="Previous day">−</button>
-          <label class="day-field">
-            <span>Day</span>
-            <input id="day" type="number" min="1" max="999" value="1" inputmode="numeric">
-          </label>
-          <button class="step" type="button" data-step="1" aria-label="Next day">+</button>
-        </div>
-        <a id="season-now" class="season-now" href="#autumn"></a>
-        <ul id="upcoming" class="upcoming"></ul>
-      </div>
+  <!-- One drawn icon set: 24px grid, 1.6 stroke, round caps -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-autumn" viewBox="0 0 24 24"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14Z"/><path d="M5 19l8.5-8.5"/></symbol>
+    <symbol id="i-winter" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></symbol>
+    <symbol id="i-spring" viewBox="0 0 24 24"><path d="M7.5 14h9.3a3.6 3.6 0 0 0 .4-7.2A5.2 5.2 0 0 0 7.3 8.2 2.9 2.9 0 0 0 7.5 14Z"/><path d="m9 17-1 2.5M13 17l-1 2.5M17 17l-1 2.5"/></symbol>
+    <symbol id="i-summer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
+    <symbol id="i-bear" viewBox="0 0 24 24"><path d="M12 11.5c-3 0-5.5 3-5.5 5.2 0 1.6 1.2 2.3 2.6 2.3 1.2 0 1.8-.6 2.9-.6s1.7.6 2.9.6c1.4 0 2.6-.7 2.6-2.3 0-2.2-2.5-5.2-5.5-5.2Z"/><circle cx="6" cy="9.5" r="1.7"/><circle cx="9.6" cy="5.8" r="1.7"/><circle cx="14.4" cy="5.8" r="1.7"/><circle cx="18" cy="9.5" r="1.7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21.5 20h-19Z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+    <symbol id="i-tip" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/></symbol>
+    <symbol id="i-boss" viewBox="0 0 24 24"><path d="M12 3.5a7 7 0 0 0-7 7c0 2.4 1.2 4 2.5 5V19h9v-3.5c1.3-1 2.5-2.6 2.5-5a7 7 0 0 0-7-7Z"/><circle cx="9.3" cy="11.2" r="1.3"/><circle cx="14.7" cy="11.2" r="1.3"/><path d="M10.5 19v-2M13.5 19v-2"/></symbol>
+    <symbol id="i-health" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></symbol>
+    <symbol id="i-hunger" viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0Z"/><path d="M8.5 8c0-1.2 1.2-1.6 1.2-3M12.5 8c0-1.2 1.2-1.6 1.2-3"/></symbol>
+    <symbol id="i-sanity" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+  </svg>
 
-      <nav class="nav" aria-label="Sections">
-        <a href="#setup">⚙️ Setup</a>
-        <a href="#meters">💀 The 3 Meters</a>
-        <a href="#timeline">📅 Timeline</a>
-        <a href="#autumn" data-season="autumn">🍂 Autumn</a>
-        <a href="#recipes">🍲 Recipes</a>
-        <a href="#farming">🌱 Farming</a>
-        <a href="#winter" data-season="winter">❄️ Winter</a>
-        <a href="#spring" data-season="spring">🌧️ Spring</a>
-        <a href="#summer" data-season="summer">☀️ Summer</a>
-        <a href="#autumn2" data-season="autumn2">🐻 Autumn 2</a>
+  <header class="mast">
+    <div class="mast-in">
+      <h1 class="title"><a href="#top">First-Year Almanac</a> <span>Don't Starve Together</span></h1>
+
+      <nav class="chapter-nav" aria-label="Chapters">
+        <a href="#autumn" data-season="autumn"><svg class="ico"><use href="#i-autumn"/></svg>Autumn</a>
+        <a href="#winter" data-season="winter"><svg class="ico"><use href="#i-winter"/></svg>Winter</a>
+        <a href="#spring" data-season="spring"><svg class="ico"><use href="#i-spring"/></svg>Spring</a>
+        <a href="#summer" data-season="summer"><svg class="ico"><use href="#i-summer"/></svg>Summer</a>
+        <a href="#autumn2" data-season="autumn2"><svg class="ico"><use href="#i-bear"/></svg>Autumn II</a>
+        <span class="nav-rule" aria-hidden="true"></span>
+        <a href="#basics">Basics</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#farming">Farming</a>
       </nav>
 
-      <button id="reset" class="reset" type="button">Reset all checkboxes</button>
-    </aside>
+      <div class="day-ctl">
+        <button class="step" type="button" data-step="-1" aria-label="Previous day"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <label class="day-field">Day <input id="day" type="number" min="1" max="999" value="1" inputmode="numeric"></label>
+        <button class="step" type="button" data-step="1" aria-label="Next day"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <output id="season-now" class="season-now" for="day"></output>
+      </div>
+    </div>
+  </header>
 
-    <main>
-      <header class="hero">
-        <p class="kicker">Don't Starve Together</p>
-        <h1>First-Year Cheat Sheet</h1>
-        <p class="lede">A season-by-season plan for your first year. Your ticks are saved in this browser.</p>
-      </header>
+  <main id="top">
+    <section class="strip-wrap" aria-label="Days around today">
+      <div class="strip-viewport">
+        <ol id="strip" class="strip"></ol>
+      </div>
+      <p class="strip-caption">Moon phase above each day. Hatched days are boss nights. Pick a day to make it today.</p>
+    </section>
 
-      <!-- SETUP -->
-      <section id="setup">
-        <h2 class="section-head">⚙️ Setup</h2>
-        <div class="card">
-          <ul class="notes">
-            <li><strong>World:</strong> Survival playstyle, with <strong>caves enabled</strong></li>
-            <li><strong>Mods (optional):</strong> Geometric Placement (neat building) and Craft Pot (shows crock pot recipes)</li>
-            <li><strong>Easiest characters:</strong> Wendy or Willow, because both come with a bodyguard. Everything here works for any character.</li>
-          </ul>
-        </div>
-      </section>
+    <div class="spread">
+      <aside class="margin" aria-label="Coming up">
+        <h2 class="margin-head">Coming up</h2>
+        <ul id="upcoming" class="upcoming"></ul>
 
-      <!-- METERS -->
-      <section id="meters">
-        <h2 class="section-head">💀 The 3 Meters</h2>
-        <div class="meters">
-          <div class="card meter">
-            <h3>❤️ Health</h3>
-            <p>At 0 you die</p>
+        <h2 class="margin-head">Before you leave base</h2>
+        <ul class="leave">
+          <li>Light</li>
+          <li>Armour and weapon</li>
+          <li>Food</li>
+        </ul>
+
+        <h2 class="margin-head">If you fall behind</h2>
+        <p class="margin-note">What keeps you alive in winter: a <strong>thermal stone, armour and some pierogi</strong>.</p>
+
+        <button id="reset" class="reset" type="button">Untick everything</button>
+      </aside>
+
+      <div class="chapters">
+        <!-- AUTUMN -->
+        <details class="chapter" id="autumn" data-season="autumn" data-start="1">
+          <summary>
+            <svg class="ico ch-ico"><use href="#i-autumn"/></svg>
+            <h2 class="ch-name">Autumn</h2>
+            <span class="ch-days">Days 1–20</span>
+            <span class="ch-danger">No real danger. Gather and build everything.</span>
+            <svg class="ico chev"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="ch-body">
+            <div class="block">
+              <h3>Days 1–2: Starter biome <small>bright green grass</small></h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span>40 twigs, 40 grass, 3+ flint. <strong>Keep 40 twigs and 40 grass on you all year.</strong></span></label></li>
+                <li><label><input type="checkbox"><span>Pick berries and carrots, and collect seeds that birds drop</span></label></li>
+                <li><label><input type="checkbox"><span>Craft an <strong>axe</strong>, a <strong>pickaxe</strong> and a <strong>torch</strong></span></label></li>
+                <li><label><input type="checkbox"><span>20 logs</span></label></li>
+              </ul>
+              <ul class="notes"><li>Don't fight anything yet. If something attacks you, run.</li></ul>
+              <p class="aside-note">If your world has <strong>twiggy trees</strong> (chop them for twigs), <strong>grass geckos</strong> (walk near them and they drop grass) or <strong>juicy berries</strong> (they spoil fast), those replace the normal versions.</p>
+            </div>
+
+            <div class="block">
+              <h3>Gold: Mosaic biome <small>patchy mixed turf, next to the starter biome</small></h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span>Mine the gold boulders in the <strong>barren meteor field</strong> until you have <strong>20 gold and about 40 rocks</strong></span></label></li>
+              </ul>
+              <p class="warn"><svg class="ico"><use href="#i-alert"/></svg><span><strong>Tallbirds</strong> guard their nests. Run away and they'll stop chasing you.</span></p>
+            </div>
+
+            <div class="block">
+              <h3>Science Machine <small>4 logs, 4 rocks, 1 gold</small></h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span>Backpack, spear, <strong>log suit</strong> (blocks 80% of damage) and hammer</span></label></li>
+              </ul>
+              <p class="tip"><svg class="ico"><use href="#i-tip"/></svg><span>If you craft a structure and don't place it, the materials stay stored in it. Hammer it down for half the materials back and carry it in your crafting menu instead.</span></p>
+            </div>
+
+            <div class="block">
+              <h3>Pig forest <small>dark green turf</small></h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span>Hammer down pig houses. Fight <strong>one pig at a time</strong> around dusk.</span></label></li>
+                <li><label><input type="checkbox"><span>Goal: <strong>2 meat, 10 boards, 10 cut stone, 10 pigskin</strong> (about 5 houses)</span></label></li>
+              </ul>
+              <ul class="notes"><li><strong>Combat:</strong> hit 3–4 times, step back, repeat. Hitting one pig makes the nearby pigs join in.</li></ul>
+            </div>
+
+            <div class="block">
+              <h3>Spiders <small>for silk</small></h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span>Put a <strong>trap</strong> down, then lure spiders into it. Step on the webs if they're all hiding.</span></label></li>
+                <li><label><input type="checkbox"><span>Only destroy a nest when it's empty</span></label></li>
+                <li><label><input type="checkbox"><span>6 silk makes a <strong>top hat</strong> (slowly restores sanity). 2 more silk makes a <strong>bug net</strong>, and you need 1 firefly.</span></label></li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>Caves</h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span>Mine open a plugged sinkhole and pick <strong>light bulbs</strong> from the light plants</span></label></li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>Alchemy Engine</h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span><strong>Lantern</strong> (refuel it with 5 light bulbs)</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Ham bat</strong> (2 meat + pigskin). Your main weapon. It rots and gets weaker over time.</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Football helmet</strong>: 80% armour on your head, so you can wear it together with your backpack</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Miner hat</strong> (needs fireflies): hands-free light</span></label></li>
+                <li><label><input type="checkbox"><span>Burn about 20 trees for <strong>40 charcoal</strong>. Run away if the fire spreads too far.</span></label></li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>Magic</h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span>Trap <strong>4 rabbits</strong>: put the trap between the rabbit and its hole. At night, use a shovel on the hole.</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Prestihatitator</strong> (4 rabbits + top hat), then craft a new top hat</span></label></li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>Gears <small>for the fridge</small></h3>
+              <ul class="notes">
+                <li>Clockworks: <strong>Bishop</strong> (just keep attacking), <strong>Knight</strong> (2–3 hits, then dodge), <strong>Rook</strong> (stay close, hit as it charges)</li>
+                <li>No clockworks? Search the <strong>junk piles</strong> in the Mandrake forest, or dig graves (−15 sanity each).</li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>Build your base</h3>
+              <p><strong>Where:</strong> a safe grassy area with a wormhole and a cave entrance nearby. Keep it to a <strong>7×7 tile square with the corners cut off</strong>.</p>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span>Fridge (1 gear) and <strong>3 crock pots</strong> placed right next to it</span></label></li>
+                <li><label><input type="checkbox"><span>Chests and a <strong>fire pit</strong> (12 rocks, 2 logs)</span></label></li>
+                <li><label><input type="checkbox"><span>Plant pinecones to start a tree farm</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Farm:</strong> Garden Digamajig ×4 makes a 2×2 farm. Use a <strong>garden hoe</strong> and plant seeds, but <strong>save 5 seeds</strong>.</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Beefalo bell:</strong> shave beefalo at night (8+ wool), kill some for a <strong>horn</strong> (6–7 hits, then dodge), and <strong>never kill the last one in a herd</strong>. Leash one and keep it 1–2 screens from base as your <strong>hound bodyguard</strong>.</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Birdcage</strong> (2 seeds, 6 gold, 2 papyrus from 8 reeds found in a swamp) plus a bird trap (3 twigs, 4 silk)</span></label></li>
+                <li><label><input type="checkbox"><span>Gardener hat (lets you identify crops)</span></label></li>
+                <li><label><input type="checkbox"><span>Drying racks (jerky)</span></label></li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>Day 11, full moon</h3>
+              <ul class="notes">
+                <li>Grab <strong>Glommer</strong> in the orange deciduous forest. His goop is great fuel.</li>
+                <li>Werepigs: drop non-meat food and they'll poop for you</li>
+                <li><strong>Pig King:</strong> gives 1 gold per meat, and a lot more gold for trinkets</li>
+              </ul>
+            </div>
           </div>
-          <div class="card meter">
-            <h3>🍖 Hunger</h3>
-            <p>Drains about 75 per day (around 6 carrots). At 0 you starve and lose health, dying in about 2 minutes</p>
+        </details>
+
+        <!-- WINTER -->
+        <details class="chapter" id="winter" data-season="winter" data-start="21">
+          <summary>
+            <svg class="ico ch-ico"><use href="#i-winter"/></svg>
+            <h2 class="ch-name">Winter</h2>
+            <span class="ch-days">Days 21–35</span>
+            <span class="ch-danger">Freezing, and <strong>Deerclops on day 30</strong>.</span>
+            <svg class="ico chev"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="ch-body">
+            <div class="block">
+              <h3>Prepare on day 20</h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span><strong>Thermal stone</strong> (warm it at a fire). Recommended, because your head slot stays free for armour.</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Beefalo hat</strong> (horn + wool). Slows how fast you get cold.</span></label></li>
+                <li><label><input type="checkbox"><span>A torch, plus logs and grass for an emergency campfire</span></label></li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>To-do</h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span><strong>MacTusk</strong> (Moonstone forest): run straight at the big walrus and kill him as he walks home. He drops the <strong>walrus tusk</strong>, which makes a <strong>walking cane</strong> (+25% speed), and the <strong>Tam o' Shanter</strong> (big sanity boost). He respawns in 2.5 days.</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Ice hounds:</strong> wait a few seconds between kills, because killing two quickly freezes you. Kill them first in a hound attack, since they freeze the other hounds.</span></label></li>
+                <li><label><input type="checkbox"><span>Keep the <strong>hound's teeth</strong> for spring</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Ice:</strong> mine the penguin nests by the water. Get about 40 and <strong>save 15 for summer</strong>.</span></label></li>
+                <li><label><input type="checkbox"><span>Put 20 light bulbs in the fridge as spares</span></label></li>
+              </ul>
+              <p class="tip"><svg class="ico"><use href="#i-tip"/></svg><span>A hot (orange) thermal stone also protects you from darkness</span></p>
+            </div>
+
+            <div class="block boss" id="deerclops">
+              <h3><svg class="ico"><use href="#i-boss"/></svg>Deerclops <small>day 30, at night</small></h3>
+              <p><strong>Bring:</strong> 2 sets of armour, healing food, <strong>15 cactus</strong> (desert), a fresh ham bat, a pre-crafted campfire and a sign</p>
+              <ol class="steps">
+                <li>Leave base before night and stand on a <strong>narrow point of land</strong>. Place the sign away from the tip.</li>
+                <li>When she smashes the sign, run to her, then lead her back to your fire</li>
+                <li>Fight <strong>next to the fire</strong> so you don't freeze, and stand at the edge of melee range, <strong>not under her</strong></li>
+                <li>Eat cactus for sanity and pierogi for health</li>
+                <li><strong>Loot the eyeball</strong></li>
+              </ol>
+              <ul class="notes">
+                <li>To dodge her: back away as she swings, then step sideways</li>
+                <li>If you leave her alone, she wrecks 5 structures and leaves. She also despawns when spring starts.</li>
+              </ul>
+            </div>
           </div>
-          <div class="card meter">
-            <h3>🧠 Sanity</h3>
-            <p>Below 50%, shadow figures appear. <strong class="danger">Below 15%, they attack you</strong></p>
+        </details>
+
+        <!-- SPRING -->
+        <details class="chapter" id="spring" data-season="spring" data-start="36">
+          <summary>
+            <svg class="ico ch-ico"><use href="#i-spring"/></svg>
+            <h2 class="ch-name">Spring</h2>
+            <span class="ch-days">Days 36–55</span>
+            <span class="ch-danger">Rain, lightning and frog rain.</span>
+            <svg class="ico chev"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="ch-body">
+            <div class="block">
+              <h3>Gear and base</h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span><strong>Eyebrella</strong> (eyeball, bone shards, 15 twigs): 100% protection from rain and lightning</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Lightning rod</strong> at your base</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Sewing kit:</strong> repair clothing below 45% durability (it doesn't work on armour)</span></label></li>
+                <li><label><input type="checkbox"><span>Dig up 16 saplings and 16 grass tufts and replant them at base. Fertilise the grass.</span></label></li>
+                <li><label><input type="checkbox"><span>Find the <strong>Clockwork Knight statue area</strong> for <strong>2 gears</strong> (needed in summer)</span></label></li>
+              </ul>
+              <p class="aside-note"><strong>No eyebrella yet?</strong> Football helmet with an umbrella (no lightning protection), or a raincoat (tentacle spots)</p>
+            </div>
+
+            <div class="block">
+              <h3>Threats and fights</h3>
+              <ul class="notes">
+                <li><strong>Lureplants:</strong> cut through to the centre bulb and kill it</li>
+                <li><strong>Treeguards:</strong> hit 4–5 times, then dodge with the cane. They drop <strong>living logs</strong>.</li>
+                <li><strong>Moose/Goose (optional):</strong> hit 3 times, dodge, and pick your weapon back up after each honk. Get <strong>5 down feathers</strong> for summer.</li>
+                <li><strong>Frog rain:</strong> run to a Moose/Goose nest and let them fight. Free loot.</li>
+                <li><strong>Lord of the Fruit Flies</strong> (if 15+ crops are close together): easy fight, and it drops a <strong>friendly fruit fly</strong> that looks after your crops for you</li>
+              </ul>
+            </div>
           </div>
-        </div>
-        <div class="card">
-          <ul class="notes">
-            <li>1 day is <strong>8 real minutes</strong></li>
-            <li><strong>Darkness:</strong> if you stand in the dark with no light, the Night Monster hits you hard. <strong>Always carry a torch.</strong></li>
-            <li>Crafting something for the first time gives +15 sanity</li>
-            <li>Butterfly wings heal 8. Catch butterflies for early healing.</li>
-            <li><strong>Food colours:</strong> <span class="fresh">green = fresh</span>, <span class="stale">orange = stale</span>, <span class="rotten">red = rotten</span> (rotten food gives less)</li>
-          </ul>
-          <p class="callout tip"><strong>Before you leave base, check:</strong> light, armour and weapon, food</p>
-        </div>
-      </section>
+        </details>
 
-      <!-- TIMELINE -->
-      <section id="timeline">
-        <h2 class="section-head">📅 Season Timeline</h2>
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Days</th><th>Season</th><th>Main danger</th></tr></thead>
-              <tbody>
-                <tr data-season="autumn"><td>1–20</td><td>🍂 Autumn</td><td>None. Gather and build</td></tr>
-                <tr data-season="winter"><td>21–35</td><td>❄️ Winter</td><td>Freezing, <strong>Deerclops on day 30</strong></td></tr>
-                <tr data-season="spring"><td>36–55</td><td>🌧️ Spring</td><td>Rain, lightning, frog rain</td></tr>
-                <tr data-season="summer"><td>56–70</td><td>☀️ Summer</td><td>Overheating, wildfires</td></tr>
-                <tr data-season="autumn2"><td>71+</td><td>🍂 Autumn 2</td><td><strong>Bearger</strong></td></tr>
-              </tbody>
-            </table>
+        <!-- SUMMER -->
+        <details class="chapter" id="summer" data-season="summer" data-start="56">
+          <summary>
+            <svg class="ico ch-ico"><use href="#i-summer"/></svg>
+            <h2 class="ch-name">Summer</h2>
+            <span class="ch-days">Days 56–70</span>
+            <span class="ch-danger">Overheating and wildfires.</span>
+            <svg class="ico chev"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="ch-body">
+            <div class="block">
+              <h3>Pick one way to stay cool</h3>
+              <ol class="steps">
+                <li><strong>Eyebrella plus a luxury fan</strong> (5 down feathers, 2 rope, 2 reeds). Doesn't work if you have a beard.</li>
+                <li><strong>Thermal stone and watering can:</strong> set something on fire next to the stone, then hold down water to chill the stone to −20°</li>
+                <li><strong>Two thermal stones and a fridge:</strong> keep swapping them</li>
+                <li><strong>Endothermic fire</strong> (nitre + grass)</li>
+              </ol>
+            </div>
+
+            <div class="block">
+              <h3>Must-have</h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox"><span><strong>Ice Flingomatic</strong> (2 gears, 15 ice…) in the <strong>centre of your base</strong>. It puts out wildfires and waters your plants. Turn it off while using the fire pit.</span></label></li>
+              </ul>
+              <ul class="notes"><li>Food spoils 25% faster</li></ul>
+              <p class="warn"><svg class="ico"><use href="#i-alert"/></svg><span><strong>Fire hounds</strong> explode in flames when they die, so don't kill them near your base</span></p>
+            </div>
+
+            <div class="block">
+              <h3>Optional</h3>
+              <ul class="notes">
+                <li><strong>Dark sword:</strong> grave gems, then a purple gem, then a Shadow Manipulator (purple gem, 7 nightmare fuel, 3 living logs)</li>
+                <li><strong>Antlion</strong> (Oasis desert): you'll need desert goggles. She drops <strong>sinkholes</strong> near your base if you ignore her. Start the fight by feeding her an ice-cold thermal stone. Dodge the spikes and hit her while she eats rocks so she can't heal.</li>
+              </ul>
+            </div>
           </div>
-          <p class="callout">🌕 <strong>Full moons:</strong> day 11, then every 20 days (31, 51…)</p>
-        </div>
-      </section>
+        </details>
 
-      <!-- AUTUMN -->
-      <section id="autumn" class="season" data-season="autumn" data-start="1">
-        <h2 class="section-head">🍂 Autumn <small>Days 1–20 · Build Everything</small></h2>
-
-        <div class="card">
-          <h3>Days 1–2: Starter biome <small>bright green grass</small></h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span>40 twigs, 40 grass, 3+ flint. <strong>Keep 40 twigs and 40 grass on you all year.</strong></span></label></li>
-            <li><label><input type="checkbox"><span>Pick berries and carrots, and collect seeds that birds drop</span></label></li>
-            <li><label><input type="checkbox"><span>Craft an <strong>axe</strong>, a <strong>pickaxe</strong> and a <strong>torch</strong></span></label></li>
-            <li><label><input type="checkbox"><span>20 logs</span></label></li>
-          </ul>
-          <ul class="notes"><li>Don't fight anything yet. If something attacks you, run.</li></ul>
-          <p class="callout">If your world has <strong>twiggy trees</strong> (chop them for twigs), <strong>grass geckos</strong> (walk near them and they drop grass) or <strong>juicy berries</strong> (they spoil fast), those replace the normal versions.</p>
-        </div>
-
-        <div class="card">
-          <h3>Gold: Mosaic biome <small>patchy mixed turf, next to the starter biome</small></h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span>Mine the gold boulders in the <strong>barren meteor field</strong> until you have <strong>20 gold and about 40 rocks</strong></span></label></li>
-          </ul>
-          <p class="callout warn"><strong>Tallbirds</strong> guard their nests. Run away and they'll stop chasing you.</p>
-        </div>
-
-        <div class="card">
-          <h3>Science Machine <small>4 logs, 4 rocks, 1 gold</small></h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span>Backpack, spear, <strong>log suit</strong> (blocks 80% of damage) and hammer</span></label></li>
-          </ul>
-          <p class="callout tip">If you craft a structure and don't place it, the materials stay stored in it. Hammer it down for half the materials back and carry it in your crafting menu instead.</p>
-        </div>
-
-        <div class="card">
-          <h3>Pig forest <small>dark green turf</small></h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span>Hammer down pig houses. Fight <strong>one pig at a time</strong> around dusk.</span></label></li>
-            <li><label><input type="checkbox"><span>Goal: <strong>2 meat, 10 boards, 10 cut stone, 10 pigskin</strong> (about 5 houses)</span></label></li>
-          </ul>
-          <ul class="notes"><li><strong>Combat:</strong> hit 3–4 times, step back, repeat. Hitting one pig makes the nearby pigs join in.</li></ul>
-        </div>
-
-        <div class="card">
-          <h3>Spiders <small>for silk</small></h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span>Put a <strong>trap</strong> down, then lure spiders into it. Step on the webs if they're all hiding.</span></label></li>
-            <li><label><input type="checkbox"><span>Only destroy a nest when it's empty</span></label></li>
-            <li><label><input type="checkbox"><span>6 silk makes a <strong>top hat</strong> (slowly restores sanity). 2 more silk makes a <strong>bug net</strong>, and you need 1 firefly.</span></label></li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Caves</h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span>Mine open a plugged sinkhole and pick <strong>light bulbs</strong> from the light plants</span></label></li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Alchemy Engine</h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span><strong>Lantern</strong> (refuel it with 5 light bulbs)</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Ham bat</strong> (2 meat + pigskin). Your main weapon. It rots and gets weaker over time.</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Football helmet</strong>: 80% armour on your head, so you can wear it together with your backpack</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Miner hat</strong> (needs fireflies): hands-free light</span></label></li>
-            <li><label><input type="checkbox"><span>Burn about 20 trees for <strong>40 charcoal</strong>. Run away if the fire spreads too far.</span></label></li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Magic</h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span>Trap <strong>4 rabbits</strong>: put the trap between the rabbit and its hole. At night, use a shovel on the hole.</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Prestihatitator</strong> (4 rabbits + top hat), then craft a new top hat</span></label></li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Gears <small>for the fridge</small></h3>
-          <ul class="notes">
-            <li>Clockworks: <strong>Bishop</strong> (just keep attacking), <strong>Knight</strong> (2–3 hits, then dodge), <strong>Rook</strong> (stay close, hit as it charges)</li>
-            <li>No clockworks? Search the <strong>junk piles</strong> in the Mandrake forest, or dig graves (−15 sanity each).</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>🏠 Build your base</h3>
-          <p><strong>Where:</strong> a safe grassy area with a wormhole and a cave entrance nearby. Keep it to a <strong>7×7 tile square with the corners cut off</strong>.</p>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span>Fridge (1 gear) and <strong>3 crock pots</strong> placed right next to it</span></label></li>
-            <li><label><input type="checkbox"><span>Chests and a <strong>fire pit</strong> (12 rocks, 2 logs)</span></label></li>
-            <li><label><input type="checkbox"><span>Plant pinecones to start a tree farm</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Farm:</strong> Garden Digamajig ×4 makes a 2×2 farm. Use a <strong>garden hoe</strong> and plant seeds, but <strong>save 5 seeds</strong>.</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Beefalo bell:</strong> shave beefalo at night (8+ wool), kill some for a <strong>horn</strong> (6–7 hits, then dodge), and <strong>never kill the last one in a herd</strong>. Leash one and keep it 1–2 screens from base as your <strong>hound bodyguard</strong>.</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Birdcage</strong> (2 seeds, 6 gold, 2 papyrus from 8 reeds found in a swamp) plus a bird trap (3 twigs, 4 silk)</span></label></li>
-            <li><label><input type="checkbox"><span>Gardener hat (lets you identify crops)</span></label></li>
-            <li><label><input type="checkbox"><span>Drying racks (jerky)</span></label></li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>🌕 Day 11, full moon</h3>
-          <ul class="notes">
-            <li>Grab <strong>Glommer</strong> in the orange deciduous forest. His goop is great fuel.</li>
-            <li>Werepigs: drop non-meat food and they'll poop for you</li>
-            <li><strong>Pig King:</strong> gives 1 gold per meat, and a lot more gold for trinkets</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- RECIPES -->
-      <section id="recipes">
-        <h2 class="section-head">🍲 Key Recipes</h2>
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Dish</th><th>Recipe</th><th>Gives</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Meatballs</strong></td><td>1 meat + 3 filler</td><td>62.5 hunger</td></tr>
-                <tr><td><strong>Meaty Stew</strong></td><td>3 meat value + filler</td><td><strong>150 hunger</strong></td></tr>
-                <tr class="star"><td><strong>Pierogi</strong> ⭐</td><td>meat + egg + veg + filler</td><td><strong>40 health</strong></td></tr>
-                <tr><td><strong>Veggie Stinger</strong></td><td>2 tomatoes + veg + ice</td><td><strong>33 sanity</strong></td></tr>
-                <tr><td><strong>Jerky</strong> <small>drying rack</small></td><td>1 meat</td><td>20 health, 15 sanity, 25 hunger</td></tr>
-                <tr><td>Cooked cactus</td><td>campfire</td><td>15 sanity</td></tr>
-                <tr><td>Cooked potato / tomato</td><td>campfire</td><td>20 health</td></tr>
-              </tbody>
-            </table>
+        <!-- AUTUMN II -->
+        <details class="chapter" id="autumn2" data-season="autumn2" data-start="71">
+          <summary>
+            <svg class="ico ch-ico"><use href="#i-bear"/></svg>
+            <h2 class="ch-name">Autumn II</h2>
+            <span class="ch-days">Day 71 on</span>
+            <span class="ch-danger"><strong>Bearger</strong>.</span>
+            <svg class="ico chev"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="ch-body">
+            <div class="block boss">
+              <h3><svg class="ico"><use href="#i-boss"/></svg>Bearger</h3>
+              <ul class="notes">
+                <li><strong>Beginner tip:</strong> don't fight him. Make him angry, then lead him through forests. His charges knock trees down for free logs, and Treeguards will fight him.</li>
+                <li><strong>If you do fight him:</strong> dodge the slam, slide behind him to avoid the 3 swipes, hit him, repeat. His fur makes an <strong>insulated pack</strong>.</li>
+              </ul>
+            </div>
           </div>
-          <ul class="notes">
-            <li><strong>Meat value:</strong> meat and monster meat count 1, a morsel counts ½</li>
-            <li>🐦 <strong>Birdcage tricks:</strong> feed it meat and get an egg. Feed it a crop and get that crop's seed. Feed it extra seeds and you might get guano.</li>
-          </ul>
-          <p class="callout warn"><strong>Never use more than 1 monster meat</strong> in a dish or you'll get Monster Lasagna</p>
-        </div>
-      </section>
+        </details>
 
-      <!-- FARMING -->
-      <section id="farming">
-        <h2 class="section-head">🌱 Farming <small>the essentials</small></h2>
-        <div class="card">
-          <ul class="notes">
-            <li><strong>Grow only potatoes and tomatoes.</strong> They cover hunger, health and sanity.</li>
-            <li>Feed them to your bird until you have <strong>16 seeds of each</strong></li>
-            <li><strong>Plant 4 potatoes and 4 tomatoes on each tile.</strong> They feed each other's nutrients.</li>
-            <li><strong>Keep crops happy:</strong> talk to them and water them at every growth stage, and dig up weeds</li>
-          </ul>
-          <div class="chips">
-            <span class="chips-label">Seasons</span>
-            <span class="chip">❄️ potatoes only</span>
-            <span class="chip">🌧️ both</span>
-            <span class="chip">☀️ tomatoes only</span>
+        <!-- REFERENCE TABLES -->
+        <section class="ref" id="basics">
+          <h2 class="ref-head">Basics</h2>
+          <div class="block">
+            <h3>Setup</h3>
+            <ul class="notes">
+              <li><strong>World:</strong> Survival playstyle, with <strong>caves enabled</strong></li>
+              <li><strong>Mods (optional):</strong> Geometric Placement (neat building) and Craft Pot (shows crock pot recipes)</li>
+              <li><strong>Easiest characters:</strong> Wendy or Willow, because both come with a bodyguard. Everything here works for any character.</li>
+            </ul>
           </div>
-        </div>
-      </section>
+          <div class="block">
+            <h3>The three meters</h3>
+            <dl class="meters">
+              <div><dt><svg class="ico"><use href="#i-health"/></svg>Health</dt><dd>At 0 you die</dd></div>
+              <div><dt><svg class="ico"><use href="#i-hunger"/></svg>Hunger</dt><dd>Drains about 75 per day (around 6 carrots). At 0 you starve and lose health, dying in about 2 minutes</dd></div>
+              <div><dt><svg class="ico"><use href="#i-sanity"/></svg>Sanity</dt><dd>Below 50%, shadow figures appear. <strong class="danger">Below 15%, they attack you</strong></dd></div>
+            </dl>
+          </div>
+          <div class="block">
+            <h3>Rules of the Constant</h3>
+            <ul class="notes">
+              <li>1 day is <strong>8 real minutes</strong></li>
+              <li><strong>Full moons:</strong> day 11, then every 20 days (31, 51…)</li>
+              <li><strong>Darkness:</strong> if you stand in the dark with no light, the Night Monster hits you hard. <strong>Always carry a torch.</strong></li>
+              <li>Crafting something for the first time gives +15 sanity</li>
+              <li>Butterfly wings heal 8. Catch butterflies for early healing.</li>
+              <li><strong>Food colours:</strong> <span class="fresh">green = fresh</span>, <span class="stale">orange = stale</span>, <span class="rotten">red = rotten</span> (rotten food gives less)</li>
+            </ul>
+          </div>
+        </section>
 
-      <!-- WINTER -->
-      <section id="winter" class="season" data-season="winter" data-start="21">
-        <h2 class="section-head">❄️ Winter <small>Days 21–35</small></h2>
+        <section class="ref" id="recipes">
+          <h2 class="ref-head">Key recipes</h2>
+          <div class="block">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Dish</th><th>Recipe</th><th>Gives</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Meatballs</strong></td><td>1 meat + 3 filler</td><td>62.5 hunger</td></tr>
+                  <tr><td><strong>Meaty Stew</strong></td><td>3 meat value + filler</td><td><strong>150 hunger</strong></td></tr>
+                  <tr class="star"><td><strong>Pierogi</strong> <small>best healer</small></td><td>meat + egg + veg + filler</td><td><strong>40 health</strong></td></tr>
+                  <tr><td><strong>Veggie Stinger</strong></td><td>2 tomatoes + veg + ice</td><td><strong>33 sanity</strong></td></tr>
+                  <tr><td><strong>Jerky</strong> <small>drying rack</small></td><td>1 meat</td><td>20 health, 15 sanity, 25 hunger</td></tr>
+                  <tr><td>Cooked cactus</td><td>campfire</td><td>15 sanity</td></tr>
+                  <tr><td>Cooked potato / tomato</td><td>campfire</td><td>20 health</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="notes">
+              <li><strong>Meat value:</strong> meat and monster meat count 1, a morsel counts ½</li>
+              <li><strong>Birdcage tricks:</strong> feed it meat and get an egg. Feed it a crop and get that crop's seed. Feed it extra seeds and you might get guano.</li>
+            </ul>
+            <p class="warn"><svg class="ico"><use href="#i-alert"/></svg><span><strong>Never use more than 1 monster meat</strong> in a dish or you'll get Monster Lasagna</span></p>
+          </div>
+        </section>
 
-        <div class="card">
-          <h3>Prepare on day 20</h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span><strong>Thermal stone</strong> (warm it at a fire). Recommended, because your head slot stays free for armour.</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Beefalo hat</strong> (horn + wool). Slows how fast you get cold.</span></label></li>
-            <li><label><input type="checkbox"><span>A torch, plus logs and grass for an emergency campfire</span></label></li>
-          </ul>
-        </div>
+        <section class="ref" id="farming">
+          <h2 class="ref-head">Farming</h2>
+          <div class="block">
+            <ul class="notes">
+              <li><strong>Grow only potatoes and tomatoes.</strong> They cover hunger, health and sanity.</li>
+              <li>Feed them to your bird until you have <strong>16 seeds of each</strong></li>
+              <li><strong>Plant 4 potatoes and 4 tomatoes on each tile.</strong> They feed each other's nutrients.</li>
+              <li><strong>Keep crops happy:</strong> talk to them and water them at every growth stage, and dig up weeds</li>
+            </ul>
+            <dl class="by-season">
+              <div><dt><svg class="ico"><use href="#i-winter"/></svg>Winter</dt><dd>potatoes only</dd></div>
+              <div><dt><svg class="ico"><use href="#i-spring"/></svg>Spring</dt><dd>both</dd></div>
+              <div><dt><svg class="ico"><use href="#i-summer"/></svg>Summer</dt><dd>tomatoes only</dd></div>
+            </dl>
+          </div>
+        </section>
 
-        <div class="card">
-          <h3>To-do</h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span><strong>MacTusk</strong> (Moonstone forest): run straight at the big walrus and kill him as he walks home. He drops the <strong>walrus tusk</strong>, which makes a <strong>walking cane</strong> (+25% speed), and the <strong>Tam o' Shanter</strong> (big sanity boost). He respawns in 2.5 days.</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Ice hounds:</strong> wait a few seconds between kills, because killing two quickly freezes you. Kill them first in a hound attack, since they freeze the other hounds.</span></label></li>
-            <li><label><input type="checkbox"><span>Keep the <strong>hound's teeth</strong> for spring</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Ice:</strong> mine the penguin nests by the water. Get about 40 and <strong>save 15 for summer</strong>.</span></label></li>
-            <li><label><input type="checkbox"><span>Put 20 light bulbs in the fridge as spares</span></label></li>
-          </ul>
-          <p class="callout tip">A hot (orange) thermal stone also protects you from darkness</p>
-        </div>
+      </div>
+    </div>
 
-        <div class="card boss">
-          <h3>🦌 Deerclops <small>day 30, at night</small></h3>
-          <p><strong>Bring:</strong> 2 sets of armour, healing food, <strong>15 cactus</strong> (desert), a fresh ham bat, a pre-crafted campfire and a sign</p>
-          <ol class="steps">
-            <li>Leave base before night and stand on a <strong>narrow point of land</strong>. Place the sign away from the tip.</li>
-            <li>When she smashes the sign, run to her, then lead her back to your fire</li>
-            <li>Fight <strong>next to the fire</strong> so you don't freeze, and stand at the edge of melee range, <strong>not under her</strong></li>
-            <li>Eat cactus for sanity and pierogi for health</li>
-            <li><strong>Loot the eyeball</strong></li>
-          </ol>
-          <ul class="notes">
-            <li>To dodge her: back away as she swings, then step sideways</li>
-            <li>If you leave her alone, she wrecks 5 structures and leaves. She also despawns when spring starts.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- SPRING -->
-      <section id="spring" class="season" data-season="spring" data-start="36">
-        <h2 class="section-head">🌧️ Spring <small>Days 36–55</small></h2>
-
-        <div class="card">
-          <h3>Gear and base</h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span><strong>Eyebrella</strong> (eyeball, bone shards, 15 twigs): 100% protection from rain and lightning</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Lightning rod</strong> at your base</span></label></li>
-            <li><label><input type="checkbox"><span><strong>Sewing kit:</strong> repair clothing below 45% durability (it doesn't work on armour)</span></label></li>
-            <li><label><input type="checkbox"><span>Dig up 16 saplings and 16 grass tufts and replant them at base. Fertilise the grass.</span></label></li>
-            <li><label><input type="checkbox"><span>Find the <strong>Clockwork Knight statue area</strong> for <strong>2 gears</strong> (needed in summer)</span></label></li>
-          </ul>
-          <p class="callout"><em>No eyebrella yet?</em> Football helmet with an umbrella (no lightning protection), or a raincoat (tentacle spots)</p>
-        </div>
-
-        <div class="card">
-          <h3>Threats and fights</h3>
-          <ul class="notes">
-            <li><strong>Lureplants:</strong> cut through to the centre bulb and kill it</li>
-            <li><strong>Treeguards:</strong> hit 4–5 times, then dodge with the cane. They drop <strong>living logs</strong>.</li>
-            <li><strong>🦆 Moose/Goose (optional):</strong> hit 3 times, dodge, and pick your weapon back up after each honk. Get <strong>5 down feathers</strong> for summer.</li>
-            <li><strong>🐸 Frog rain:</strong> run to a Moose/Goose nest and let them fight. Free loot.</li>
-            <li><strong>🦟 Lord of the Fruit Flies</strong> (if 15+ crops are close together): easy fight, and it drops a <strong>friendly fruit fly</strong> that looks after your crops for you</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- SUMMER -->
-      <section id="summer" class="season" data-season="summer" data-start="56">
-        <h2 class="section-head">☀️ Summer <small>Days 56–70</small></h2>
-
-        <div class="card">
-          <h3>Pick one way to stay cool</h3>
-          <ol class="steps">
-            <li><strong>Eyebrella plus a luxury fan</strong> (5 down feathers, 2 rope, 2 reeds). Doesn't work if you have a beard.</li>
-            <li><strong>Thermal stone and watering can:</strong> set something on fire next to the stone, then hold down water to chill the stone to −20°</li>
-            <li><strong>Two thermal stones and a fridge:</strong> keep swapping them</li>
-            <li><strong>Endothermic fire</strong> (nitre + grass)</li>
-          </ol>
-        </div>
-
-        <div class="card">
-          <h3>Must-have</h3>
-          <ul class="checklist">
-            <li><label><input type="checkbox"><span><strong>Ice Flingomatic</strong> (2 gears, 15 ice…) in the <strong>centre of your base</strong>. It puts out wildfires and waters your plants. Turn it off while using the fire pit.</span></label></li>
-          </ul>
-          <ul class="notes"><li>Food spoils 25% faster</li></ul>
-          <p class="callout warn"><strong>Fire hounds</strong> explode in flames when they die, so don't kill them near your base</p>
-        </div>
-
-        <div class="card">
-          <h3>Optional</h3>
-          <ul class="notes">
-            <li><strong>Dark sword:</strong> grave gems, then a purple gem, then a Shadow Manipulator (purple gem, 7 nightmare fuel, 3 living logs)</li>
-            <li><strong>🐜 Antlion</strong> (Oasis desert): you'll need desert goggles. She drops <strong>sinkholes</strong> near your base if you ignore her. Start the fight by feeding her an ice-cold thermal stone. Dodge the spikes and hit her while she eats rocks so she can't heal.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- AUTUMN 2 -->
-      <section id="autumn2" class="season" data-season="autumn2" data-start="71">
-        <h2 class="section-head">🐻 Autumn 2 <small>Bearger</small></h2>
-        <div class="card boss">
-          <ul class="notes">
-            <li><strong>Beginner tip:</strong> don't fight him. Make him angry, then lead him through forests. His charges knock trees down for free logs, and Treeguards will fight him.</li>
-            <li><strong>If you do fight him:</strong> dodge the slam, slide behind him to avoid the 3 swipes, hit him, repeat. His fur makes an <strong>insulated pack</strong>.</li>
-          </ul>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <p>The day numbers (like Deerclops on day 30) can change with your world settings, so use them as a guide.</p>
-        <p>If you fall behind, the things that keep you alive in winter are a <strong>thermal stone, armour and some pierogi</strong>.</p>
-      </footer>
-    </main>
-  </div>
+    <footer class="colophon">
+      <p>Day numbers (like Deerclops on day 30) can change with your world settings, so treat them as a guide.</p>
+      <p>An unofficial fan guide. Your ticks and day are saved in this browser only.</p>
+    </footer>
+  </main>
 
   <script src="app.js"></script>
 </body>
