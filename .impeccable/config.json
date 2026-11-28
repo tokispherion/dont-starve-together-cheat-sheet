@@ -1,0 +1,24 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T08:42:01.034Z",
+        "reason": "Claude + finish reviewer: first .block inside a closed <details> chapter; .ch-body > .block:first-child removes its border-top on purpose, so no text sits against a visible boundary"
+      }
+    ]
+  }
+}
