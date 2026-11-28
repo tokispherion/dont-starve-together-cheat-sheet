@@ -127,7 +127,7 @@ components:
   moon-mark:
     backgroundColor: "{colors.ink}"
     rounded: "{rounded.round}"
-    size: "640px"
+    size: "840px"
 ---
 
 # Design System: DST First-Year Almanac
@@ -156,7 +156,7 @@ Don't:
 - Don't show danger by tint alone.
 - Don't add drop shadows or raised cards.
 - Don't use emoji or a second icon style.
-- Don't add a second authored motion.
+- Don't add a third authored motion.
 - Don't show the supplied art in its original colours inside the page, or at an opacity that lets text over it fall below 4.5:1.
 - Don't add Klei logos or game art beyond the owner-supplied logo.png.
 Map: .impeccable/design.json

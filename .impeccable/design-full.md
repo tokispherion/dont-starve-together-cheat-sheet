@@ -127,7 +127,7 @@ components:
   moon-mark:
     backgroundColor: "{colors.ink}"
     rounded: "{rounded.round}"
-    size: "640px"
+    size: "840px"
 ---
 
 # Design System: DST First-Year Almanac
@@ -138,7 +138,7 @@ components:
 
 The page is a farmer's almanac kept by a survivor: a ruled ledger of days with the moon drawn above each one, and the year bound into seasonal chapters of provisions beneath. It is set in small caps and ink on a dark night ground, printed rather than built: hairline rules and double rules divide the page where another guide would stack cards. It is read in two-second glances on a second monitor beside a dark game, so it stays low-glare, calm and dense with useful marks.
 
-Hierarchy comes from typography and ruling, not containers. Small caps carry every name a player navigates by (chapters, days, table heads); a warm humanist sans carries the reading. Colour is quiet and almost monochrome, light ink on a dark ground, with one highlight for "now" and one alert for danger. Danger also gets a material of its own: a diagonal hatch, like a ledger entry struck through for attention. The supplied artwork of Wilson and Willow is printed the way the rest of the page is, as a duotone drawn from the palette, so it sits in the almanac like an engraved plate, a frontispiece medallion and a faint moon.
+Hierarchy comes from typography and ruling, not containers. Small caps carry every name a player navigates by (chapters, days, table heads); a warm humanist sans carries the reading. Colour is quiet and almost monochrome, light ink on a dark ground, with one highlight for "now" and one alert for danger. Danger also gets a material of its own: a diagonal hatch, like a ledger entry struck through for attention. The supplied artwork of Wilson and Willow is printed the way the rest of the page is, as a duotone drawn from the palette, so it sits in the almanac like an engraved plate, a frontispiece medallion and a large moon that drifts slowly behind the page.
 
 The world rejects the docs-sidebar-and-card-grid look most game guides use, and it rejects emoji in favour of one drawn line-icon set.
 
@@ -148,7 +148,7 @@ The world rejects the docs-sidebar-and-card-grid look most game guides use, and 
 - Alegreya SC small caps for anything named or counted; Alegreya Sans for reading.
 - Old-style figures in prose, lining tabular figures where numbers are scanned in a column.
 - Diagonal hatch is the sign of danger, and only of danger.
-- One authored motion: the day strip sliding to settle today under its marker.
+- Two authored motions: the day strip sliding to settle today under its marker, and the slow parallax drift of the moon behind the page.
 - The supplied art is always printed as a palette duotone, in ringed plates.
 - Dark only.
 
@@ -221,14 +221,14 @@ Vertical rhythm is set by rules rather than boxes: 18px chapter-summary padding,
 
 ## Elevation & Depth
 
-The page is flat. There are no drop shadows. Depth comes from three tonal steps of the ground (Ground, Surface, Surface Raised) and from rule weight (Rule, Strong Rule, double rule). The one inset line in the system, a 3px Highlight bar at the foot of today's cell (`box-shadow: inset 0 -3px 0`), is a marker, not elevation. The faint moon behind the page sits at 4% opacity under the content and is feathered at its edge, so it adds atmosphere without lifting anything.
+The page is flat. There are no drop shadows. Depth comes from three tonal steps of the ground (Ground, Surface, Surface Raised) and from rule weight (Rule, Strong Rule, double rule). The one inset line in the system, a 3px Highlight bar at the foot of today's cell (`box-shadow: inset 0 -3px 0`), is a marker, not elevation. The moon behind the page is fixed to the viewport, dim under the text column (about 2.7%) and 14% in the side margins of wide screens, and feathered at its edge, so it adds atmosphere without lifting anything.
 
 ### Named Rules
 **The Ruled, Not Boxed Rule.** Sections are separated by horizontal rules, not by cards or raised panels. A bordered container exists only for a warning, an aside note or a boss.
 
 **The Hatch Is Danger Rule.** The diagonal hatch (135deg in srgb, 2px Alert stripes at 22% every 8px) marks boss days in the strip, boss rows in "Coming up" when a boss is within 5 days or active this season, boss block headers and warning callouts. Nothing else is hatched, and danger is never shown by tint alone. The gradient blends in srgb because Firefox draws hard-edged stripes in OKLCH as hairlines.
 
-**The Quiet Moon Rule.** The faint moon stays low enough that no text over it drops under 4.5:1 contrast, and it is hidden under 900px.
+**The Quiet Moon Rule.** The moon stays dim enough under the text column that no text over it drops under 4.5:1 contrast: about 2.7% across the 1296px text column plus a 16px margin, opening to 14% only beyond it. It is hidden under 900px.
 
 ## Shapes
 
@@ -253,7 +253,7 @@ The artwork cropped tight to the two faces, a 44px circle (38px on phones) left 
 
 ### Almanac Strip (signature)
 The day control and the page's identity. Each cell is a button: a moon glyph, the day number, and a 13px small-caps mark. Past days fade further and their moons dim. Today is always marked "Today", on Surface Raised in Ink with the 3px Highlight foot bar. A season start shows the season name in its accent colour, bold, with no background. Boss days are hatched and marked "Boss" in Alert, full moons are marked "Full". Choosing a cell makes it today.
-- **Motion:** the system's one authored motion. When the day changes by less than the strip's width, the strip is offset by the shift and released to slide home over 0.55s on `cubic-bezier(.16, 1, .3, 1)`, an ease-out. The slide is skipped entirely under `prefers-reduced-motion`.
+- **Motion:** the system's first authored motion. When the day changes by less than the strip's width, the strip is offset by the shift and released to slide home over 0.55s on `cubic-bezier(.16, 1, .3, 1)`, an ease-out. The slide is skipped entirely under `prefers-reduced-motion`.
 
 ### Chapters
 - Native disclosure. The summary row holds the season icon in its accent, the Display name, the day range as a Label, a one-line danger summary, the progress count and a chevron that turns 180° on open.
@@ -285,7 +285,7 @@ The day control and the page's identity. Each cell is a button: a moon glyph, th
 
 ### Footer Plate and Moon
 - **Footer plate:** the same duotone art in a 104px ringed circle (72px on phones) beside the colophon, under a double Strong Rule.
-- **Moon:** the art at 640px, 4% opacity, feathered to nothing at its edge, behind the right of the page. It is clipped to the content area and hidden under 900px.
+- **Moon (parallax):** the art in a fixed, viewport-sized layer behind the page, 80vmin wide (at most 840px), anchored right and feathered to nothing at its edge. A mask holds it at about 2.7% under the text column and opens it to 14% in the side margins of wide screens. It drifts slowly against the scroll: scroll progress maps to a ±170px slide (about 8% of the scroll distance), the system's second authored motion, set by `app.js` and skipped under `prefers-reduced-motion`. Hidden under 900px.
 
 ## Do's and Don'ts
 
@@ -308,6 +308,6 @@ The day control and the page's identity. Each cell is a button: a moon glyph, th
 - **Don't** show danger by tint alone. Pair it with the hatch or an Alert-bordered frame.
 - **Don't** add drop shadows or raised cards. Depth is tonal and ruled.
 - **Don't** use emoji or a second icon style.
-- **Don't** add a second authored motion. The strip slide is the only choreographed movement.
+- **Don't** add a third authored motion. The strip slide and the moon's parallax drift are the only choreographed movements.
 - **Don't** show the supplied art in its original colours inside the page, or at an opacity that lets text over it fall below 4.5:1.
 - **Don't** add Klei logos or game art beyond the owner-supplied logo.png. Moons and icons are drawn for this page.

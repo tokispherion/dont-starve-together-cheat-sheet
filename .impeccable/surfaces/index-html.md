@@ -25,4 +25,4 @@ FORM: Farmer's almanac, position 1 of the ordered list (Impeccable's pick). seed
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-Signature interaction: the strip is the day control; changing the day slides the strip so today settles under its marker (one authored motion, ease-out).
+Signature interaction: the strip is the day control; changing the day slides the strip so today settles under its marker (the first authored motion, ease-out; the moon's parallax drift behind the page is the second).

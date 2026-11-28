@@ -71,8 +71,10 @@
   </header>
 
   <main id="top">
-    <!-- The art's own glowing disc reads as a moon: it hangs behind the almanac like one. -->
-    <div class="moonmark" aria-hidden="true"><img src="logo.webp" width="223" height="237" alt="" loading="lazy"></div>
+    <!-- The art's own glowing disc reads as a moon: it hangs behind the almanac like one, and
+         drifts slowly as you scroll (parallax). The layer fills the viewport so its mask can
+         keep it dim under the text column and let it show in the side margins. -->
+    <div class="moonlayer" aria-hidden="true"><div class="moonmark"><img src="logo.webp" width="223" height="237" alt=""></div></div>
     <section class="strip-wrap" aria-label="Days around today">
       <p id="season-line" class="season-line"></p>
       <div class="strip-viewport">

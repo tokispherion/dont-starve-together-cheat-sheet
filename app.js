@@ -311,4 +311,22 @@
     { rootMargin: '-25% 0px -70% 0px' }
   );
   $$('.chapter, .ref').forEach((s) => spy.observe(s));
+
+  /* ---------- Parallax: the moon drifts slowly against the scroll ---------- */
+  // Scroll progress (0 at the top, 1 at the bottom) maps to a gentle +-DRIFT_RANGE px slide, so the art
+  // moves far slower than the content and never leaves the screen. Skipped under reduced motion.
+  const moonlayer = $('.moonlayer');
+  if (moonlayer && !reduceMotion.matches) {
+    const DRIFT_RANGE = 170;
+    let ticking = false;
+    const drift = () => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      moonlayer.style.setProperty('--drift', `${((0.5 - progress) * 2 * DRIFT_RANGE).toFixed(1)}px`);
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+    addEventListener('resize', drift);
+    drift();
+  }
 })();

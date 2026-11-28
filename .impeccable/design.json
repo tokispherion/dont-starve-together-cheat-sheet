@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T11:40:03.535Z",
+  "generatedAt": "2026-11-28T12:38:39.478Z",
   "title": "Design System: DST First-Year Almanac",
   "extensions": {
     "colorMeta": {
@@ -318,7 +318,12 @@
       {
         "name": "strip-slide",
         "value": "transform .55s var(--ease)",
-        "purpose": "The one authored motion: the day strip slides so today settles under its marker. Skipped in JS and CSS under prefers-reduced-motion."
+        "purpose": "The first authored motion: the day strip slides so today settles under its marker. Skipped in JS and CSS under prefers-reduced-motion."
+      },
+      {
+        "name": "moon-drift",
+        "value": "translateY(calc(-50% + var(--drift))), --drift = +-170px from scroll progress",
+        "purpose": "The second authored motion: the moon drifts slowly against the scroll (about 8% of the scroll distance). Throttled with requestAnimationFrame and a passive scroll listener; skipped under prefers-reduced-motion."
       },
       {
         "name": "state-transition",
@@ -434,14 +439,14 @@
   ],
   "narrative": {
     "northStar": "The Constant's Almanac",
-    "overview": "The page is a farmer's almanac kept by a survivor: a ruled ledger of days with the moon drawn above each one, and the year bound into seasonal chapters of provisions beneath. It is set in small caps and ink on a dark night ground, printed rather than built: hairline rules and double rules divide the page where another guide would stack cards. It is read in two-second glances on a second monitor beside a dark game, so it stays low-glare, calm and dense with useful marks.\n\nHierarchy comes from typography and ruling, not containers. Small caps carry every name a player navigates by (chapters, days, table heads); a warm humanist sans carries the reading. Colour is quiet and almost monochrome, light ink on a dark ground, with one highlight for \"now\" and one alert for danger. Danger also gets a material of its own: a diagonal hatch, like a ledger entry struck through for attention. The supplied artwork of Wilson and Willow is printed the way the rest of the page is, as a duotone drawn from the palette, so it sits in the almanac like an engraved plate, a frontispiece medallion and a faint moon.\n\nThe world rejects the docs-sidebar-and-card-grid look most game guides use, and it rejects emoji in favour of one drawn line-icon set.",
+    "overview": "The page is a farmer's almanac kept by a survivor: a ruled ledger of days with the moon drawn above each one, and the year bound into seasonal chapters of provisions beneath. It is set in small caps and ink on a dark night ground, printed rather than built: hairline rules and double rules divide the page where another guide would stack cards. It is read in two-second glances on a second monitor beside a dark game, so it stays low-glare, calm and dense with useful marks.\n\nHierarchy comes from typography and ruling, not containers. Small caps carry every name a player navigates by (chapters, days, table heads); a warm humanist sans carries the reading. Colour is quiet and almost monochrome, light ink on a dark ground, with one highlight for \"now\" and one alert for danger. Danger also gets a material of its own: a diagonal hatch, like a ledger entry struck through for attention. The supplied artwork of Wilson and Willow is printed the way the rest of the page is, as a duotone drawn from the palette, so it sits in the almanac like an engraved plate, a frontispiece medallion and a large moon that drifts slowly behind the page.\n\nThe world rejects the docs-sidebar-and-card-grid look most game guides use, and it rejects emoji in favour of one drawn line-icon set.",
     "keyCharacteristics": [
       "Four input colours generate the entire palette; nothing else is hand-picked except the game's food colours.",
       "Ruled hairlines and double rules instead of boxed cards.",
       "Alegreya SC small caps for anything named or counted; Alegreya Sans for reading.",
       "Old-style figures in prose, lining tabular figures where numbers are scanned in a column.",
       "Diagonal hatch is the sign of danger, and only of danger.",
-      "One authored motion: the day strip sliding to settle today under its marker.",
+      "Two authored motions: the day strip sliding to settle today under its marker, and the slow parallax drift of the moon behind the page.",
       "The supplied art is always printed as a palette duotone, in ringed plates.",
       "Dark only."
     ],
@@ -493,7 +498,7 @@
       },
       {
         "name": "The Quiet Moon Rule",
-        "body": "The faint moon stays low enough that no text over it drops under 4.5:1 contrast, and it is hidden under 900px.",
+        "body": "The moon stays dim enough under the text column that no text over it drops under 4.5:1 contrast: about 2.7% across the 1296px text column plus a 16px margin, opening to 14% only beyond it. It is hidden under 900px.",
         "section": "elevation"
       }
     ],
@@ -516,7 +521,7 @@
       "**Don't** show danger by tint alone. Pair it with the hatch or an Alert-bordered frame.",
       "**Don't** add drop shadows or raised cards. Depth is tonal and ruled.",
       "**Don't** use emoji or a second icon style.",
-      "**Don't** add a second authored motion. The strip slide is the only choreographed movement.",
+      "**Don't** add a third authored motion. The strip slide and the moon's parallax drift are the only choreographed movements.",
       "**Don't** show the supplied art in its original colours inside the page, or at an opacity that lets text over it fall below 4.5:1.",
       "**Don't** add Klei logos or game art beyond the owner-supplied logo.png. Moons and icons are drawn for this page."
     ]
