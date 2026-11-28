@@ -1,59 +1,353 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T17:30:00Z",
+  "generatedAt": "2026-11-28T11:40:03.535Z",
   "title": "Design System: DST First-Year Almanac",
   "extensions": {
     "colorMeta": {
-      "input-base": { "role": "input", "displayName": "Input 1 · Base (night, rules, winter)", "canonical": "--color-1: #331D2C", "tonalRamp": ["#090b10", "#23262f", "#3f4552", "#5f6677", "#82899a", "#a8aebc", "#ccd1db", "#ebeef6"] },
-      "input-alert": { "role": "input", "displayName": "Input 2 · Alert (danger, bosses, autumn)", "canonical": "--color-2: #3F2E3E", "tonalRamp": ["#140801", "#38200c", "#5f3b1f", "#8a5932", "#ad7d59", "#cca589", "#e8cbb6", "#ffeadb"] },
-      "input-highlight": { "role": "input", "displayName": "Input 3 · Highlight (today, ticks, moons, summer)", "canonical": "--color-3: #A78295", "tonalRamp": ["#130903", "#342214", "#5a3e29", "#835c40", "#a68065", "#c6a792", "#e3ccbc", "#fbebe0"] },
-      "input-text": { "role": "input", "displayName": "Input 4 · Text (headings, body, spring)", "canonical": "--color-4: #EFE1D1", "tonalRamp": ["#100906", "#30231c", "#544035", "#7a5f50", "#9d8374", "#bea99d", "#ddcdc4", "#f7ece6"] },
-      "night-ground": { "role": "neutral", "displayName": "Night Ground", "canonical": "--bg: oklch(from var(--color-1) 0.17 calc(c * .7) h)", "tonalRamp": ["#090b10", "#23262f", "#3f4552", "#5f6677", "#82899a", "#a8aebc", "#ccd1db", "#ebeef6"] },
-      "night-surface": { "role": "neutral", "displayName": "Night Surface", "canonical": "--surface: oklch(from var(--color-1) 0.205 calc(c * .7) h)", "tonalRamp": ["#090b10", "#23262f", "#3f4552", "#5f6677", "#82899a", "#a8aebc", "#ccd1db", "#ebeef6"] },
-      "night-surface-raised": { "role": "neutral", "displayName": "Night Surface Raised", "canonical": "--surface-2: oklch(from var(--color-1) 0.24 calc(c * .7) h)", "tonalRamp": ["#090b10", "#23262f", "#3f4552", "#5f6677", "#82899a", "#a8aebc", "#ccd1db", "#ebeef6"] },
-      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "--rule: oklch(from var(--color-1) 0.29 calc(c * .6) h)", "tonalRamp": ["#090b0f", "#23262e", "#404550", "#606675", "#838998", "#a9aeba", "#cdd1da", "#eceef5"] },
-      "hairline-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "--rule-strong: oklch(from var(--color-1) 0.40 calc(c * .6) h)", "tonalRamp": ["#090b0f", "#23262e", "#404550", "#606675", "#838998", "#a9aeba", "#cdd1da", "#eceef5"] },
-      "winter-frost": { "role": "tertiary", "displayName": "Winter Frost", "canonical": "--cool: oklch(from var(--color-1) 0.70 max(c, .04) h)", "tonalRamp": ["#080b12", "#212632", "#3d4557", "#5b667e", "#7f89a1", "#a6aec1", "#cbd1e0", "#eaeef9"] },
-      "ember-alert": { "role": "secondary", "displayName": "Ember Alert", "canonical": "--alert: oklch(from var(--color-2) 0.70 max(c, .09) h)", "tonalRamp": ["#140801", "#38200c", "#5f3b1f", "#8a5932", "#ad7d59", "#cca589", "#e8cbb6", "#ffeadb"] },
-      "moonlit-tan": { "role": "primary", "displayName": "Moonlit Tan", "canonical": "--highlight: oklch(from var(--color-3) 0.82 max(c, .07) h)", "tonalRamp": ["#130903", "#342214", "#5a3e29", "#835c40", "#a68065", "#c6a792", "#e3ccbc", "#fbebe0"] },
-      "peach-ink": { "role": "neutral", "displayName": "Peach Ink", "canonical": "--text: oklch(from var(--color-4) 0.91 c h)", "tonalRamp": ["#100906", "#30231c", "#544035", "#7a5f50", "#9d8374", "#bea99d", "#ddcdc4", "#f7ece6"] },
-      "peach-ink-soft": { "role": "neutral", "displayName": "Peach Ink Soft", "canonical": "--text-soft: oklch(from var(--color-4) 0.82 calc(c * .8) h)", "tonalRamp": ["#0f0a07", "#2e241e", "#514138", "#766155", "#998478", "#bbaaa0", "#dbcec7", "#f6ece7"] },
-      "faded-ink": { "role": "neutral", "displayName": "Faded Ink", "canonical": "--muted: color-mix(in oklch, var(--text) 58%, var(--bg))", "tonalRamp": ["#100906", "#30231c", "#544035", "#7a5f50", "#9d8374", "#bea99d", "#ddcdc4", "#f7ece6"] },
-      "food-fresh": { "role": "fixed", "displayName": "Food Fresh (in-game, fixed)", "canonical": "--food-fresh: #8fc47a" },
-      "food-stale": { "role": "fixed", "displayName": "Food Stale (in-game, fixed)", "canonical": "--food-stale: #e5a04b" },
-      "food-rotten": { "role": "fixed", "displayName": "Food Rotten (in-game, fixed)", "canonical": "--food-rotten: #e06a5a" }
+      "input-base": {
+        "role": "input",
+        "displayName": "Input 1 · Base (ground, rules, winter)",
+        "canonical": "--color-1: #331D2C",
+        "tonalRamp": [
+          "#12070f",
+          "#35212f",
+          "#573f4f",
+          "#7a6071",
+          "#9e8394",
+          "#c3a8b9",
+          "#e2cddb",
+          "#f7eaf2"
+        ]
+      },
+      "input-alert": {
+        "role": "input",
+        "displayName": "Input 2 · Alert (danger, bosses, autumn)",
+        "canonical": "--color-2: #3F2E3E",
+        "tonalRamp": [
+          "#100810",
+          "#322331",
+          "#534152",
+          "#756274",
+          "#998597",
+          "#beaabc",
+          "#decfdd",
+          "#f4ebf3"
+        ]
+      },
+      "input-highlight": {
+        "role": "input",
+        "displayName": "Input 3 · Highlight (today, ticks, moons, summer)",
+        "canonical": "--color-3: #A78295",
+        "tonalRamp": [
+          "#14060e",
+          "#3a1f2e",
+          "#5d3c4d",
+          "#805d6f",
+          "#a58093",
+          "#caa5b7",
+          "#e7cbd9",
+          "#fae9f1"
+        ]
+      },
+      "input-text": {
+        "role": "input",
+        "displayName": "Input 4 · Text (headings, body, spring)",
+        "canonical": "--color-4: #EFE1D1",
+        "tonalRamp": [
+          "#0f0a05",
+          "#30271c",
+          "#514638",
+          "#736759",
+          "#978a7b",
+          "#bbafa0",
+          "#dcd2c7",
+          "#f3ede7"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "--bg: oklch(from var(--color-1) 0.17 calc(c * .7) h)",
+        "tonalRamp": [
+          "#10080e",
+          "#32242d",
+          "#53424d",
+          "#75626f",
+          "#998592",
+          "#beaab7",
+          "#decfd9",
+          "#f4ebf1"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "--surface: oklch(from var(--color-1) 0.205 calc(c * .7) h)",
+        "tonalRamp": [
+          "#10080e",
+          "#32242d",
+          "#53424d",
+          "#75626f",
+          "#998592",
+          "#beaab7",
+          "#decfd9",
+          "#f4ebf1"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Surface Raised",
+        "canonical": "--surface-2: oklch(from var(--color-1) 0.24 calc(c * .7) h)",
+        "tonalRamp": [
+          "#10080e",
+          "#32242d",
+          "#53424d",
+          "#75626f",
+          "#998592",
+          "#beaab7",
+          "#decfd9",
+          "#f4ebf1"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "--rule: oklch(from var(--color-1) 0.29 calc(c * .6) h)",
+        "tonalRamp": [
+          "#0f090d",
+          "#31252c",
+          "#51434c",
+          "#73646e",
+          "#978791",
+          "#bcacb6",
+          "#ddd0d8",
+          "#f3ecf1"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "--rule-strong: oklch(from var(--color-1) 0.40 calc(c * .6) h)",
+        "tonalRamp": [
+          "#0f090d",
+          "#31252c",
+          "#51434c",
+          "#73646e",
+          "#978791",
+          "#bcacb6",
+          "#ddd0d8",
+          "#f3ecf1"
+        ]
+      },
+      "cool": {
+        "role": "tertiary",
+        "displayName": "Cool",
+        "canonical": "--cool: oklch(from var(--color-1) 0.70 max(c, .04) h)",
+        "tonalRamp": [
+          "#12070f",
+          "#35212f",
+          "#573f4f",
+          "#7a6071",
+          "#9e8394",
+          "#c3a8b9",
+          "#e2cdda",
+          "#f7eaf2"
+        ]
+      },
+      "alert": {
+        "role": "secondary",
+        "displayName": "Alert",
+        "canonical": "--alert: oklch(from var(--color-2) 0.70 max(c, .09) h)",
+        "tonalRamp": [
+          "#160316",
+          "#3d173c",
+          "#613460",
+          "#855583",
+          "#aa78a8",
+          "#cf9ecd",
+          "#ecc6e9",
+          "#fde6fb"
+        ]
+      },
+      "highlight": {
+        "role": "primary",
+        "displayName": "Highlight",
+        "canonical": "--highlight: oklch(from var(--color-3) 0.82 max(c, .07) h)",
+        "tonalRamp": [
+          "#17040f",
+          "#3e1b2f",
+          "#63374f",
+          "#875871",
+          "#ac7b95",
+          "#d1a0ba",
+          "#edc8db",
+          "#fee7f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "--text: oklch(from var(--color-4) 0.91 c h)",
+        "tonalRamp": [
+          "#0f0a05",
+          "#30271c",
+          "#514639",
+          "#736759",
+          "#978a7b",
+          "#bbafa1",
+          "#dcd3c8",
+          "#f3ede7"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "--text-soft: oklch(from var(--color-4) 0.82 calc(c * .8) h)",
+        "tonalRamp": [
+          "#0f0a06",
+          "#2f271f",
+          "#4f463c",
+          "#71675c",
+          "#958a7f",
+          "#b9afa4",
+          "#dbd3ca",
+          "#f2eee8"
+        ]
+      },
+      "ink-faded": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "--muted: color-mix(in oklch, var(--text) 58%, var(--bg))",
+        "tonalRamp": [
+          "#120907",
+          "#342421",
+          "#56423e",
+          "#78635f",
+          "#9c8681",
+          "#c1aba6",
+          "#e1d0cc",
+          "#f6ecea"
+        ]
+      },
+      "food-fresh": {
+        "role": "fixed",
+        "displayName": "Food Fresh",
+        "canonical": "#8fc47a"
+      },
+      "food-stale": {
+        "role": "fixed",
+        "displayName": "Food Stale",
+        "canonical": "#e5a04b"
+      },
+      "food-rotten": {
+        "role": "fixed",
+        "displayName": "Food Rotten",
+        "canonical": "#e06a5a"
+      }
     },
     "paletteGenerator": {
-      "inputs": ["--color-1", "--color-2", "--color-3", "--color-4"],
-      "method": "OKLCH relative colour: each role keeps its input's hue and chroma (scaled or floored) and fixes lightness, so any four inputs re-theme the page and it stays dark and legible. Frontmatter colour values are the resolved roles for the binding default inputs #331D2C #3F2E3E #A78295 #EFE1D1.",
-      "hatch": "--hatch: repeating-linear-gradient(135deg, color-mix(in oklch, var(--alert) 22%, transparent) 0 2px, transparent 2px 8px)"
+      "inputs": [
+        "--color-1",
+        "--color-2",
+        "--color-3",
+        "--color-4"
+      ],
+      "method": "OKLCH relative colour: each role keeps its input's hue and chroma (scaled or floored) and fixes lightness, so any four inputs re-theme the page and it stays dark and legible. Colours are named by role, so names survive a palette swap. Frontmatter colour values are the resolved roles for the current inputs #331D2C #3F2E3E #A78295 #EFE1D1. Supplied artwork is printed as a duotone from the same roles.",
+      "hatch": "--hatch: repeating-linear-gradient(135deg in srgb, color-mix(in oklch, var(--alert) 22%, transparent) 0 2px, transparent 2px 8px)"
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Season chapter names and the reference heading." },
-      "headline": { "displayName": "Headline", "purpose": "Masthead title." },
-      "title": { "displayName": "Title", "purpose": "Block headings in chapters and day numbers in the strip." },
-      "figure": { "displayName": "Figure", "purpose": "The masthead day field; lining tabular figures." },
-      "body": { "displayName": "Body", "purpose": "Running text, held to 70-72ch, old-style figures." },
-      "label": { "displayName": "Label", "purpose": "Nav links, day ranges, timings, table heads, counts, strip marks." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Season chapter names and the reference heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Masthead title; 26px for the season headline above the strip on phones."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Block headings in chapters and day numbers in the strip."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The masthead day field; lining tabular figures. The season readout beside it is 20px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, held to 70-72ch, old-style figures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav links, day ranges, timings, table heads, counts, strip marks."
+      }
     },
     "fonts": [
-      { "family": "Alegreya Sans", "weights": [400, 500, 700], "source": "self-hosted fonts/alegreya-sans-*-latin.woff2", "display": "swap" },
-      { "family": "Alegreya SC", "weights": [500, 700], "source": "self-hosted fonts/alegreya-sc-*-latin.woff2", "display": "swap" }
+      {
+        "family": "Alegreya Sans",
+        "weights": [
+          400,
+          500,
+          700
+        ],
+        "source": "self-hosted fonts/alegreya-sans-*-latin.woff2",
+        "display": "swap"
+      },
+      {
+        "family": "Alegreya SC",
+        "weights": [
+          500,
+          700
+        ],
+        "source": "self-hosted fonts/alegreya-sc-*-latin.woff2",
+        "display": "swap"
+      }
     ],
     "shadows": [
-      { "name": "today-marker", "value": "inset 0 -3px 0 var(--highlight)", "purpose": "Foot bar on today's day cell. A marker, not elevation; the system has no drop shadows." }
+      {
+        "name": "today-marker",
+        "value": "inset 0 -3px 0 var(--highlight)",
+        "purpose": "Foot bar on today's day cell. A marker, not elevation; the system has no drop shadows."
+      }
     ],
     "motion": [
-      { "name": "ease", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Ease-out used by the strip slide, the chevron turn and the checkbox tick." },
-      { "name": "strip-slide", "value": "transform .55s var(--ease)", "purpose": "The one authored motion: the day strip slides so today settles under its marker. Skipped in JS and CSS under prefers-reduced-motion." },
-      { "name": "state-transition", "value": ".2s-.3s colour, background-color, border-color", "purpose": "Hover and state changes on links, cells, rows, counts." },
-      { "name": "reduced-motion", "value": "@media (prefers-reduced-motion: reduce) { transition: none; animation: none; scroll-behavior: auto }", "purpose": "All motion removed." }
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Ease-out used by the strip slide, the chevron turn and the checkbox tick."
+      },
+      {
+        "name": "strip-slide",
+        "value": "transform .55s var(--ease)",
+        "purpose": "The one authored motion: the day strip slides so today settles under its marker. Skipped in JS and CSS under prefers-reduced-motion."
+      },
+      {
+        "name": "state-transition",
+        "value": ".2s-.3s colour, background-color, border-color",
+        "purpose": "Hover and state changes on links, cells, rows, counts."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce) { transition: none; animation: none; scroll-behavior: auto }",
+        "purpose": "All motion removed."
+      }
     ],
     "breakpoints": [
-      { "name": "nav-icons-drop", "value": "1560px" },
-      { "name": "mast-wrap", "value": "1300px" },
-      { "name": "single-column", "value": "900px" },
-      { "name": "phone", "value": "560px" }
+      {
+        "name": "nav-icons-drop",
+        "value": "1560px"
+      },
+      {
+        "name": "mast-wrap",
+        "value": "1360px"
+      },
+      {
+        "name": "single-column",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      }
     ]
   },
   "components": [
@@ -77,7 +371,7 @@
       "name": "Chapter Navigation",
       "kind": "nav",
       "refersTo": "chapter-nav-link",
-      "description": "Small-caps chapter links; active is underlined in Moonlit Tan.",
+      "description": "Small-caps chapter links; active is underlined in Highlight.",
       "html": "<nav class=\"ds-nav\"><a href=\"#\">Autumn</a><a href=\"#\" class=\"active\">Winter</a><a href=\"#\">Spring</a><span class=\"ds-nav-rule\"></span><a href=\"#\">Recipes</a></nav>",
       "css": ".ds-nav { display: flex; align-items: center; gap: 2px; } .ds-nav a { padding: 8px 9px; border-radius: 8px; font: 500 17px/1 \"Alegreya SC\", serif; color: var(--muted); text-decoration: none; transition: color .2s, background-color .2s; } .ds-nav a:hover { color: var(--text); background: var(--surface); } .ds-nav a.active { color: var(--text); text-decoration: underline 2px var(--highlight); text-underline-offset: 7px; } .ds-nav a:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; } .ds-nav-rule { width: 1px; height: 22px; margin: 0 8px; background: var(--rule-strong); }"
     },
@@ -85,7 +379,7 @@
       "name": "Almanac Strip",
       "kind": "custom",
       "refersTo": "day-cell",
-      "description": "Signature ruled day strip: moon glyph, day number, mark; today has a tan foot bar, boss days are hatched.",
+      "description": "Signature ruled day strip: moon glyph, day number, mark; today has a Highlight foot bar, boss days are hatched.",
       "html": "<ol class=\"ds-strip\"><li><button class=\"ds-cell past\"><svg class=\"ds-moon\" viewBox=\"0 0 24 24\"><circle class=\"disc\" cx=\"12\" cy=\"12\" r=\"9\"/><path class=\"lit\" d=\"M12 3a9 9 0 0 1 0 18Z\"/></svg><span class=\"num\">10</span><span class=\"mark\"></span></button></li><li><button class=\"ds-cell today\"><svg class=\"ds-moon\" viewBox=\"0 0 24 24\"><circle class=\"disc\" cx=\"12\" cy=\"12\" r=\"9\"/><path class=\"lit\" d=\"M12 3a9 9 0 0 1 0 18Z\"/></svg><span class=\"num\">11</span><span class=\"mark\">Today</span></button></li><li><button class=\"ds-cell boss\"><svg class=\"ds-moon\" viewBox=\"0 0 24 24\"><circle class=\"disc\" cx=\"12\" cy=\"12\" r=\"9\"/><circle class=\"lit\" cx=\"12\" cy=\"12\" r=\"9\"/></svg><span class=\"num\">12</span><span class=\"mark\">Boss</span></button></li></ol>",
       "css": ".ds-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 72px); border-top: 3px double var(--rule-strong); border-bottom: 1px solid var(--rule-strong); } .ds-strip li + li .ds-cell { border-left: 1px solid var(--rule); } .ds-cell { width: 100%; height: 104px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 0 8px; background: none; border: 0; color: var(--muted); cursor: pointer; transition: background-color .2s, color .2s; } .ds-cell:hover { background: var(--surface); color: var(--text); } .ds-cell:focus-visible { outline: 2px solid var(--highlight); outline-offset: -2px; } .ds-moon { width: 22px; height: 22px; } .ds-moon .disc { fill: none; stroke: var(--rule-strong); stroke-width: 1.2; } .ds-moon .lit { fill: var(--highlight); } .ds-cell .num { font: 700 21px/1 \"Alegreya SC\", serif; font-variant-numeric: lining-nums tabular-nums; } .ds-cell .mark { font: 500 13px/1 \"Alegreya SC\", serif; min-height: 13px; } .ds-cell.past { color: color-mix(in oklch, var(--muted) 82%, var(--bg)); } .ds-cell.boss { background: var(--hatch); } .ds-cell.boss .mark { color: var(--alert); } .ds-cell.today { background: var(--surface-2); color: var(--text); box-shadow: inset 0 -3px 0 var(--highlight); } .ds-cell.today .mark { color: var(--highlight); }"
     },
@@ -93,7 +387,7 @@
       "name": "Checklist Item",
       "kind": "input",
       "refersTo": "checklist-row",
-      "description": "Drawn tan checkbox; ticked text fades and strikes through.",
+      "description": "Drawn Highlight checkbox; ticked text fades and strikes through.",
       "html": "<label class=\"ds-check\"><input type=\"checkbox\"><span>Craft an <strong>axe</strong>, a <strong>pickaxe</strong> and a <strong>torch</strong></span></label><label class=\"ds-check\"><input type=\"checkbox\" checked><span>20 logs</span></label>",
       "css": ".ds-check { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; align-items: start; padding: 8px 10px; border-radius: 6px; cursor: pointer; color: var(--text-soft); font: 400 18px/1.55 \"Alegreya Sans\", sans-serif; transition: background-color .2s; } .ds-check:hover { background: var(--surface); } .ds-check strong { color: var(--text); } .ds-check input { appearance: none; -webkit-appearance: none; position: relative; width: 20px; height: 20px; margin: 3px 0 0; border: 1.6px solid var(--highlight); border-radius: 4px; cursor: pointer; transition: background-color .2s cubic-bezier(.16, 1, .3, 1); } .ds-check input::after { content: \"\"; position: absolute; left: 5.5px; top: 1.5px; width: 6px; height: 11px; border: solid var(--bg); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg) scale(0); transition: transform .25s cubic-bezier(.16, 1, .3, 1); } .ds-check input:checked { background: var(--highlight); } .ds-check input:checked::after { transform: rotate(45deg) scale(1); } .ds-check input:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; } .ds-check input:checked + span { color: var(--muted); text-decoration: line-through 1.5px var(--muted); }"
     },
@@ -101,7 +395,7 @@
       "name": "Progress Count",
       "kind": "chip",
       "refersTo": "progress-count",
-      "description": "Pill count of ticked items per chapter; fills tan when done.",
+      "description": "Pill count of ticked items per chapter; fills Highlight when done.",
       "html": "<span class=\"ds-count\">3/8</span> <span class=\"ds-count done\">8/8</span>",
       "css": ".ds-count { display: inline-block; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--rule-strong); font: 500 15px/1.4 \"Alegreya SC\", serif; color: var(--muted); font-variant-numeric: lining-nums tabular-nums; transition: color .3s, border-color .3s, background-color .3s; } .ds-count.done { color: var(--bg); background: var(--highlight); border-color: var(--highlight); }"
     },
@@ -109,7 +403,7 @@
       "name": "Warning Callout",
       "kind": "card",
       "refersTo": "warning-note",
-      "description": "Hatched, Ember-bordered warning with alert icon.",
+      "description": "Hatched, Alert-bordered warning with alert icon.",
       "html": "<p class=\"ds-warn\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4 21.5 20h-19Z\"/><path d=\"M12 10v4.5M12 17.2v.3\"/></svg><span><strong>Tallbirds</strong> guard their nests. Run away and they'll stop chasing you.</span></p>",
       "css": ".ds-warn { display: flex; gap: 10px; align-items: flex-start; max-width: 72ch; margin: 0; padding: 10px 14px; border-radius: 8px; border: 1px solid color-mix(in oklch, var(--alert) 55%, transparent); background: var(--hatch), color-mix(in oklch, var(--alert) 8%, var(--bg)); color: var(--text); font: 400 17px/1.55 \"Alegreya Sans\", sans-serif; } .ds-warn svg { flex: none; color: var(--alert); margin-top: 3px; }"
     },
@@ -117,14 +411,30 @@
       "name": "Boss Block",
       "kind": "card",
       "refersTo": "boss-block",
-      "description": "Ember-framed chapter block with a hatched header bar.",
+      "description": "Alert-framed chapter block with a hatched header bar.",
       "html": "<div class=\"ds-boss\"><h3><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.5a7 7 0 0 0-7 7c0 2.4 1.2 4 2.5 5V19h9v-3.5c1.3-1 2.5-2.6 2.5-5a7 7 0 0 0-7-7Z\"/><circle cx=\"9.3\" cy=\"11.2\" r=\"1.3\"/><circle cx=\"14.7\" cy=\"11.2\" r=\"1.3\"/></svg>Deerclops <small>day 30, at night</small></h3><p><strong>Bring:</strong> 2 sets of armour, healing food, <strong>15 cactus</strong> (desert), a fresh ham bat, a pre-crafted campfire and a sign</p></div>",
       "css": ".ds-boss { padding: 0 18px 8px; border: 1px solid color-mix(in oklch, var(--alert) 55%, transparent); border-radius: 10px; color: var(--text-soft); font: 400 18px/1.55 \"Alegreya Sans\", sans-serif; } .ds-boss h3 { display: flex; align-items: center; gap: 4px 10px; margin: 0 -18px 14px; padding: 12px 18px; background: var(--hatch); border-bottom: 1px solid color-mix(in oklch, var(--alert) 40%, transparent); border-radius: 10px 10px 0 0; font: 700 21px/1.3 \"Alegreya SC\", serif; color: var(--text); } .ds-boss h3 svg { color: var(--alert); } .ds-boss strong { color: var(--text); } .ds-boss h3 small { font: 400 16px \"Alegreya Sans\", sans-serif; color: var(--muted); }"
+    },
+    {
+      "name": "Brand Medallion",
+      "kind": "custom",
+      "refersTo": "brand-medallion",
+      "description": "The artwork cropped tight to the faces, 44px, ringed like an almanac plate and left of the masthead title. The stand-in below shows the duotone range (Ink to Surface Raised); the page prints the real art through it.",
+      "html": "<span class=\"ds-medallion\" aria-hidden=\"true\"></span>",
+      "css": ".ds-medallion { position: relative; display: block; width: 44px; height: 44px; margin: 5px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, var(--text), var(--surface-2)); outline: 1px solid var(--rule-strong); outline-offset: 3px; }"
+    },
+    {
+      "name": "Footer Plate",
+      "kind": "custom",
+      "refersTo": "footer-plate",
+      "description": "The same duotone art as a 104px ringed plate beside the colophon, under a double strong rule.",
+      "html": "<span class=\"ds-plate\" aria-hidden=\"true\"></span>",
+      "css": ".ds-plate { position: relative; display: block; width: 104px; height: 104px; margin: 7px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, var(--text), var(--surface-2)); outline: 1px solid var(--rule-strong); outline-offset: 5px; }"
     }
   ],
   "narrative": {
     "northStar": "The Constant's Almanac",
-    "overview": "The page is a farmer's almanac kept by a survivor: a ruled ledger of days with the moon drawn above each one, and the year bound into seasonal chapters of provisions beneath. It is set in small caps and ink on a night-navy ground, printed rather than built: hairline rules and double rules divide the page where another guide would stack cards. It is read in two-second glances on a second monitor beside a dark game, so it stays low-glare, calm and dense with useful marks.\n\nHierarchy comes from typography and ruling, not containers. Small caps carry every name a player navigates by (chapters, days, table heads); a warm humanist sans carries the reading. Colour is quiet and almost monochrome, warm peach ink on cold navy, with one moonlit tan for \"now\" and one ember for danger. Danger also gets a material of its own: a diagonal hatch, like a ledger entry struck through for attention.\n\nThe world rejects the docs-sidebar-and-card-grid look most game guides use, and it rejects emoji in favour of one drawn line-icon set.",
+    "overview": "The page is a farmer's almanac kept by a survivor: a ruled ledger of days with the moon drawn above each one, and the year bound into seasonal chapters of provisions beneath. It is set in small caps and ink on a dark night ground, printed rather than built: hairline rules and double rules divide the page where another guide would stack cards. It is read in two-second glances on a second monitor beside a dark game, so it stays low-glare, calm and dense with useful marks.\n\nHierarchy comes from typography and ruling, not containers. Small caps carry every name a player navigates by (chapters, days, table heads); a warm humanist sans carries the reading. Colour is quiet and almost monochrome, light ink on a dark ground, with one highlight for \"now\" and one alert for danger. Danger also gets a material of its own: a diagonal hatch, like a ledger entry struck through for attention. The supplied artwork of Wilson and Willow is printed the way the rest of the page is, as a duotone drawn from the palette, so it sits in the almanac like an engraved plate, a frontispiece medallion and a faint moon.\n\nThe world rejects the docs-sidebar-and-card-grid look most game guides use, and it rejects emoji in favour of one drawn line-icon set.",
     "keyCharacteristics": [
       "Four input colours generate the entire palette; nothing else is hand-picked except the game's food colours.",
       "Ruled hairlines and double rules instead of boxed cards.",
@@ -132,35 +442,82 @@
       "Old-style figures in prose, lining tabular figures where numbers are scanned in a column.",
       "Diagonal hatch is the sign of danger, and only of danger.",
       "One authored motion: the day strip sliding to settle today under its marker.",
+      "The supplied art is always printed as a palette duotone, in ringed plates.",
       "Dark only."
     ],
     "rules": [
-      { "name": "The Four Inputs Rule", "body": "Every colour on the page is derived from `--color-1`..`--color-4` with a fixed lightness per role. Never add a hand-picked colour; add a new derived role instead. The only exceptions are the three food colours.", "section": "colors" },
-      { "name": "The Fixed Lightness Rule", "body": "A derived role keeps its input's hue and chroma but never its lightness. That is what keeps any palette dark and readable; never derive a role that inherits lightness.", "section": "colors" },
-      { "name": "The Season Accent Rule", "body": "Each season borrows one role through a local `--accent`: autumn takes Ember Alert, winter Winter Frost, spring Peach Ink, summer Moonlit Tan. Season colour shows only on the chapter icon and the season-start mark in the strip.", "section": "colors" },
-      { "name": "The Small Caps Names Rule", "body": "Anything a player navigates or counts by (chapter, day, timing, table head, progress) is set in Alegreya SC. Sentences are never set in small caps.", "section": "typography" },
-      { "name": "The Two Figures Rule", "body": "Running text uses old-style figures. Numbers read down a column or at a glance (strip days, the day field, timings, counts) use lining tabular figures.", "section": "typography" },
-      { "name": "The Ruled, Not Boxed Rule", "body": "Sections are separated by horizontal rules, not by cards or raised panels. A bordered container exists only for a warning, an aside note or a boss.", "section": "elevation" },
-      { "name": "The Hatch Is Danger Rule", "body": "The diagonal hatch (135°, 2px Ember Alert stripes at 22% every 8px) marks boss days in the strip, boss rows in \"Coming up\", boss block headers and warning callouts. Nothing else is hatched, and danger is never shown by tint alone.", "section": "elevation" }
+      {
+        "name": "The Four Inputs Rule",
+        "body": "Every colour on the page is derived from `--color-1`..`--color-4` with a fixed lightness per role. Never add a hand-picked colour; add a new derived role instead. The only exceptions are the three food colours.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Lightness Rule",
+        "body": "A derived role keeps its input's hue and chroma but never its lightness. That is what keeps any palette dark and readable; never derive a role that inherits lightness.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role Names Rule",
+        "body": "Colours are named for the job they do (Ground, Alert, Highlight, Ink), never for the hue they currently show, so a palette swap never makes a name false. Hue words belong only in the one sentence that describes the current inputs.",
+        "section": "colors"
+      },
+      {
+        "name": "The Season Accent Rule",
+        "body": "Each season borrows one role through a local `--accent`: autumn takes Alert, winter Cool, spring Ink, summer Highlight. Season colour shows only on the chapter icon and the season-name mark in the strip.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small Caps Names Rule",
+        "body": "Anything a player navigates or counts by (chapter, day, timing, table head, progress) is set in Alegreya SC. Sentences are never set in small caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Figures Rule",
+        "body": "Running text uses old-style figures. Numbers read down a column or at a glance (strip days, the day field, timings, counts) use lining tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Bold Rule",
+        "body": "One bold phrase per item. Later bold phrases in the same item drop to regular weight in Soft Ink, so warnings and bosses keep their contrast against routine tasks.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled, Not Boxed Rule",
+        "body": "Sections are separated by horizontal rules, not by cards or raised panels. A bordered container exists only for a warning, an aside note or a boss.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hatch Is Danger Rule",
+        "body": "The diagonal hatch (135deg in srgb, 2px Alert stripes at 22% every 8px) marks boss days in the strip, boss rows in \"Coming up\" when a boss is within 5 days or active this season, boss block headers and warning callouts. Nothing else is hatched, and danger is never shown by tint alone. The gradient blends in srgb because Firefox draws hard-edged stripes in OKLCH as hairlines.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Quiet Moon Rule",
+        "body": "The faint moon stays low enough that no text over it drops under 4.5:1 contrast, and it is hidden under 900px.",
+        "section": "elevation"
+      }
     ],
     "dos": [
-      "**Do** change the look only through the four inputs `--color-1`..`--color-4`. Every role re-derives from them.",
+      "**Do** change the look only through the four inputs `--color-1`..`--color-4`. Every role re-derives from them, including the printed artwork.",
       "**Do** derive any new colour role with `oklch(from var(--color-N) <fixed L> <scaled c> h)`, giving it a fixed lightness.",
+      "**Do** name colours for their role, never for their current hue.",
       "**Do** keep the food freshness colours fixed (`--food-fresh`, `--food-stale`, `--food-rotten`) to match the game.",
-      "**Do** separate sections with hairlines, dashed hairlines and the double rule (3px double Hairline Strong) rather than cards.",
-      "**Do** hatch anything that is a boss or a danger, and pair the hatch with Ember Alert.",
+      "**Do** separate sections with hairlines, dashed hairlines and the double rule (3px double Strong Rule) rather than cards.",
+      "**Do** hatch anything that is a boss or a danger, and pair the hatch with Alert. Write the gradient with `in srgb`.",
       "**Do** set names, days, timings and table heads in Alegreya SC, and reading text in Alegreya Sans held to about 70ch.",
       "**Do** use lining tabular figures for numbers read at a glance and old-style figures in prose.",
       "**Do** draw new icons in the existing set: 24px grid, 1.6 stroke, round caps and joins, `currentColor`.",
+      "**Do** print supplied artwork through the `.medallion` duotone treatment so it follows the palette.",
       "**Do** keep state transitions short (0.2–0.3s) and cut all motion under `prefers-reduced-motion`."
     ],
     "donts": [
       "**Don't** add a hand-picked colour, a light theme, or a colour that inherits its input's lightness.",
       "**Don't** use the hatch for decoration, emphasis or anything that is not danger.",
-      "**Don't** show danger by tint alone. Pair it with the hatch or an Ember-bordered frame.",
+      "**Don't** show danger by tint alone. Pair it with the hatch or an Alert-bordered frame.",
       "**Don't** add drop shadows or raised cards. Depth is tonal and ruled.",
       "**Don't** use emoji or a second icon style.",
       "**Don't** add a second authored motion. The strip slide is the only choreographed movement.",
+      "**Don't** show the supplied art in its original colours inside the page, or at an opacity that lets text over it fall below 4.5:1.",
       "**Don't** add Klei logos or game art beyond the owner-supplied logo.png. Moons and icons are drawn for this page."
     ]
   }
