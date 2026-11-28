@@ -32,14 +32,14 @@ A personal, opinionated first-year route rather than a wiki. It knows what day i
 
 - Content source: `first-year-cheat-sheet.md`. The page in `index.html` is the published copy, and edits go there.
 - Features that must stay: the day tracker (season, day of season, upcoming events), checklists saved per browser with per-section progress, section navigation that stays visible, and a reset control.
-- Dark theme only.
-- The whole colour scheme must stay swappable by editing four CSS values (`--color-1` to `--color-4`). Everything else is derived from them.
-- In-game food freshness colours (green, orange, red) are fixed to match the game.
+- Two themes with a switch in the masthead: Tokyo Night Storm (dark) and Tokyo Night Light (light). A first visit follows the system setting; a choice is saved per browser. Theme changes cross-fade over 3 seconds (instant under reduced motion).
+- Each theme's colours live in one block of named Tokyo Night colours (`--tn-*`) in `styles.css`. Every colour role maps onto them, so a theme changes in one place.
+- In-game food freshness colours stay green, orange and red to match the game, taken from each theme's own green, orange and red.
 - Day numbers depend on world settings and are guidance, not guarantees.
 
 ## Brand Commitments
 
-- Palette (user-supplied, binding): `#331D2C`, `#3F2E3E`, `#A78295`, `#EFE1D1`.
+- Themes (user-chosen, binding): Tokyo Night Storm (dark) and Tokyo Night Light (light), with colours from the official enkia/tokyo-night-vscode-theme files.
 - Voice: plain, direct, second person ("Mine the gold…", "Don't fight anything yet").
 - Unofficial fan guide. The owner supplied `logo.png` (Klei's Don't Starve Together artwork of Wilson and Willow) and chose to use it for the tab icon, masthead, page art and share image. No other Klei logos or game assets.
 
@@ -52,5 +52,5 @@ A personal, opinionated first-year route rather than a wiki. It knows what day i
 1. Glanceable first. What matters now must be readable in about two seconds from a second monitor.
 2. Know where the player is. The day, the season and the next threat lead everything else.
 3. Danger is never subtle. Warnings and boss info must stand apart from routine tasks.
-4. One source of colour. Any palette change happens in four values.
+4. One source of colour per theme. A theme changes only in its `--tn-*` block.
 5. Calm by default. Long sessions next to a dark game call for low glare and restrained motion.

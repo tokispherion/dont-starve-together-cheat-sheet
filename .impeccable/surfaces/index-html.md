@@ -9,13 +9,13 @@ related_targets: []
 
 Mode: operate. Glanced at on a second monitor beside the running game; the player sets the day, reads what is coming, and ticks provisions.
 
-Constraints: static HTML/CSS/vanilla JS; dark only; the whole palette derives from `--color-1..4` (user-pinned #331D2C #3F2E3E #A78295 #EFE1D1); food freshness colours fixed; all existing content and features stay (day tracker, saved checklists, progress, nav, reset).
+Constraints: static HTML/CSS/vanilla JS; light and dark themes (Tokyo Night Light / Tokyo Night Storm) behind a switch with a 3s cross-fade; each theme's colours sit in one `--tn-*` block; food freshness colours fixed; all existing content and features stay (day tracker, saved checklists, progress, nav, reset).
 
 ## Direction contract
 
 THESIS: The first year as a farmer's almanac for the Constant: a ruled day-strip with moon phases on top, each season a chapter of provisions beneath. It refuses the docs-sidebar-plus-cards page every game guide ships.
 
-OWN-WORLD: Dark ground from the palette (deep plum at present), ruled hairlines instead of boxes, light text, highlight-coloured moon glyphs drawn in SVG. Alegreya SC small caps for chapter heads and table labels, Alegreya Sans for reading with old-style figures in running text; day numbers (strip, day field) use lining tabular figures because they are read at a glance in a column, where old-style figures' uneven heights slow scanning. Danger is hatched (diagonal rule), never only tinted. No emoji: one authored line-icon set.
+OWN-WORLD: A ground from the active Tokyo Night theme (Storm navy or Light paper), ruled hairlines instead of boxes, ink text, highlight-coloured moon glyphs drawn in SVG. Alegreya SC small caps for chapter heads and table labels, Alegreya Sans for reading with old-style figures in running text; day numbers (strip, day field) use lining tabular figures because they are read at a glance in a column, where old-style figures' uneven heights slow scanning. Danger is hatched (diagonal rule), never only tinted. No emoji: one authored line-icon set.
 
 STORY: The player sees today on the strip, the next moon, boss and season with days hence, and the current season's chapter open below. They tick provisions, step or click a day, and open other chapters or the reference tables when needed.
 

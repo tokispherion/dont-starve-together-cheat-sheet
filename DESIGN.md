@@ -2,24 +2,42 @@
 name: DST First-Year Almanac
 description: A season-by-season almanac for a first year in Don't Starve Together, read at a glance on a second monitor.
 colors:
-  input-base: "#331D2C"
-  input-alert: "#3F2E3E"
-  input-highlight: "#A78295"
-  input-text: "#EFE1D1"
-  ground: "oklch(0.17 0.030 339.5)"
-  surface: "oklch(0.205 0.030 339.5)"
-  surface-raised: "oklch(0.24 0.030 339.5)"
-  rule: "oklch(0.29 0.025 339.5)"
-  rule-strong: "oklch(0.40 0.025 339.5)"
-  cool: "oklch(0.70 0.042 339.5)"
-  alert: "oklch(0.70 0.09 328.3)"
-  highlight: "oklch(0.82 0.07 346.4)"
-  ink: "oklch(0.91 0.026 71.1)"
-  ink-soft: "oklch(0.82 0.021 71.1)"
-  ink-faded: "oklch(0.60 0.028 32.6)"
-  food-fresh: "#8fc47a"
-  food-stale: "#e5a04b"
-  food-rotten: "#e06a5a"
+  ground: "#24283b"
+  surface: "#292e42"
+  surface-raised: "#2c324a"
+  rule: "#2d324a"
+  rule-strong: "#3b4261"
+  ink: "#c0caf5"
+  ink-soft: "#a9b1d6"
+  ink-faded: "#8a93bc"
+  highlight: "#7aa2f7"
+  alert: "#f7768e"
+  cool: "#7dcfff"
+  season-autumn: "#ff9e64"
+  season-winter: "#7dcfff"
+  season-spring: "#9ece6a"
+  season-summer: "#e0af68"
+  food-fresh: "#9ece6a"
+  food-stale: "#ff9e64"
+  food-rotten: "#f7768e"
+  ground-light: "#e6e7ed"
+  surface-light: "#dcdee3"
+  surface-raised-light: "#d6d8df"
+  rule-light: "#d0d4e3"
+  rule-strong-light: "#9da0ab"
+  ink-light: "#343b58"
+  ink-soft-light: "#363c4d"
+  ink-faded-light: "#5a607d"
+  highlight-light: "#2959aa"
+  alert-light: "#8c4351"
+  cool-light: "#006c86"
+  season-autumn-light: "#965027"
+  season-winter-light: "#006c86"
+  season-spring-light: "#385f0d"
+  season-summer-light: "#8f5e15"
+  food-fresh-light: "#385f0d"
+  food-stale-light: "#965027"
+  food-rotten-light: "#8c4351"
 typography:
   display:
     fontFamily: "Alegreya SC, Alegreya Sans, serif"
@@ -134,24 +152,24 @@ components:
 
 <!-- impeccable:design-map -->
 Name: DST First-Year Almanac
-Colors: primary: highlight oklch(0.82 0.07 346.4); secondary: alert oklch(0.70 0.09 328.3); tertiary: cool oklch(0.70 0.042 339.5); neutral: ground oklch(0.17 0.030 339.5); input: input-base #331D2C (+13 more in the sidecar)
+Colors: primary: highlight #7aa2f7; secondary: alert #f7768e; tertiary: cool #7dcfff; neutral: ground #24283b; fixed: food-fresh #9ece6a; primary: highlight-light #2959aa (+30 more in the sidecar)
 Fonts: Alegreya SC (display, headline, title, figure, label); Alegreya Sans (body)
 Spacing: gutter-sm 16px, gutter-md 24px, gutter-lg 32px, section 36px, column-gap 56px, wrap 1360px, margin-column 300px
 Radius: xs 4px, sm 6px, md 8px, lg 10px, pill 99px, round 50%
 North Star: "The Constant's Almanac"
 Rules:
-- The Four Inputs Rule. Every colour on the page is derived from `--color-1`..`--color-4` with a fixed lightness per role.
-- The Fixed Lightness Rule. A derived role keeps its input's hue and chroma but never its lightness.
-- The Role Names Rule. Colours are named for the job they do (Ground, Alert, Highlight, Ink), never for the hue they currently show, so a palette swap never makes a name false.
-- The Season Accent Rule. Each season borrows one role through a local `--accent`: autumn takes Alert, winter Cool, spring Ink, summer Highlight.
+- The Two Themes Rule. The page has exactly two themes, Tokyo Night Storm and Tokyo Night Light.
+- The Readable Theme Rule. A theme colour used for text must reach 4.5:1 on that theme's ground.
+- The Role Names Rule. Colours are named for the job they do (Ground, Alert, Highlight, Ink), never for the hue they show, so a name holds in either theme.
+- The Season Accent Rule. Each season borrows its own hue through a local `--accent`: autumn orange, winter cyan, spring green, summer yellow.
+- The Theme Fade Rule. Switching themes cross-fades every colour over 3 seconds, so the change feels like dusk or dawn rather than a flash.
 - The Small Caps Names Rule. Anything a player navigates or counts by (chapter, day, timing, table head, progress) is set in Alegreya SC.
 - The Two Figures Rule. Running text uses old-style figures.
 - The One Bold Rule. One bold phrase per item.
 - The Ruled, Not Boxed Rule. Sections are separated by horizontal rules, not by cards or raised panels.
-- The Hatch Is Danger Rule. The diagonal hatch (135deg in srgb, 2px Alert stripes at 22% every 8px) marks boss days in the strip, boss rows in "Coming up" when a boss is within 5 days or active this season, boss block headers and warning callouts.
-- (+1 more)
+- (+2 more)
 Don't:
-- Don't add a hand-picked colour, a light theme, or a colour that inherits its input's lightness.
+- Don't add a hand-picked colour, a third theme, or a text colour under 4.5:1 on its theme's ground.
 - Don't use the hatch for decoration, emphasis or anything that is not danger.
 - Don't show danger by tint alone.
 - Don't add drop shadows or raised cards.
@@ -159,5 +177,5 @@ Don't:
 - Don't add a third authored motion.
 - Don't show the supplied art in its original colours inside the page, or at an opacity that lets text over it fall below 4.5:1.
 - Don't add Klei logos or game art beyond the owner-supplied logo.png.
-Map: .impeccable/design.json
+Map: app.js
 Full: .impeccable/design-full.md (read a section when you need its detail)

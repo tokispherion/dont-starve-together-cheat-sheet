@@ -1,259 +1,549 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T12:38:39.478Z",
+  "generatedAt": "2026-11-28T13:48:24.155Z",
   "title": "Design System: DST First-Year Almanac",
   "extensions": {
     "colorMeta": {
-      "input-base": {
-        "role": "input",
-        "displayName": "Input 1 · Base (ground, rules, winter)",
-        "canonical": "--color-1: #331D2C",
-        "tonalRamp": [
-          "#12070f",
-          "#35212f",
-          "#573f4f",
-          "#7a6071",
-          "#9e8394",
-          "#c3a8b9",
-          "#e2cddb",
-          "#f7eaf2"
-        ]
-      },
-      "input-alert": {
-        "role": "input",
-        "displayName": "Input 2 · Alert (danger, bosses, autumn)",
-        "canonical": "--color-2: #3F2E3E",
-        "tonalRamp": [
-          "#100810",
-          "#322331",
-          "#534152",
-          "#756274",
-          "#998597",
-          "#beaabc",
-          "#decfdd",
-          "#f4ebf3"
-        ]
-      },
-      "input-highlight": {
-        "role": "input",
-        "displayName": "Input 3 · Highlight (today, ticks, moons, summer)",
-        "canonical": "--color-3: #A78295",
-        "tonalRamp": [
-          "#14060e",
-          "#3a1f2e",
-          "#5d3c4d",
-          "#805d6f",
-          "#a58093",
-          "#caa5b7",
-          "#e7cbd9",
-          "#fae9f1"
-        ]
-      },
-      "input-text": {
-        "role": "input",
-        "displayName": "Input 4 · Text (headings, body, spring)",
-        "canonical": "--color-4: #EFE1D1",
-        "tonalRamp": [
-          "#0f0a05",
-          "#30271c",
-          "#514638",
-          "#736759",
-          "#978a7b",
-          "#bbafa0",
-          "#dcd2c7",
-          "#f3ede7"
-        ]
-      },
       "ground": {
         "role": "neutral",
-        "displayName": "Ground",
-        "canonical": "--bg: oklch(from var(--color-1) 0.17 calc(c * .7) h)",
+        "displayName": "Ground (Storm)",
+        "canonical": "--bg: var(--tn-bg)",
         "tonalRamp": [
-          "#10080e",
-          "#32242d",
-          "#53424d",
-          "#75626f",
-          "#998592",
-          "#beaab7",
-          "#decfd9",
-          "#f4ebf1"
+          "#080a14",
+          "#242839",
+          "#42465b",
+          "#63687e",
+          "#858ba2",
+          "#aab0c7",
+          "#cfd3e5",
+          "#ebeef8"
+        ]
+      },
+      "ground-light": {
+        "role": "neutral",
+        "displayName": "Ground (Light)",
+        "canonical": "--bg: var(--tn-bg) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#28292d",
+          "#46474c",
+          "#68686e",
+          "#8b8c91",
+          "#b0b1b6",
+          "#d3d4d8",
+          "#eeeef1"
         ]
       },
       "surface": {
         "role": "neutral",
-        "displayName": "Surface",
-        "canonical": "--surface: oklch(from var(--color-1) 0.205 calc(c * .7) h)",
+        "displayName": "Surface (Storm)",
+        "canonical": "--surface: var(--tn-line)",
         "tonalRamp": [
-          "#10080e",
-          "#32242d",
-          "#53424d",
-          "#75626f",
-          "#998592",
-          "#beaab7",
-          "#decfd9",
-          "#f4ebf1"
+          "#080a15",
+          "#232839",
+          "#41475c",
+          "#62687f",
+          "#848ba3",
+          "#a9b0c8",
+          "#ced4e6",
+          "#ebeef9"
+        ]
+      },
+      "surface-light": {
+        "role": "neutral",
+        "displayName": "Surface (Light)",
+        "canonical": "--surface: var(--tn-line) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#27292c",
+          "#46484c",
+          "#67696d",
+          "#8a8c91",
+          "#afb1b5",
+          "#d3d4d8",
+          "#edeef0"
         ]
       },
       "surface-raised": {
         "role": "neutral",
-        "displayName": "Surface Raised",
-        "canonical": "--surface-2: oklch(from var(--color-1) 0.24 calc(c * .7) h)",
+        "displayName": "Surface Raised (Storm)",
+        "canonical": "--surface-2: var(--tn-select)",
         "tonalRamp": [
-          "#10080e",
-          "#32242d",
-          "#53424d",
-          "#75626f",
-          "#998592",
-          "#beaab7",
-          "#decfd9",
-          "#f4ebf1"
+          "#080a16",
+          "#22283c",
+          "#404660",
+          "#606883",
+          "#838ba7",
+          "#a8b0cc",
+          "#cdd3e9",
+          "#eaeefb"
+        ]
+      },
+      "surface-raised-light": {
+        "role": "neutral",
+        "displayName": "Surface Raised (Light)",
+        "canonical": "--surface-2: var(--tn-select) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#27292d",
+          "#46474d",
+          "#67696f",
+          "#8a8c92",
+          "#afb1b7",
+          "#d3d4d9",
+          "#edeef1"
         ]
       },
       "rule": {
         "role": "neutral",
-        "displayName": "Rule",
-        "canonical": "--rule: oklch(from var(--color-1) 0.29 calc(c * .6) h)",
+        "displayName": "Rule (Storm)",
+        "canonical": "--rule: var(--tn-guide)",
         "tonalRamp": [
-          "#0f090d",
-          "#31252c",
-          "#51434c",
-          "#73646e",
-          "#978791",
-          "#bcacb6",
-          "#ddd0d8",
-          "#f3ecf1"
+          "#080a16",
+          "#23273c",
+          "#40465f",
+          "#616782",
+          "#848ba7",
+          "#a9b0cc",
+          "#ced3e9",
+          "#ebeefb"
+        ]
+      },
+      "rule-light": {
+        "role": "neutral",
+        "displayName": "Rule (Light)",
+        "canonical": "--rule: var(--tn-guide) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#090b11",
+          "#262832",
+          "#444753",
+          "#656875",
+          "#888c99",
+          "#adb0be",
+          "#d1d4de",
+          "#eceef4"
         ]
       },
       "rule-strong": {
         "role": "neutral",
-        "displayName": "Strong Rule",
-        "canonical": "--rule-strong: oklch(from var(--color-1) 0.40 calc(c * .6) h)",
+        "displayName": "Strong Rule (Storm)",
+        "canonical": "--rule-strong: var(--tn-gutter)",
         "tonalRamp": [
-          "#0f090d",
-          "#31252c",
-          "#51434c",
-          "#73646e",
-          "#978791",
-          "#bcacb6",
-          "#ddd0d8",
-          "#f3ecf1"
+          "#070a19",
+          "#212741",
+          "#3e4665",
+          "#5f6788",
+          "#828aad",
+          "#a6afd2",
+          "#ccd3ee",
+          "#eaeefd"
         ]
       },
-      "cool": {
-        "role": "tertiary",
-        "displayName": "Cool",
-        "canonical": "--cool: oklch(from var(--color-1) 0.70 max(c, .04) h)",
+      "rule-strong-light": {
+        "role": "neutral",
+        "displayName": "Strong Rule (Light)",
+        "canonical": "--rule-strong: var(--tn-gutter) under [data-theme=\"light\"]",
         "tonalRamp": [
-          "#12070f",
-          "#35212f",
-          "#573f4f",
-          "#7a6071",
-          "#9e8394",
-          "#c3a8b9",
-          "#e2cdda",
-          "#f7eaf2"
-        ]
-      },
-      "alert": {
-        "role": "secondary",
-        "displayName": "Alert",
-        "canonical": "--alert: oklch(from var(--color-2) 0.70 max(c, .09) h)",
-        "tonalRamp": [
-          "#160316",
-          "#3d173c",
-          "#613460",
-          "#855583",
-          "#aa78a8",
-          "#cf9ecd",
-          "#ecc6e9",
-          "#fde6fb"
-        ]
-      },
-      "highlight": {
-        "role": "primary",
-        "displayName": "Highlight",
-        "canonical": "--highlight: oklch(from var(--color-3) 0.82 max(c, .07) h)",
-        "tonalRamp": [
-          "#17040f",
-          "#3e1b2f",
-          "#63374f",
-          "#875871",
-          "#ac7b95",
-          "#d1a0ba",
-          "#edc8db",
-          "#fee7f2"
+          "#0a0b0f",
+          "#262830",
+          "#454751",
+          "#666873",
+          "#898c96",
+          "#aeb1bb",
+          "#d2d4dc",
+          "#edeef3"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "--text: oklch(from var(--color-4) 0.91 c h)",
+        "displayName": "Ink (Storm)",
+        "canonical": "--text: var(--tn-fg)",
         "tonalRamp": [
-          "#0f0a05",
-          "#30271c",
-          "#514639",
-          "#736759",
-          "#978a7b",
-          "#bbafa1",
-          "#dcd3c8",
-          "#f3ede7"
+          "#07091a",
+          "#212644",
+          "#3e4569",
+          "#5e668c",
+          "#818ab2",
+          "#a6afd7",
+          "#cbd3f1",
+          "#e9eeff"
+        ]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Ink (Light)",
+        "canonical": "--text: var(--tn-fg) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#070a18",
+          "#212740",
+          "#3e4664",
+          "#5f6787",
+          "#828bac",
+          "#a7b0d1",
+          "#ccd3ed",
+          "#eaeefd"
         ]
       },
       "ink-soft": {
         "role": "neutral",
-        "displayName": "Soft Ink",
-        "canonical": "--text-soft: oklch(from var(--color-4) 0.82 calc(c * .8) h)",
+        "displayName": "Soft Ink (Storm)",
+        "canonical": "--text-soft: var(--tn-fg-editor)",
         "tonalRamp": [
-          "#0f0a06",
-          "#2f271f",
-          "#4f463c",
-          "#71675c",
-          "#958a7f",
-          "#b9afa4",
-          "#dbd3ca",
-          "#f2eee8"
+          "#080a19",
+          "#222741",
+          "#3f4565",
+          "#606788",
+          "#838aad",
+          "#a7afd2",
+          "#cdd3ee",
+          "#eaeefd"
+        ]
+      },
+      "ink-soft-light": {
+        "role": "neutral",
+        "displayName": "Soft Ink (Light)",
+        "canonical": "--text-soft: var(--tn-fg-editor) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#080b13",
+          "#232837",
+          "#414759",
+          "#62687b",
+          "#858c9f",
+          "#aab1c4",
+          "#ced4e3",
+          "#ebeef7"
         ]
       },
       "ink-faded": {
         "role": "neutral",
-        "displayName": "Faded Ink",
-        "canonical": "--muted: color-mix(in oklch, var(--text) 58%, var(--bg))",
+        "displayName": "Faded Ink (Storm)",
+        "canonical": "--muted: var(--tn-fg-faded)",
         "tonalRamp": [
-          "#120907",
-          "#342421",
-          "#56423e",
-          "#78635f",
-          "#9c8681",
-          "#c1aba6",
-          "#e1d0cc",
-          "#f6ecea"
+          "#07091a",
+          "#212644",
+          "#3e4569",
+          "#5e668d",
+          "#818ab2",
+          "#a6afd7",
+          "#cbd3f1",
+          "#e9eeff"
+        ]
+      },
+      "ink-faded-light": {
+        "role": "neutral",
+        "displayName": "Faded Ink (Light)",
+        "canonical": "--muted: var(--tn-fg-faded) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#080a17",
+          "#23273e",
+          "#404661",
+          "#616784",
+          "#848aa9",
+          "#a9afce",
+          "#ced3ea",
+          "#ebeefc"
+        ]
+      },
+      "highlight": {
+        "role": "primary",
+        "displayName": "Highlight (Storm)",
+        "canonical": "--highlight: var(--tn-blue)",
+        "tonalRamp": [
+          "#00052c",
+          "#092162",
+          "#22428e",
+          "#4165b4",
+          "#6389dc",
+          "#8bb0fd",
+          "#c0d5fe",
+          "#e7efff"
+        ]
+      },
+      "highlight-light": {
+        "role": "primary",
+        "displayName": "Highlight (Light)",
+        "canonical": "--highlight: var(--tn-blue) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#00062c",
+          "#002362",
+          "#134291",
+          "#3566b8",
+          "#588be0",
+          "#84b2fd",
+          "#bdd6fe",
+          "#e6efff"
+        ]
+      },
+      "alert": {
+        "role": "secondary",
+        "displayName": "Alert (Storm)",
+        "canonical": "--alert: var(--tn-red)",
+        "tonalRamp": [
+          "#200005",
+          "#52011c",
+          "#870233",
+          "#b03553",
+          "#da5c75",
+          "#fd889c",
+          "#fec2c9",
+          "#ffe8ea"
+        ]
+      },
+      "alert-light": {
+        "role": "secondary",
+        "displayName": "Alert (Light)",
+        "canonical": "--alert: var(--tn-red) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#1e0006",
+          "#4b0f1f",
+          "#732d3c",
+          "#994f5c",
+          "#c0727f",
+          "#e698a4",
+          "#fec2ca",
+          "#ffe8eb"
+        ]
+      },
+      "cool": {
+        "role": "tertiary",
+        "displayName": "Cool (Storm)",
+        "canonical": "--cool: var(--tn-cyan)",
+        "tonalRamp": [
+          "#000d18",
+          "#002d42",
+          "#004e6f",
+          "#14719d",
+          "#4396c3",
+          "#6ebbe8",
+          "#a6ddfe",
+          "#def2ff"
+        ]
+      },
+      "cool-light": {
+        "role": "tertiary",
+        "displayName": "Cool (Light)",
+        "canonical": "--cool: var(--tn-cyan) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#000e14",
+          "#002e3b",
+          "#005064",
+          "#14748e",
+          "#4398b4",
+          "#6fbed9",
+          "#a6def3",
+          "#d8f4ff"
+        ]
+      },
+      "season-autumn": {
+        "role": "tertiary",
+        "displayName": "Autumn (Storm)",
+        "canonical": "--season-autumn: var(--tn-orange)",
+        "tonalRamp": [
+          "#1a0400",
+          "#441b00",
+          "#713406",
+          "#a24e0e",
+          "#cd7035",
+          "#f39761",
+          "#fdc7a9",
+          "#ffeade"
+        ]
+      },
+      "season-autumn-light": {
+        "role": "tertiary",
+        "displayName": "Autumn (Light)",
+        "canonical": "--season-autumn: var(--tn-orange) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#1a0400",
+          "#451b00",
+          "#743100",
+          "#9a542b",
+          "#c1774f",
+          "#e79d76",
+          "#fec6a9",
+          "#ffeadf"
+        ]
+      },
+      "season-winter": {
+        "role": "tertiary",
+        "displayName": "Winter (Storm)",
+        "canonical": "--season-winter: var(--tn-cyan)",
+        "tonalRamp": [
+          "#000d18",
+          "#002d42",
+          "#004e6f",
+          "#14719d",
+          "#4396c3",
+          "#6ebbe8",
+          "#a6ddfe",
+          "#def2ff"
+        ]
+      },
+      "season-winter-light": {
+        "role": "tertiary",
+        "displayName": "Winter (Light)",
+        "canonical": "--season-winter: var(--tn-cyan) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#000e14",
+          "#002e3b",
+          "#005064",
+          "#14748e",
+          "#4398b4",
+          "#6fbed9",
+          "#a6def3",
+          "#d8f4ff"
+        ]
+      },
+      "season-spring": {
+        "role": "tertiary",
+        "displayName": "Spring (Storm)",
+        "canonical": "--season-spring: var(--tn-green)",
+        "tonalRamp": [
+          "#050f00",
+          "#1c3000",
+          "#335200",
+          "#4d7802",
+          "#6f9c38",
+          "#95c264",
+          "#bfe29d",
+          "#e2f7d0"
+        ]
+      },
+      "season-spring-light": {
+        "role": "tertiary",
+        "displayName": "Spring (Light)",
+        "canonical": "--season-spring: var(--tn-green) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#040f00",
+          "#183100",
+          "#2f5303",
+          "#4e762a",
+          "#709b4e",
+          "#96c076",
+          "#c0e0a9",
+          "#e3f6d6"
+        ]
+      },
+      "season-summer": {
+        "role": "tertiary",
+        "displayName": "Summer (Storm)",
+        "canonical": "--season-summer: var(--tn-yellow)",
+        "tonalRamp": [
+          "#140800",
+          "#3a2400",
+          "#614004",
+          "#8c5f0b",
+          "#b1823a",
+          "#d6a865",
+          "#f1ce9e",
+          "#ffebd1"
+        ]
+      },
+      "season-summer-light": {
+        "role": "tertiary",
+        "displayName": "Summer (Light)",
+        "canonical": "--season-summer: var(--tn-yellow) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#150800",
+          "#3b2301",
+          "#643e02",
+          "#8e5d14",
+          "#b4813e",
+          "#d9a668",
+          "#f3cda0",
+          "#feebd5"
         ]
       },
       "food-fresh": {
         "role": "fixed",
-        "displayName": "Food Fresh",
-        "canonical": "#8fc47a"
+        "displayName": "Food Fresh (Storm)",
+        "canonical": "--food-fresh: var(--tn-green)",
+        "tonalRamp": [
+          "#050f00",
+          "#1c3000",
+          "#335200",
+          "#4d7802",
+          "#6f9c38",
+          "#95c264",
+          "#bfe29d",
+          "#e2f7d0"
+        ]
+      },
+      "food-fresh-light": {
+        "role": "fixed",
+        "displayName": "Food Fresh (Light)",
+        "canonical": "--food-fresh: var(--tn-green) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#040f00",
+          "#183100",
+          "#2f5303",
+          "#4e762a",
+          "#709b4e",
+          "#96c076",
+          "#c0e0a9",
+          "#e3f6d6"
+        ]
       },
       "food-stale": {
         "role": "fixed",
-        "displayName": "Food Stale",
-        "canonical": "#e5a04b"
+        "displayName": "Food Stale (Storm)",
+        "canonical": "--food-stale: var(--tn-orange)",
+        "tonalRamp": [
+          "#1a0400",
+          "#441b00",
+          "#713406",
+          "#a24e0e",
+          "#cd7035",
+          "#f39761",
+          "#fdc7a9",
+          "#ffeade"
+        ]
+      },
+      "food-stale-light": {
+        "role": "fixed",
+        "displayName": "Food Stale (Light)",
+        "canonical": "--food-stale: var(--tn-orange) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#1a0400",
+          "#451b00",
+          "#743100",
+          "#9a542b",
+          "#c1774f",
+          "#e79d76",
+          "#fec6a9",
+          "#ffeadf"
+        ]
       },
       "food-rotten": {
         "role": "fixed",
-        "displayName": "Food Rotten",
-        "canonical": "#e06a5a"
+        "displayName": "Food Rotten (Storm)",
+        "canonical": "--food-rotten: var(--tn-red)",
+        "tonalRamp": [
+          "#200005",
+          "#52011c",
+          "#870233",
+          "#b03553",
+          "#da5c75",
+          "#fd889c",
+          "#fec2c9",
+          "#ffe8ea"
+        ]
+      },
+      "food-rotten-light": {
+        "role": "fixed",
+        "displayName": "Food Rotten (Light)",
+        "canonical": "--food-rotten: var(--tn-red) under [data-theme=\"light\"]",
+        "tonalRamp": [
+          "#1e0006",
+          "#4b0f1f",
+          "#732d3c",
+          "#994f5c",
+          "#c0727f",
+          "#e698a4",
+          "#fec2ca",
+          "#ffe8eb"
+        ]
       }
-    },
-    "paletteGenerator": {
-      "inputs": [
-        "--color-1",
-        "--color-2",
-        "--color-3",
-        "--color-4"
-      ],
-      "method": "OKLCH relative colour: each role keeps its input's hue and chroma (scaled or floored) and fixes lightness, so any four inputs re-theme the page and it stays dark and legible. Colours are named by role, so names survive a palette swap. Frontmatter colour values are the resolved roles for the current inputs #331D2C #3F2E3E #A78295 #EFE1D1. Supplied artwork is printed as a duotone from the same roles.",
-      "hatch": "--hatch: repeating-linear-gradient(135deg in srgb, color-mix(in oklch, var(--alert) 22%, transparent) 0 2px, transparent 2px 8px)"
     },
     "typographyMeta": {
       "display": {
@@ -334,6 +624,16 @@
         "name": "reduced-motion",
         "value": "@media (prefers-reduced-motion: reduce) { transition: none; animation: none; scroll-behavior: auto }",
         "purpose": "All motion removed."
+      },
+      {
+        "name": "theme-fade",
+        "value": "3s cubic-bezier(.4, 0, .2, 1) on every registered colour role",
+        "purpose": "Switching themes cross-fades the whole page like dusk or dawn. Instant under prefers-reduced-motion."
+      },
+      {
+        "name": "switch-knob",
+        "value": "transform .45s var(--ease)",
+        "purpose": "The theme switch knob slides under the active icon."
       }
     ],
     "breakpoints": [
@@ -353,7 +653,14 @@
         "name": "phone",
         "value": "560px"
       }
-    ]
+    ],
+    "themes": {
+      "source": "enkia/tokyo-night-vscode-theme: tokyo-night-storm-color-theme.json (dark) and tokyo-night-light-color-theme.json (light)",
+      "switching": "data-theme=\"dark\" | \"light\" on <html>, set before first paint from the saved choice (localStorage dst-theme) or prefers-color-scheme. Each theme is a --tn-* block in styles.css; roles map onto it.",
+      "fade": "Every role is registered with @property (syntax <color>) and transitions on :root over 3s cubic-bezier(.4, 0, .2, 1); instant under prefers-reduced-motion.",
+      "duotone": "Art prints between --duo-light and --duo-dark: Storm ink over list-selection navy; Light paper over ink.",
+      "hatch": "--hatch: repeating-linear-gradient(135deg in srgb, color-mix(in oklch, var(--alert) 22%, transparent) 0 2px, transparent 2px 8px)"
+    }
   },
   "components": [
     {
@@ -435,40 +742,61 @@
       "description": "The same duotone art as a 104px ringed plate beside the colophon, under a double strong rule.",
       "html": "<span class=\"ds-plate\" aria-hidden=\"true\"></span>",
       "css": ".ds-plate { position: relative; display: block; width: 104px; height: 104px; margin: 7px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, var(--text), var(--surface-2)); outline: 1px solid var(--rule-strong); outline-offset: 5px; }"
+    },
+    {
+      "name": "Theme Switch",
+      "kind": "custom",
+      "refersTo": "theme-switch",
+      "description": "Light/dark switch in the masthead: sun left, moon right, a Highlight knob slides under the active one.",
+      "html": "<button class=\"ds-switch\" type=\"button\" role=\"switch\" aria-checked=\"true\" aria-label=\"Dark theme\"><span class=\"ds-knob\"></span><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5\"/></svg><svg class=\"on\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M19.5 14.8A8 8 0 0 1 9.2 4.5a8 8 0 1 0 10.3 10.3Z\"/></svg></button>",
+      "css": ".ds-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; width: 60px; height: 32px; padding: 0 3px; border-radius: 99px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--muted); cursor: pointer; } .ds-switch:hover { border-color: var(--highlight); } .ds-switch:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; } .ds-knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--highlight); transform: translateX(28px); transition: transform .45s cubic-bezier(.16, 1, .3, 1); } .ds-switch svg { position: relative; } .ds-switch svg.on { color: var(--bg); }"
+    },
+    {
+      "name": "Back to Top",
+      "kind": "button",
+      "refersTo": "back-to-top",
+      "description": "Fixed bottom-right button whose ring is the scroll-progress bar.",
+      "html": "<button class=\"ds-top\" type=\"button\" aria-label=\"Back to top\" style=\"--p: 62\"><svg class=\"ring\" viewBox=\"0 0 56 56\" aria-hidden=\"true\"><circle class=\"track\" cx=\"28\" cy=\"28\" r=\"26.5\"/><circle class=\"bar\" cx=\"28\" cy=\"28\" r=\"26.5\" pathLength=\"100\"/></svg><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"position:relative\"><path d=\"M12 19V5M5.5 11.5 12 5l6.5 6.5\"/></svg></button>",
+      "css": ".ds-top { position: relative; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--text-soft); cursor: pointer; } .ds-top:hover { background: var(--surface-2); color: var(--text); } .ds-top:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; } .ds-top .ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); } .ds-top circle { fill: none; stroke-width: 3; } .ds-top .track { stroke: var(--rule-strong); } .ds-top .bar { stroke: var(--highlight); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc((100 - var(--p, 0)) * 1px); }"
     }
   ],
   "narrative": {
     "northStar": "The Constant's Almanac",
-    "overview": "The page is a farmer's almanac kept by a survivor: a ruled ledger of days with the moon drawn above each one, and the year bound into seasonal chapters of provisions beneath. It is set in small caps and ink on a dark night ground, printed rather than built: hairline rules and double rules divide the page where another guide would stack cards. It is read in two-second glances on a second monitor beside a dark game, so it stays low-glare, calm and dense with useful marks.\n\nHierarchy comes from typography and ruling, not containers. Small caps carry every name a player navigates by (chapters, days, table heads); a warm humanist sans carries the reading. Colour is quiet and almost monochrome, light ink on a dark ground, with one highlight for \"now\" and one alert for danger. Danger also gets a material of its own: a diagonal hatch, like a ledger entry struck through for attention. The supplied artwork of Wilson and Willow is printed the way the rest of the page is, as a duotone drawn from the palette, so it sits in the almanac like an engraved plate, a frontispiece medallion and a large moon that drifts slowly behind the page.\n\nThe world rejects the docs-sidebar-and-card-grid look most game guides use, and it rejects emoji in favour of one drawn line-icon set.",
+    "overview": "The page is a farmer's almanac kept by a survivor: a ruled ledger of days with the moon drawn above each one, and the year bound into seasonal chapters of provisions beneath. It is set in small caps and ink on a Tokyo Night ground, Storm by night or Light by day, printed rather than built: hairline rules and double rules divide the page where another guide would stack cards. It is read in two-second glances on a second monitor beside a dark game, so it stays low-glare, calm and dense with useful marks.\n\nHierarchy comes from typography and ruling, not containers. Small caps carry every name a player navigates by (chapters, days, table heads); a warm humanist sans carries the reading. Colour comes from Tokyo Night: quiet ink on the ground, one blue highlight for \"now\", one red for danger, and a hue per season. Danger also gets a material of its own: a diagonal hatch, like a ledger entry struck through for attention. The supplied artwork of Wilson and Willow is printed the way the rest of the page is, as a duotone drawn from the palette, so it sits in the almanac like an engraved plate, a frontispiece medallion and a large moon that drifts slowly behind the page.\n\nThe world rejects the docs-sidebar-and-card-grid look most game guides use, and it rejects emoji in favour of one drawn line-icon set.",
     "keyCharacteristics": [
-      "Four input colours generate the entire palette; nothing else is hand-picked except the game's food colours.",
+      "Two themes, Tokyo Night Storm and Tokyo Night Light, each one block of named theme colours; nothing is hand-picked.",
       "Ruled hairlines and double rules instead of boxed cards.",
       "Alegreya SC small caps for anything named or counted; Alegreya Sans for reading.",
       "Old-style figures in prose, lining tabular figures where numbers are scanned in a column.",
       "Diagonal hatch is the sign of danger, and only of danger.",
       "Two authored motions: the day strip sliding to settle today under its marker, and the slow parallax drift of the moon behind the page.",
-      "The supplied art is always printed as a palette duotone, in ringed plates.",
-      "Dark only."
+      "The supplied art is always printed as a duotone in the active theme's colours.",
+      "A light/dark switch with a 3s cross-fade; a first visit follows the system setting."
     ],
     "rules": [
       {
-        "name": "The Four Inputs Rule",
-        "body": "Every colour on the page is derived from `--color-1`..`--color-4` with a fixed lightness per role. Never add a hand-picked colour; add a new derived role instead. The only exceptions are the three food colours.",
+        "name": "The Two Themes Rule",
+        "body": "The page has exactly two themes, Tokyo Night Storm and Tokyo Night Light. Every colour comes from the active theme's `--tn-*` block through a role; never hand-pick a colour in a component.",
         "section": "colors"
       },
       {
-        "name": "The Fixed Lightness Rule",
-        "body": "A derived role keeps its input's hue and chroma but never its lightness. That is what keeps any palette dark and readable; never derive a role that inherits lightness.",
+        "name": "The Readable Theme Rule",
+        "body": "A theme colour used for text must reach 4.5:1 on that theme's ground. Where the VS Code colour falls short (Storm's sidebar grey), lift it toward the theme's own foreground just enough to pass, and note the lift.",
         "section": "colors"
       },
       {
         "name": "The Role Names Rule",
-        "body": "Colours are named for the job they do (Ground, Alert, Highlight, Ink), never for the hue they currently show, so a palette swap never makes a name false. Hue words belong only in the one sentence that describes the current inputs.",
+        "body": "Colours are named for the job they do (Ground, Alert, Highlight, Ink), never for the hue they show, so a name holds in either theme. Hue words belong only in the sentence that describes a theme.",
         "section": "colors"
       },
       {
         "name": "The Season Accent Rule",
-        "body": "Each season borrows one role through a local `--accent`: autumn takes Alert, winter Cool, spring Ink, summer Highlight. Season colour shows only on the chapter icon and the season-name mark in the strip.",
+        "body": "Each season borrows its own hue through a local `--accent`: autumn orange, winter cyan, spring green, summer yellow. Season colour shows only on the chapter icon and the season-name mark in the strip.",
+        "section": "colors"
+      },
+      {
+        "name": "The Theme Fade Rule",
+        "body": "Switching themes cross-fades every colour over 3 seconds, so the change feels like dusk or dawn rather than a flash. The roles are registered colours and transition together from the root, so stripes, tints and the duotone art follow frame by frame. Under reduced motion the switch is instant.",
         "section": "colors"
       },
       {
@@ -503,20 +831,20 @@
       }
     ],
     "dos": [
-      "**Do** change the look only through the four inputs `--color-1`..`--color-4`. Every role re-derives from them, including the printed artwork.",
-      "**Do** derive any new colour role with `oklch(from var(--color-N) <fixed L> <scaled c> h)`, giving it a fixed lightness.",
+      "**Do** change a theme only in its `--tn-*` block, using colours from the Tokyo Night theme files.",
+      "**Do** add a new colour role by mapping it onto a `--tn-*` colour in both themes, and register it with `@property` so the theme fade carries it.",
       "**Do** name colours for their role, never for their current hue.",
-      "**Do** keep the food freshness colours fixed (`--food-fresh`, `--food-stale`, `--food-rotten`) to match the game.",
+      "**Do** keep the food freshness colours green, orange and red, from each theme's own hues.",
       "**Do** separate sections with hairlines, dashed hairlines and the double rule (3px double Strong Rule) rather than cards.",
       "**Do** hatch anything that is a boss or a danger, and pair the hatch with Alert. Write the gradient with `in srgb`.",
       "**Do** set names, days, timings and table heads in Alegreya SC, and reading text in Alegreya Sans held to about 70ch.",
       "**Do** use lining tabular figures for numbers read at a glance and old-style figures in prose.",
       "**Do** draw new icons in the existing set: 24px grid, 1.6 stroke, round caps and joins, `currentColor`.",
-      "**Do** print supplied artwork through the `.medallion` duotone treatment so it follows the palette.",
+      "**Do** print supplied artwork through the `.medallion` duotone treatment so it follows the theme.",
       "**Do** keep state transitions short (0.2–0.3s) and cut all motion under `prefers-reduced-motion`."
     ],
     "donts": [
-      "**Don't** add a hand-picked colour, a light theme, or a colour that inherits its input's lightness.",
+      "**Don't** add a hand-picked colour, a third theme, or a text colour under 4.5:1 on its theme's ground.",
       "**Don't** use the hatch for decoration, emphasis or anything that is not danger.",
       "**Don't** show danger by tint alone. Pair it with the hatch or an Alert-bordered frame.",
       "**Don't** add drop shadows or raised cards. Depth is tonal and ruled.",

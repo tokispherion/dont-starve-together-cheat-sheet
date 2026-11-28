@@ -17,8 +17,30 @@
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Match the browser/phone toolbar to the palette-derived background.
-  $('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
+  /* ---------- Theme: Tokyo Night Storm (dark) / Tokyo Night Light ---------- */
+  // The head script already chose the theme before first paint. The switch flips it and saves the choice;
+  // the colours cross-fade over 3s in CSS. Until someone picks a theme, it follows the system setting.
+  const root = document.documentElement;
+  const themeToggle = $('#theme-toggle');
+  const systemLight = matchMedia('(prefers-color-scheme: light)');
+
+  function syncTheme() {
+    const dark = root.dataset.theme !== 'light';
+    themeToggle.setAttribute('aria-checked', String(dark));
+    themeToggle.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    // The browser/phone toolbar takes the theme's background (the final value, not the mid-fade one).
+    $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--tn-bg').trim();
+  }
+  function setTheme(theme, save) {
+    root.dataset.theme = theme;
+    if (save) store.set('dst-theme', theme);
+    syncTheme();
+  }
+  themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light', true));
+  systemLight.addEventListener('change', (e) => {
+    if (store.get('dst-theme', null) === null) setTheme(e.matches ? 'light' : 'dark', false);
+  });
+  syncTheme();
 
   /* ---------- Checklists ---------- */
   // Ticks are saved under each checkbox's stable data-key. Older visits saved them under
@@ -312,21 +334,40 @@
   );
   $$('.chapter, .ref').forEach((s) => spy.observe(s));
 
-  /* ---------- Parallax: the moon drifts slowly against the scroll ---------- */
-  // Scroll progress (0 at the top, 1 at the bottom) maps to a gentle +-DRIFT_RANGE px slide, so the art
-  // moves far slower than the content and never leaves the screen. Skipped under reduced motion.
+  /* ---------- Scroll effects: the moon's parallax and the back-to-top ring ---------- */
+  // One passive, frame-throttled listener turns scroll progress (0 at the top, 1 at the bottom) into:
+  //  - the moon's drift: a gentle +-DRIFT_RANGE px slide, far slower than the content (skipped under
+  //    reduced motion), and
+  //  - the back-to-top button's ring (--p, 0 to 100), which fills as you scroll down and drains as you
+  //    scroll up. The button appears once you are past SHOW_AFTER px.
   const moonlayer = $('.moonlayer');
-  if (moonlayer && !reduceMotion.matches) {
-    const DRIFT_RANGE = 170;
-    let ticking = false;
-    const drift = () => {
-      ticking = false;
-      const max = document.documentElement.scrollHeight - innerHeight;
-      const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  const toTop = $('#to-top');
+  const DRIFT_RANGE = 170;
+  const SHOW_AFTER = 120;
+  let scrollTicking = false;
+
+  function onScroll() {
+    scrollTicking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    if (moonlayer && !reduceMotion.matches) {
       moonlayer.style.setProperty('--drift', `${((0.5 - progress) * 2 * DRIFT_RANGE).toFixed(1)}px`);
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
-    addEventListener('resize', drift);
-    drift();
+    }
+    if (toTop) {
+      toTop.style.setProperty('--p', (progress * 100).toFixed(1));
+      toTop.classList.toggle('show', scrollY > SHOW_AFTER);
+    }
   }
+  addEventListener('scroll', () => {
+    if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  addEventListener('resize', onScroll);
+
+  // Glides up (the page's CSS makes it an instant jump under reduced motion), then hands keyboard focus
+  // back to the title, because the button hides itself once you are at the top.
+  toTop?.addEventListener('click', () => {
+    scrollTo({ top: 0 });
+    $('.title a')?.focus({ preventScroll: true });
+  });
+  onScroll();
 })();

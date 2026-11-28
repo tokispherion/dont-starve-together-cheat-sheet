@@ -2,24 +2,42 @@
 name: DST First-Year Almanac
 description: A season-by-season almanac for a first year in Don't Starve Together, read at a glance on a second monitor.
 colors:
-  input-base: "#331D2C"
-  input-alert: "#3F2E3E"
-  input-highlight: "#A78295"
-  input-text: "#EFE1D1"
-  ground: "oklch(0.17 0.030 339.5)"
-  surface: "oklch(0.205 0.030 339.5)"
-  surface-raised: "oklch(0.24 0.030 339.5)"
-  rule: "oklch(0.29 0.025 339.5)"
-  rule-strong: "oklch(0.40 0.025 339.5)"
-  cool: "oklch(0.70 0.042 339.5)"
-  alert: "oklch(0.70 0.09 328.3)"
-  highlight: "oklch(0.82 0.07 346.4)"
-  ink: "oklch(0.91 0.026 71.1)"
-  ink-soft: "oklch(0.82 0.021 71.1)"
-  ink-faded: "oklch(0.60 0.028 32.6)"
-  food-fresh: "#8fc47a"
-  food-stale: "#e5a04b"
-  food-rotten: "#e06a5a"
+  ground: "#24283b"
+  surface: "#292e42"
+  surface-raised: "#2c324a"
+  rule: "#2d324a"
+  rule-strong: "#3b4261"
+  ink: "#c0caf5"
+  ink-soft: "#a9b1d6"
+  ink-faded: "#8a93bc"
+  highlight: "#7aa2f7"
+  alert: "#f7768e"
+  cool: "#7dcfff"
+  season-autumn: "#ff9e64"
+  season-winter: "#7dcfff"
+  season-spring: "#9ece6a"
+  season-summer: "#e0af68"
+  food-fresh: "#9ece6a"
+  food-stale: "#ff9e64"
+  food-rotten: "#f7768e"
+  ground-light: "#e6e7ed"
+  surface-light: "#dcdee3"
+  surface-raised-light: "#d6d8df"
+  rule-light: "#d0d4e3"
+  rule-strong-light: "#9da0ab"
+  ink-light: "#343b58"
+  ink-soft-light: "#363c4d"
+  ink-faded-light: "#5a607d"
+  highlight-light: "#2959aa"
+  alert-light: "#8c4351"
+  cool-light: "#006c86"
+  season-autumn-light: "#965027"
+  season-winter-light: "#006c86"
+  season-spring-light: "#385f0d"
+  season-summer-light: "#8f5e15"
+  food-fresh-light: "#385f0d"
+  food-stale-light: "#965027"
+  food-rotten-light: "#8c4351"
 typography:
   display:
     fontFamily: "Alegreya SC, Alegreya Sans, serif"
@@ -136,58 +154,60 @@ components:
 
 **Creative North Star: "The Constant's Almanac"**
 
-The page is a farmer's almanac kept by a survivor: a ruled ledger of days with the moon drawn above each one, and the year bound into seasonal chapters of provisions beneath. It is set in small caps and ink on a dark night ground, printed rather than built: hairline rules and double rules divide the page where another guide would stack cards. It is read in two-second glances on a second monitor beside a dark game, so it stays low-glare, calm and dense with useful marks.
+The page is a farmer's almanac kept by a survivor: a ruled ledger of days with the moon drawn above each one, and the year bound into seasonal chapters of provisions beneath. It is set in small caps and ink on a Tokyo Night ground, Storm by night or Light by day, printed rather than built: hairline rules and double rules divide the page where another guide would stack cards. It is read in two-second glances on a second monitor beside a dark game, so it stays low-glare, calm and dense with useful marks.
 
-Hierarchy comes from typography and ruling, not containers. Small caps carry every name a player navigates by (chapters, days, table heads); a warm humanist sans carries the reading. Colour is quiet and almost monochrome, light ink on a dark ground, with one highlight for "now" and one alert for danger. Danger also gets a material of its own: a diagonal hatch, like a ledger entry struck through for attention. The supplied artwork of Wilson and Willow is printed the way the rest of the page is, as a duotone drawn from the palette, so it sits in the almanac like an engraved plate, a frontispiece medallion and a large moon that drifts slowly behind the page.
+Hierarchy comes from typography and ruling, not containers. Small caps carry every name a player navigates by (chapters, days, table heads); a warm humanist sans carries the reading. Colour comes from Tokyo Night: quiet ink on the ground, one blue highlight for "now", one red for danger, and a hue per season. Danger also gets a material of its own: a diagonal hatch, like a ledger entry struck through for attention. The supplied artwork of Wilson and Willow is printed the way the rest of the page is, as a duotone drawn from the palette, so it sits in the almanac like an engraved plate, a frontispiece medallion and a large moon that drifts slowly behind the page.
 
 The world rejects the docs-sidebar-and-card-grid look most game guides use, and it rejects emoji in favour of one drawn line-icon set.
 
 **Key Characteristics:**
-- Four input colours generate the entire palette; nothing else is hand-picked except the game's food colours.
+- Two themes, Tokyo Night Storm and Tokyo Night Light, each one block of named theme colours; nothing is hand-picked.
 - Ruled hairlines and double rules instead of boxed cards.
 - Alegreya SC small caps for anything named or counted; Alegreya Sans for reading.
 - Old-style figures in prose, lining tabular figures where numbers are scanned in a column.
 - Diagonal hatch is the sign of danger, and only of danger.
 - Two authored motions: the day strip sliding to settle today under its marker, and the slow parallax drift of the moon behind the page.
-- The supplied art is always printed as a palette duotone, in ringed plates.
-- Dark only.
+- The supplied art is always printed as a duotone in the active theme's colours.
+- A light/dark switch with a 3s cross-fade; a first visit follows the system setting.
 
 ## Colors
 
-A dark night ground with light ink, lit by a single highlight and a single alert, all generated from four inputs.
+Two themes taken from Tokyo Night: Storm for dark, Light for light. Each has a quiet ink-on-ground base, one blue highlight for "now", one red for danger, and a hue of its own for each season.
 
-The palette is a generator, not a list. Four inputs sit at the top of the stylesheet (`--color-1` to `--color-4`); every role is derived from one of them with OKLCH relative colour, which keeps the input's hue and chroma (scaled or floored per role) and fixes the lightness. Any four colours therefore re-theme the whole page and it stays dark and legible. Colours are named by role so the names survive a palette swap. The values in the frontmatter are the resolved roles for the current inputs (#331D2C, #3F2E3E, #A78295, #EFE1D1), which give a deep plum ground, cream ink, a rose highlight and a mauve alert; the derivation formulas in `.impeccable/design.json` are the source of truth.
+The colours are not invented here. Each theme is one block of named Tokyo Night colours (`--tn-*`) at the top of the stylesheet, copied from the official VS Code theme files (enkia/tokyo-night-vscode-theme), and every role on the page maps onto those names. The frontmatter lists each role for Storm and, with a `-light` suffix, for Light. A theme is changed only in its `--tn-*` block. Colours are named by role, so the names hold in either theme.
 
 ### Primary
-- **Highlight** (from input 3, lightness 0.82, chroma floored at 0.07): the "now" colour. Today's foot marker in the strip, the lit part of moon glyphs, checkbox strokes and fills, the active nav underline, soon-due "Coming up" timings, numbered-step markers, the done progress count, the season readout, focus rings, caret and selection. It also accents summer.
+- **Highlight** (Storm blue #7aa2f7 / Light blue #2959aa): the "now" colour. Today's foot marker in the strip, the lit part of moon glyphs, checkbox strokes and fills, the active nav underline, soon-due "Coming up" timings, numbered-step markers, the done progress count, the season readout, the theme switch knob, the back-to-top ring, focus rings, caret and selection.
 
 ### Secondary
-- **Alert** (from input 2, lightness 0.70, chroma floored at 0.09): danger only. Boss-row icons and timings, warning-callout borders and icons, the boss-block frame, `.danger` text in meter tables, and the source tint of the hatch. It also accents autumn, the default season accent.
+- **Alert** (Storm red #f7768e / Light red #8c4351): danger only. Boss-row icons and timings, warning-callout borders and icons, the boss-block frame, `.danger` text in meter tables, and the source tint of the hatch.
 
 ### Tertiary
-- **Cool** (from input 1, lightness 0.70, chroma floored at 0.04): the winter season accent, used for the winter chapter icon and the winter mark in the strip.
+- **Season hues**: autumn orange, winter cyan, spring green, summer yellow, each from the theme. They mark only the chapter icon and the season-name mark in the strip. **Cool** is the theme's cyan, shared with winter.
 
 ### Neutral
-- **Ground** (input 1, lightness 0.17, chroma ×0.7): the page background and the masthead (96% opaque).
-- **Surface** (lightness 0.205): hover wash on nav links, day cells and checklist rows; resting fill of the day steppers.
-- **Surface Raised** (lightness 0.24): today's day cell, stepper hover, and the shadow lift inside the duotone art.
-- **Rule** (lightness 0.29, chroma ×0.6): day-cell dividers, row rules, dashed block separators.
-- **Strong Rule** (lightness 0.40): chapter dividers, the strip's double rule, table heads, the moon disc outline, stepper borders, plate rings, scrollbar thumb.
-- **Ink** (input 4, lightness 0.91): headings, `strong`, today's number, warning text, and the light end of the duotone art. Also the spring accent.
-- **Soft Ink** (lightness 0.82, chroma ×0.8): body text and later bold phrases inside an item.
-- **Faded Ink** (Ink mixed 58% into Ground in OKLCH): captions, inactive nav, day ranges, ticked items, `small`.
+- **Ground** (Storm editor background / Light editor background): the page background and the masthead (96% opaque).
+- **Surface** (the editor's line highlight): hover wash on nav links, day cells and checklist rows; resting fill of the steppers, the theme switch and the back-to-top button.
+- **Surface Raised** (Storm list selection / Light sidebar): today's day cell, stepper hover, back-to-top hover.
+- **Rule** (indent-guide colour): day-cell dividers, row rules, dashed block separators.
+- **Strong Rule** (line-number colour): chapter dividers, the strip's double rule, table heads, the moon disc outline, stepper and switch borders, plate rings, the back-to-top track, scrollbar thumb.
+- **Ink** (the theme's variable colour): headings, `strong`, today's number, warning text.
+- **Soft Ink** (Storm editor foreground / Light sidebar foreground): body text, later bold phrases in an item, and notes on hatched headers.
+- **Faded Ink** (Storm sidebar foreground lifted 25% toward the editor foreground for 4.5:1 / Light error foreground): captions, inactive nav, day ranges, ticked items, `small`.
 
-### Fixed colours
-- **Food Fresh / Stale / Rotten** (green, orange, red in the frontmatter): the in-game freshness colours, fixed on purpose so they match what the player sees in the game. They never follow the palette inputs and are used only for freshness text.
+### Food colours
+- **Food Fresh / Stale / Rotten**: green, orange and red, as the game shows freshness, taken from each theme's own green, orange and red so they stay readable in both.
 
 ### Named Rules
-**The Four Inputs Rule.** Every colour on the page is derived from `--color-1`..`--color-4` with a fixed lightness per role. Never add a hand-picked colour; add a new derived role instead. The only exceptions are the three food colours.
+**The Two Themes Rule.** The page has exactly two themes, Tokyo Night Storm and Tokyo Night Light. Every colour comes from the active theme's `--tn-*` block through a role; never hand-pick a colour in a component.
 
-**The Fixed Lightness Rule.** A derived role keeps its input's hue and chroma but never its lightness. That is what keeps any palette dark and readable; never derive a role that inherits lightness.
+**The Readable Theme Rule.** A theme colour used for text must reach 4.5:1 on that theme's ground. Where the VS Code colour falls short (Storm's sidebar grey), lift it toward the theme's own foreground just enough to pass, and note the lift.
 
-**The Role Names Rule.** Colours are named for the job they do (Ground, Alert, Highlight, Ink), never for the hue they currently show, so a palette swap never makes a name false. Hue words belong only in the one sentence that describes the current inputs.
+**The Role Names Rule.** Colours are named for the job they do (Ground, Alert, Highlight, Ink), never for the hue they show, so a name holds in either theme. Hue words belong only in the sentence that describes a theme.
 
-**The Season Accent Rule.** Each season borrows one role through a local `--accent`: autumn takes Alert, winter Cool, spring Ink, summer Highlight. Season colour shows only on the chapter icon and the season-name mark in the strip.
+**The Season Accent Rule.** Each season borrows its own hue through a local `--accent`: autumn orange, winter cyan, spring green, summer yellow. Season colour shows only on the chapter icon and the season-name mark in the strip.
+
+**The Theme Fade Rule.** Switching themes cross-fades every colour over 3 seconds, so the change feels like dusk or dawn rather than a flash. The roles are registered colours and transition together from the root, so stripes, tints and the duotone art follow frame by frame. Under reduced motion the switch is instant.
 
 ## Typography
 
@@ -213,7 +233,7 @@ The palette is a generator, not a list. Four inputs sit at the top of the styles
 
 ## Layout
 
-A single 1360px column centred with 32px gutters (24px under 1360px, 16px under 560px). At the top sits the sticky masthead, 68px tall, with the brand (medallion and title), chapter nav and day stepper in one row. Under 1360px the nav wraps to a second full-width row and the masthead grows to 112px (100px under 560px). Nav icons drop out under 1560px so the row holds. When the nav can still scroll sideways, a fade at its right edge says so.
+A single 1360px column centred with 32px gutters (24px under 1360px, 16px under 560px). At the top sits the sticky masthead, 68px tall, with the brand (medallion and title), chapter nav and day stepper in one row. Under 1360px the nav wraps to a second full-width row and the masthead grows to 112px (100px under 560px). The nav is text only, so the brand, nav, day control and theme switch hold one row. When the nav can still scroll sideways, a fade at its right edge says so.
 
 Below it the almanac strip runs full width: 21 equal day cells (fewer on narrower screens), 104px tall (92px on phones), divided by hairlines and bounded by a double rule above and a single strong rule below. Under 900px a season headline ("Winter · day 9 of 15") sits above it, because the masthead readout is hidden there. Then comes the spread: a fluid chapter column and a 300px sticky margin column ("Coming up", the leave-base check, a note, the reset link) with a 56px gap. Under 900px the spread collapses to one column: "Coming up" and the leave-base check stay above the chapters, and the rest of the margin moves below them.
 
@@ -246,9 +266,15 @@ Precise and tactile: the masthead's day control.
 ### Brand Medallion
 The artwork cropped tight to the two faces, a 44px circle (38px on phones) left of the masthead title, with a 1px Strong Rule ring offset 3px. Printed as a duotone: the art is greyscale at raised contrast, multiplied onto Ink, then lifted to Surface Raised so shadows land on the night ground.
 
+### Theme Switch
+A 60 × 32px pill in the masthead (beside the title on phones), Surface fill, Strong Rule border (Highlight on hover). A sun sits on the left and a moon on the right; a 24px Highlight knob slides under the active one over 0.45s, and the active icon turns Ground. It is a `role="switch"` button, on for dark, so screen readers announce its state.
+
+### Back to Top
+A 56px circle fixed 24px from the bottom-right corner (16px on phones), Surface fill with a drawn up-arrow in Soft Ink. Around its edge a 3px ring is the scroll-progress bar: a Strong Rule track with a Highlight arc that fills clockwise from the top as you scroll down and drains as you scroll up. It fades in after 120px of scroll, glides back to the top on click (instant under reduced motion), and hands keyboard focus to the title.
+
 ### Chapter Navigation
-- Alegreya SC 500 17px links in Faded Ink, with 8px 9px padding and an 8px radius, scrolling horizontally without a scrollbar.
-- Hover: Ink on Surface. Active: Ink with a 2px Highlight underline offset 7px. Current season: Highlight icon, or Highlight text once icons drop out.
+- Alegreya SC 500 17px links in Faded Ink, text only, with 8px 6px padding and an 8px radius, scrolling horizontally without a scrollbar.
+- Hover: Ink on Surface. Active: Ink with a 2px Highlight underline offset 7px. Current season: Highlight text.
 - A 1px Strong Rule divider separates the seasons from the reference links.
 
 ### Almanac Strip (signature)
@@ -290,20 +316,20 @@ The day control and the page's identity. Each cell is a button: a moon glyph, th
 ## Do's and Don'ts
 
 ### Do:
-- **Do** change the look only through the four inputs `--color-1`..`--color-4`. Every role re-derives from them, including the printed artwork.
-- **Do** derive any new colour role with `oklch(from var(--color-N) <fixed L> <scaled c> h)`, giving it a fixed lightness.
+- **Do** change a theme only in its `--tn-*` block, using colours from the Tokyo Night theme files.
+- **Do** add a new colour role by mapping it onto a `--tn-*` colour in both themes, and register it with `@property` so the theme fade carries it.
 - **Do** name colours for their role, never for their current hue.
-- **Do** keep the food freshness colours fixed (`--food-fresh`, `--food-stale`, `--food-rotten`) to match the game.
+- **Do** keep the food freshness colours green, orange and red, from each theme's own hues.
 - **Do** separate sections with hairlines, dashed hairlines and the double rule (3px double Strong Rule) rather than cards.
 - **Do** hatch anything that is a boss or a danger, and pair the hatch with Alert. Write the gradient with `in srgb`.
 - **Do** set names, days, timings and table heads in Alegreya SC, and reading text in Alegreya Sans held to about 70ch.
 - **Do** use lining tabular figures for numbers read at a glance and old-style figures in prose.
 - **Do** draw new icons in the existing set: 24px grid, 1.6 stroke, round caps and joins, `currentColor`.
-- **Do** print supplied artwork through the `.medallion` duotone treatment so it follows the palette.
+- **Do** print supplied artwork through the `.medallion` duotone treatment so it follows the theme.
 - **Do** keep state transitions short (0.2–0.3s) and cut all motion under `prefers-reduced-motion`.
 
 ### Don't:
-- **Don't** add a hand-picked colour, a light theme, or a colour that inherits its input's lightness.
+- **Don't** add a hand-picked colour, a third theme, or a text colour under 4.5:1 on its theme's ground.
 - **Don't** use the hatch for decoration, emphasis or anything that is not danger.
 - **Don't** show danger by tint alone. Pair it with the hatch or an Alert-bordered frame.
 - **Don't** add drop shadows or raised cards. Depth is tonal and ruled.

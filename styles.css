@@ -5,45 +5,123 @@
 @font-face { font-family: "Alegreya SC"; font-weight: 500; font-display: swap; src: url("fonts/alegreya-sc-500-latin.woff2") format("woff2"); }
 @font-face { font-family: "Alegreya SC"; font-weight: 700; font-display: swap; src: url("fonts/alegreya-sc-700-latin.woff2") format("woff2"); }
 
-/* ---------- Tokens ---------- */
-:root {
+/* ---------- Themes ----------
+   Two themes, each taken from its VS Code theme (enkia/tokyo-night-vscode-theme):
+     dark   Tokyo Night Storm      light   Tokyo Night Light
+   To restyle a theme, edit only its --tn-* block. The page's roles (--bg, --text, ...) map onto
+   those names below, so nothing else needs to change. The inline script in index.html picks the
+   theme before first paint (saved choice, else the system setting); the toggle switches it. */
+
+:root, :root[data-theme="dark"] {
   color-scheme: dark;
+  /* Tokyo Night Storm */
+  --tn-bg:        #24283b;  /* editor.background */
+  --tn-line:      #292e42;  /* editor.lineHighlightBackground */
+  --tn-select:    #2c324a;  /* list.activeSelectionBackground */
+  --tn-guide:     #2d324a;  /* editorIndentGuide.background1 */
+  --tn-gutter:    #3b4261;  /* editorLineNumber.foreground */
+  --tn-fg:        #c0caf5;  /* variables */
+  --tn-fg-editor: #a9b1d6;  /* editor.foreground */
+  --tn-fg-faded:  #8a93bc;  /* sideBar.foreground #8089b3, lifted 25% toward the editor foreground for 4.5:1 */
+  --tn-blue:      #7aa2f7;
+  --tn-red:       #f7768e;
+  --tn-cyan:      #7dcfff;
+  --tn-orange:    #ff9e64;
+  --tn-yellow:    #e0af68;
+  --tn-green:     #9ece6a;  /* strings */
+}
 
-  /* ================= PALETTE: change these 4 colours =================
-     Any 4 colours work. Only their hue and tint are used. Brightness is
-     set for you below, so the page always stays dark and readable.
-       1  base       night ground, rules, winter
-       2  alert      danger, warnings, boss nights, autumn
-       3  highlight  today, ticks, moon glyphs, progress, summer
-       4  text       headings and body text, spring                       */
-  --color-1: #331D2C;
-  --color-2: #3F2E3E;
-  --color-3: #A78295;
-  --color-4: #EFE1D1;
-  /* ==================================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+  /* Tokyo Night Light */
+  --tn-bg:        #e6e7ed;  /* editor.background */
+  --tn-line:      #dcdee3;  /* editor.lineHighlightBackground */
+  --tn-select:    #d6d8df;  /* sideBar.background */
+  --tn-guide:     #d0d4e3;  /* editorIndentGuide.background1 */
+  --tn-gutter:    #9da0ab;  /* editorLineNumber.foreground */
+  --tn-fg:        #343b58;  /* variables */
+  --tn-fg-editor: #363c4d;  /* sideBar.foreground */
+  --tn-fg-faded:  #5a607d;  /* errorForeground, 5:1 */
+  --tn-blue:      #2959aa;
+  --tn-red:       #8c4351;
+  --tn-cyan:      #006c86;
+  --tn-orange:    #965027;
+  --tn-yellow:    #8f5e15;
+  --tn-green:     #385f0d;  /* strings */
+}
 
-  /* Derived from the palette. No need to edit below. */
-  --bg:        oklch(from var(--color-1) 0.17 calc(c * .7) h);
-  --surface:   oklch(from var(--color-1) 0.205 calc(c * .7) h);
-  --surface-2: oklch(from var(--color-1) 0.24 calc(c * .7) h);
-  --rule:      oklch(from var(--color-1) 0.29 calc(c * .6) h);
-  --rule-strong: oklch(from var(--color-1) 0.40 calc(c * .6) h);
-  --cool:      oklch(from var(--color-1) 0.70 max(c, .04) h);
-  --alert:     oklch(from var(--color-2) 0.70 max(c, .09) h);
-  --highlight: oklch(from var(--color-3) 0.82 max(c, .07) h);
-  --text:      oklch(from var(--color-4) 0.91 c h);
-  --text-soft: oklch(from var(--color-4) 0.82 calc(c * .8) h);
-  --muted:     color-mix(in oklch, var(--text) 58%, var(--bg));
+/* Roles are registered colours, so a theme switch animates every one of them, and everything built
+   from them (stripes, tints, the duotone art) follows frame by frame. */
+@property --bg          { syntax: "<color>"; inherits: true; initial-value: #24283b; }
+@property --surface     { syntax: "<color>"; inherits: true; initial-value: #292e42; }
+@property --surface-2   { syntax: "<color>"; inherits: true; initial-value: #2c324a; }
+@property --rule        { syntax: "<color>"; inherits: true; initial-value: #2d324a; }
+@property --rule-strong { syntax: "<color>"; inherits: true; initial-value: #3b4261; }
+@property --text        { syntax: "<color>"; inherits: true; initial-value: #c0caf5; }
+@property --text-soft   { syntax: "<color>"; inherits: true; initial-value: #a9b1d6; }
+@property --muted       { syntax: "<color>"; inherits: true; initial-value: #8a93bc; }
+@property --highlight   { syntax: "<color>"; inherits: true; initial-value: #7aa2f7; }
+@property --alert       { syntax: "<color>"; inherits: true; initial-value: #f7768e; }
+@property --cool        { syntax: "<color>"; inherits: true; initial-value: #7dcfff; }
+@property --season-autumn { syntax: "<color>"; inherits: true; initial-value: #ff9e64; }
+@property --season-winter { syntax: "<color>"; inherits: true; initial-value: #7dcfff; }
+@property --season-spring { syntax: "<color>"; inherits: true; initial-value: #9ece6a; }
+@property --season-summer { syntax: "<color>"; inherits: true; initial-value: #e0af68; }
+@property --food-fresh  { syntax: "<color>"; inherits: true; initial-value: #9ece6a; }
+@property --food-stale  { syntax: "<color>"; inherits: true; initial-value: #ff9e64; }
+@property --food-rotten { syntax: "<color>"; inherits: true; initial-value: #f7768e; }
+@property --duo-light   { syntax: "<color>"; inherits: true; initial-value: #c0caf5; }
+@property --duo-dark    { syntax: "<color>"; inherits: true; initial-value: #2c324a; }
+
+:root {
+  /* Roles, mapped onto the theme's colours */
+  --bg:          var(--tn-bg);
+  --surface:     var(--tn-line);
+  --surface-2:   var(--tn-select);
+  --rule:        var(--tn-guide);
+  --rule-strong: var(--tn-gutter);
+  --text:        var(--tn-fg);
+  --text-soft:   var(--tn-fg-editor);
+  --muted:       var(--tn-fg-faded);
+  --highlight:   var(--tn-blue);
+  --alert:       var(--tn-red);
+  --cool:        var(--tn-cyan);
+  /* Each season has its own hue from the theme */
+  --season-autumn: var(--tn-orange);
+  --season-winter: var(--tn-cyan);
+  --season-spring: var(--tn-green);
+  --season-summer: var(--tn-yellow);
+  /* In-game food freshness: green, orange, red, as in the game, from the theme's own green/orange/red */
+  --food-fresh:  var(--tn-green);
+  --food-stale:  var(--tn-orange);
+  --food-rotten: var(--tn-red);
+  /* The supplied art is printed as a duotone between these two */
+  --duo-light:   var(--tn-fg);
+  --duo-dark:    var(--tn-select);
+
   /* "in srgb": Firefox draws hard-edged stripes in oklch as hairlines, so blend in srgb */
   --hatch: repeating-linear-gradient(135deg in srgb,
              color-mix(in oklch, var(--alert) 22%, transparent) 0 2px,
              transparent 2px 8px);
 
-  /* In-game food freshness colours: fixed on purpose, they match the game */
-  --food-fresh: #8fc47a;
-  --food-stale: #e5a04b;
-  --food-rotten: #e06a5a;
+  /* The 3s theme cross-fade. Only theme switches change these values, so nothing else is slowed. */
+  --theme-fade: 3s cubic-bezier(.4, 0, .2, 1);
+  transition: --bg var(--theme-fade), --surface var(--theme-fade), --surface-2 var(--theme-fade),
+    --rule var(--theme-fade), --rule-strong var(--theme-fade), --text var(--theme-fade),
+    --text-soft var(--theme-fade), --muted var(--theme-fade), --highlight var(--theme-fade),
+    --alert var(--theme-fade), --cool var(--theme-fade), --season-autumn var(--theme-fade),
+    --season-winter var(--theme-fade), --season-spring var(--theme-fade), --season-summer var(--theme-fade),
+    --food-fresh var(--theme-fade), --food-stale var(--theme-fade), --food-rotten var(--theme-fade),
+    --duo-light var(--theme-fade), --duo-dark var(--theme-fade);
+}
 
+/* Light paper: the art prints dark ink on light paper instead */
+:root[data-theme="light"] {
+  --duo-light: var(--tn-bg);
+  --duo-dark:  var(--tn-fg);
+}
+
+:root {
   --sans: "Alegreya Sans", system-ui, sans-serif;
   --sc: "Alegreya SC", "Alegreya Sans", serif;
   --ease: cubic-bezier(.16, 1, .3, 1);
@@ -90,11 +168,11 @@ button { font: inherit; color: inherit; }
   vertical-align: -.2em;
 }
 
-/* season accents (autumn = alert by default) */
-[data-season] { --accent: var(--alert); }
-[data-season="winter"] { --accent: var(--cool); }
-[data-season="spring"] { --accent: var(--text); }
-[data-season="summer"] { --accent: var(--highlight); }
+/* season accents: each season takes its own hue from the theme (autumn by default) */
+[data-season] { --accent: var(--season-autumn); }
+[data-season="winter"] { --accent: var(--season-winter); }
+[data-season="spring"] { --accent: var(--season-spring); }
+[data-season="summer"] { --accent: var(--season-summer); }
 
 /* ---------- Masthead ---------- */
 .mast {
@@ -105,7 +183,7 @@ button { font: inherit; color: inherit; }
 .mast-in {
   max-width: var(--wrap); margin: 0 auto; padding: 0 32px;
   min-height: var(--mast-h);
-  display: flex; align-items: center; gap: 28px;
+  display: flex; align-items: center; gap: 20px;
 }
 
 .brand { display: flex; align-items: center; gap: 14px; flex: none; }
@@ -114,7 +192,7 @@ button { font: inherit; color: inherit; }
    so it re-themes with --color-1..4 like everything else. Used as a medallion, a plate and a moon. */
 .medallion, .moonmark {
   position: relative; isolation: isolate; display: block; flex: none;
-  border-radius: 50%; overflow: hidden; background: var(--text);
+  border-radius: 50%; overflow: hidden; background: var(--duo-light);
 }
 .medallion img, .moonmark img {
   display: block; width: 100%; height: 100%; object-fit: cover;
@@ -122,7 +200,7 @@ button { font: inherit; color: inherit; }
 }
 .medallion::after, .moonmark::after {
   content: ""; position: absolute; inset: 0;
-  background: var(--surface-2); mix-blend-mode: lighten;
+  background: var(--duo-dark); mix-blend-mode: lighten;
 }
 /* Ringed like an almanac plate: a hairline, a gap of night, then the art */
 .brand .medallion { width: 44px; height: 44px; outline: 1px solid var(--rule-strong); outline-offset: 3px; margin: 3px; }
@@ -141,7 +219,7 @@ button { font: inherit; color: inherit; }
 .chapter-nav a {
   position: relative;
   display: inline-flex; align-items: center; gap: 7px;
-  padding: 8px 9px; border-radius: 8px;
+  padding: 8px 6px; border-radius: 8px;
   font: 500 17px/1 var(--sc); color: var(--muted);
   text-decoration: none; white-space: nowrap;
   transition: color .2s, background-color .2s;
@@ -149,7 +227,7 @@ button { font: inherit; color: inherit; }
 .chapter-nav a:hover { color: var(--text); background: var(--surface); }
 .chapter-nav a.active { color: var(--text); text-decoration: underline 2px var(--highlight); text-underline-offset: 7px; }
 .chapter-nav a.now .ico { color: var(--highlight); }
-.nav-rule { flex: none; width: 1px; height: 22px; margin: 0 8px; background: var(--rule-strong); }
+.nav-rule { flex: none; width: 1px; height: 22px; margin: 0 4px; background: var(--rule-strong); }
 
 .day-ctl { display: flex; align-items: center; gap: 6px; flex: none; }
 .step {
@@ -370,6 +448,8 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 28px 32px 72px; }
   border-radius: 10px 10px 0 0;
 }
 .block.boss h3 .ico { color: var(--alert); width: 24px; height: 24px; }
+/* small notes on the hatched header use body text, which stays above 4.5:1 on the stripes */
+.block.boss h3 small { color: var(--text-soft); }
 
 /* ---------- Reference tables ---------- */
 .ref { margin-top: 48px; }
@@ -426,32 +506,70 @@ li, p, td { text-wrap: pretty; }
 
 /* A faint moon behind the almanac, kept quiet so no text loses contrast over it */
 main { position: relative; isolation: isolate; overflow-x: clip; }
-/* Parallax moon. The layer is fixed and viewport-sized. The text column is 1296px wide (648px each side
-   of centre), so the mask holds the art at the dim, contrast-safe level (14% x 19% = about 2.7%) out to
-   664px, then opens to full by 764px: in the side margins of wide screens the art shows at 14%, and no
-   text ever sits on the brighter part. app.js sets --drift from scroll progress. */
-.moonlayer {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  mask-image: linear-gradient(90deg,
-    #000 0, #000 calc(50% - 764px),
-    rgb(0 0 0 / .19) calc(50% - 664px), rgb(0 0 0 / .19) calc(50% + 664px),
-    #000 calc(50% + 764px), #000 100%);
-}
+/* Parallax moon, centred behind the page. It sits under the text column, so it is held at one even,
+   contrast-safe strength per theme (--moon-strength, checked so no text over it drops under 4.5:1).
+   app.js sets --drift from scroll progress. */
+.moonlayer { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+:root { --moon-strength: .045; }
+:root[data-theme="light"] { --moon-strength: .06; }
 .moonmark {
-  position: absolute; top: 50%; right: -9vmin;
-  width: min(80vmin, 840px); height: min(80vmin, 840px); opacity: .14;
-  transform: translateY(calc(-50% + var(--drift, 0px)));
+  position: absolute; top: 50%; left: 50%;
+  width: min(80vmin, 840px); height: min(80vmin, 840px); opacity: var(--moon-strength);
+  transform: translate(-50%, calc(-50% + var(--drift, 0px)));
   will-change: transform;
   mask-image: radial-gradient(circle, #000 50%, transparent 70%);
 }
 .moonmark img { object-position: 50% 30%; }
 
+/* ---------- Theme switch: sun (light) | moon (dark), the knob slides under the active one ---------- */
+.theme-toggle {
+  position: relative; flex: none;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center;
+  width: 60px; height: 32px; padding: 0 3px; border-radius: 99px;
+  border: 1px solid var(--rule-strong); background: var(--surface); cursor: pointer;
+  transition: border-color .2s;
+}
+.theme-toggle:hover { border-color: var(--highlight); }
+.theme-toggle .knob {
+  position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--highlight); transition: transform .45s var(--ease);
+}
+:root:not([data-theme="light"]) .theme-toggle .knob { transform: translateX(28px); }
+.theme-toggle .ico { position: relative; width: 16px; height: 16px; color: var(--muted); transition: color .45s var(--ease); }
+:root:not([data-theme="light"]) .theme-toggle .moon-ico,
+:root[data-theme="light"] .theme-toggle .sun { color: var(--bg); }
+
+/* ---------- Back to top, ringed by a scroll-progress bar ---------- */
+.to-top {
+  position: fixed; z-index: 30;
+  right: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  display: grid; place-items: center;
+  width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--surface); color: var(--text-soft); cursor: pointer;
+  /* hidden until you have scrolled a little; visibility keeps it out of the tab order meanwhile */
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s .3s,
+              background-color .2s, color .2s;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.to-top:hover { background: var(--surface-2); color: var(--text); }
+.to-top:active { transform: scale(.94); }
+.to-top .ico { position: relative; width: 22px; height: 22px; }
+
+/* The ring: pathLength=100 makes --p (0 to 100) the filled share of the circle, starting at the top */
+.to-top-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.to-top-ring circle { fill: none; stroke-width: 3; }
+.to-top-ring .track { stroke: var(--rule-strong); }
+.to-top-ring .bar {
+  stroke: var(--highlight); stroke-linecap: round;
+  stroke-dasharray: 100; stroke-dashoffset: calc((100 - var(--p, 0)) * 1px); /* a length, which Firefox needs */
+}
+
 /* ---------- Narrower screens ---------- */
 /* Mid widths: drop nav icons (chapter heads keep theirs) so the masthead stays one row */
-@media (max-width: 1560px) {
-  .chapter-nav .ico { display: none; }
-  .chapter-nav a.now { color: var(--highlight); }
-}
+/* The chapter nav shows text only (chapter headings carry the icons), so the masthead fits one row */
+.chapter-nav .ico { display: none; }
+.chapter-nav a.now { color: var(--highlight); }
 
 @media (max-width: 1360px) {
   .mast-in { flex-wrap: wrap; gap: 6px 20px; padding: 10px 24px 0; }
@@ -489,6 +607,10 @@ main { position: relative; isolation: isolate; overflow-x: clip; }
   .title span { display: none; }
   .brand { gap: 10px; }
   .brand .medallion { width: 38px; height: 38px; }
+  .to-top { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  /* Row 1: brand and the theme switch; row 2: the day control; row 3: chapters */
+  .theme-toggle { order: 1; }
+  .day-ctl { order: 2; }
   .colophon { gap: 16px; }
   .colophon .plate { width: 72px; height: 72px; }
   .season-now { display: none; }
