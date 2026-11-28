@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#151b2b">
   <link rel="preload" href="fonts/alegreya-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya-sc-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23202940'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23E2BFA6'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -34,11 +35,11 @@
       <h1 class="title"><a href="#top">First-Year Almanac</a> <span>Don't Starve Together</span></h1>
 
       <nav class="chapter-nav" aria-label="Chapters">
-        <a href="#autumn" data-season="autumn"><svg class="ico"><use href="#i-autumn"/></svg>Autumn</a>
-        <a href="#winter" data-season="winter"><svg class="ico"><use href="#i-winter"/></svg>Winter</a>
-        <a href="#spring" data-season="spring"><svg class="ico"><use href="#i-spring"/></svg>Spring</a>
-        <a href="#summer" data-season="summer"><svg class="ico"><use href="#i-summer"/></svg>Summer</a>
-        <a href="#autumn2" data-season="autumn2"><svg class="ico"><use href="#i-bear"/></svg>Autumn II</a>
+        <a href="#autumn" data-season="autumn"><svg class="ico" aria-hidden="true"><use href="#i-autumn"/></svg>Autumn</a>
+        <a href="#winter" data-season="winter"><svg class="ico" aria-hidden="true"><use href="#i-winter"/></svg>Winter</a>
+        <a href="#spring" data-season="spring"><svg class="ico" aria-hidden="true"><use href="#i-spring"/></svg>Spring</a>
+        <a href="#summer" data-season="summer"><svg class="ico" aria-hidden="true"><use href="#i-summer"/></svg>Summer</a>
+        <a href="#autumn2" data-season="autumn2"><svg class="ico" aria-hidden="true"><use href="#i-bear"/></svg>Autumn II</a>
         <span class="nav-rule" aria-hidden="true"></span>
         <a href="#basics">Basics</a>
         <a href="#recipes">Recipes</a>
@@ -46,9 +47,9 @@
       </nav>
 
       <div class="day-ctl">
-        <button class="step" type="button" data-step="-1" aria-label="Previous day"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <button class="step" type="button" data-step="-1" aria-label="Previous day" title="Previous day ([)"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
         <label class="day-field">Day <input id="day" type="number" min="1" max="999" value="1" inputmode="numeric"></label>
-        <button class="step" type="button" data-step="1" aria-label="Next day"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <button class="step" type="button" data-step="1" aria-label="Next day" title="Next day (])"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
         <output id="season-now" class="season-now" for="day"></output>
       </div>
     </div>
@@ -56,10 +57,11 @@
 
   <main id="top">
     <section class="strip-wrap" aria-label="Days around today">
+      <p id="season-line" class="season-line"></p>
       <div class="strip-viewport">
         <ol id="strip" class="strip"></ol>
       </div>
-      <p class="strip-caption">Moon phase above each day. Hatched days are boss nights. Pick a day to make it today.</p>
+      <p class="strip-caption">Moon phase above each day. Hatched days are boss nights. Pick a day, or press [ and ] to step.</p>
     </section>
 
     <div class="spread">
@@ -84,20 +86,20 @@
         <!-- AUTUMN -->
         <details class="chapter" id="autumn" data-season="autumn" data-start="1">
           <summary>
-            <svg class="ico ch-ico"><use href="#i-autumn"/></svg>
+            <svg class="ico ch-ico" aria-hidden="true"><use href="#i-autumn"/></svg>
             <h2 class="ch-name">Autumn</h2>
             <span class="ch-days">Days 1–20</span>
             <span class="ch-danger">No real danger. Gather and build everything.</span>
-            <svg class="ico chev"><use href="#i-chevron"/></svg>
+            <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
           </summary>
           <div class="ch-body">
             <div class="block">
               <h3>Days 1–2: Starter biome <small>bright green grass</small></h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span>40 twigs, 40 grass, 3+ flint. <strong>Keep 40 twigs and 40 grass on you all year.</strong></span></label></li>
-                <li><label><input type="checkbox"><span>Pick berries and carrots, and collect seeds that birds drop</span></label></li>
-                <li><label><input type="checkbox"><span>Craft an <strong>axe</strong>, a <strong>pickaxe</strong> and a <strong>torch</strong></span></label></li>
-                <li><label><input type="checkbox"><span>20 logs</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.40-twigs-40-grass-3"><span>40 twigs, 40 grass, 3+ flint. <strong>Keep 40 twigs and 40 grass on you all year.</strong></span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.pick-berries-and-carrots-and"><span>Pick berries and carrots, and collect seeds that birds drop</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.craft-an-axe-a-pickaxe"><span>Craft an <strong>axe</strong>, a <strong>pickaxe</strong> and a <strong>torch</strong></span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.20-logs"><span>20 logs</span></label></li>
               </ul>
               <ul class="notes"><li>Don't fight anything yet. If something attacks you, run.</li></ul>
               <p class="aside-note">If your world has <strong>twiggy trees</strong> (chop them for twigs), <strong>grass geckos</strong> (walk near them and they drop grass) or <strong>juicy berries</strong> (they spoil fast), those replace the normal versions.</p>
@@ -106,24 +108,24 @@
             <div class="block">
               <h3>Gold: Mosaic biome <small>patchy mixed turf, next to the starter biome</small></h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span>Mine the gold boulders in the <strong>barren meteor field</strong> until you have <strong>20 gold and about 40 rocks</strong></span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.mine-the-gold-boulders-in"><span>Mine the gold boulders in the <strong>barren meteor field</strong> until you have <strong>20 gold and about 40 rocks</strong></span></label></li>
               </ul>
-              <p class="warn"><svg class="ico"><use href="#i-alert"/></svg><span><strong>Tallbirds</strong> guard their nests. Run away and they'll stop chasing you.</span></p>
+              <p class="warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span><strong>Tallbirds</strong> guard their nests. Run away and they'll stop chasing you.</span></p>
             </div>
 
             <div class="block">
               <h3>Science Machine <small>4 logs, 4 rocks, 1 gold</small></h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span>Backpack, spear, <strong>log suit</strong> (blocks 80% of damage) and hammer</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.backpack-spear-log-suit-blocks"><span>Backpack, spear, <strong>log suit</strong> (blocks 80% of damage) and hammer</span></label></li>
               </ul>
-              <p class="tip"><svg class="ico"><use href="#i-tip"/></svg><span>If you craft a structure and don't place it, the materials stay stored in it. Hammer it down for half the materials back and carry it in your crafting menu instead.</span></p>
+              <p class="tip"><svg class="ico" aria-hidden="true"><use href="#i-tip"/></svg><span>If you craft a structure and don't place it, the materials stay stored in it. Hammer it down for half the materials back and carry it in your crafting menu instead.</span></p>
             </div>
 
             <div class="block">
               <h3>Pig forest <small>dark green turf</small></h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span>Hammer down pig houses. Fight <strong>one pig at a time</strong> around dusk.</span></label></li>
-                <li><label><input type="checkbox"><span>Goal: <strong>2 meat, 10 boards, 10 cut stone, 10 pigskin</strong> (about 5 houses)</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.hammer-down-pig-houses-fight"><span>Hammer down pig houses. Fight <strong>one pig at a time</strong> around dusk.</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.goal-2-meat-10-boards"><span>Goal: <strong>2 meat, 10 boards, 10 cut stone, 10 pigskin</strong> (about 5 houses)</span></label></li>
               </ul>
               <ul class="notes"><li><strong>Combat:</strong> hit 3–4 times, step back, repeat. Hitting one pig makes the nearby pigs join in.</li></ul>
             </div>
@@ -131,35 +133,35 @@
             <div class="block">
               <h3>Spiders <small>for silk</small></h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span>Put a <strong>trap</strong> down, then lure spiders into it. Step on the webs if they're all hiding.</span></label></li>
-                <li><label><input type="checkbox"><span>Only destroy a nest when it's empty</span></label></li>
-                <li><label><input type="checkbox"><span>6 silk makes a <strong>top hat</strong> (slowly restores sanity). 2 more silk makes a <strong>bug net</strong>, and you need 1 firefly.</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.put-a-trap-down-then"><span>Put a <strong>trap</strong> down, then lure spiders into it. Step on the webs if they're all hiding.</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.only-destroy-a-nest-when"><span>Only destroy a nest when it's empty</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.6-silk-makes-a-top"><span>6 silk makes a <strong>top hat</strong> (slowly restores sanity). 2 more silk makes a <strong>bug net</strong>, and you need 1 firefly.</span></label></li>
               </ul>
             </div>
 
             <div class="block">
               <h3>Caves</h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span>Mine open a plugged sinkhole and pick <strong>light bulbs</strong> from the light plants</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.mine-open-a-plugged-sinkhole"><span>Mine open a plugged sinkhole and pick <strong>light bulbs</strong> from the light plants</span></label></li>
               </ul>
             </div>
 
             <div class="block">
               <h3>Alchemy Engine</h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span><strong>Lantern</strong> (refuel it with 5 light bulbs)</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Ham bat</strong> (2 meat + pigskin). Your main weapon. It rots and gets weaker over time.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Football helmet</strong>: 80% armour on your head, so you can wear it together with your backpack</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Miner hat</strong> (needs fireflies): hands-free light</span></label></li>
-                <li><label><input type="checkbox"><span>Burn about 20 trees for <strong>40 charcoal</strong>. Run away if the fire spreads too far.</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.lantern-refuel-it-with-5"><span><strong>Lantern</strong> (refuel it with 5 light bulbs)</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.ham-bat-2-meat-pigskin"><span><strong>Ham bat</strong> (2 meat + pigskin). Your main weapon. It rots and gets weaker over time.</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.football-helmet-80-armour-on"><span><strong>Football helmet</strong>: 80% armour on your head, so you can wear it together with your backpack</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.miner-hat-needs-fireflies-hands"><span><strong>Miner hat</strong> (needs fireflies): hands-free light</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.burn-about-20-trees-for"><span>Burn about 20 trees for <strong>40 charcoal</strong>. Run away if the fire spreads too far.</span></label></li>
               </ul>
             </div>
 
             <div class="block">
               <h3>Magic</h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span>Trap <strong>4 rabbits</strong>: put the trap between the rabbit and its hole. At night, use a shovel on the hole.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Prestihatitator</strong> (4 rabbits + top hat), then craft a new top hat</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.trap-4-rabbits-put-the"><span>Trap <strong>4 rabbits</strong>: put the trap between the rabbit and its hole. At night, use a shovel on the hole.</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.prestihatitator-4-rabbits-top-hat"><span><strong>Prestihatitator</strong> (4 rabbits + top hat), then craft a new top hat</span></label></li>
               </ul>
             </div>
 
@@ -175,14 +177,14 @@
               <h3>Build your base</h3>
               <p><strong>Where:</strong> a safe grassy area with a wormhole and a cave entrance nearby. Keep it to a <strong>7×7 tile square with the corners cut off</strong>.</p>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span>Fridge (1 gear) and <strong>3 crock pots</strong> placed right next to it</span></label></li>
-                <li><label><input type="checkbox"><span>Chests and a <strong>fire pit</strong> (12 rocks, 2 logs)</span></label></li>
-                <li><label><input type="checkbox"><span>Plant pinecones to start a tree farm</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Farm:</strong> Garden Digamajig ×4 makes a 2×2 farm. Use a <strong>garden hoe</strong> and plant seeds, but <strong>save 5 seeds</strong>.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Beefalo bell:</strong> shave beefalo at night (8+ wool), kill some for a <strong>horn</strong> (6–7 hits, then dodge), and <strong>never kill the last one in a herd</strong>. Leash one and keep it 1–2 screens from base as your <strong>hound bodyguard</strong>.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Birdcage</strong> (2 seeds, 6 gold, 2 papyrus from 8 reeds found in a swamp) plus a bird trap (3 twigs, 4 silk)</span></label></li>
-                <li><label><input type="checkbox"><span>Gardener hat (lets you identify crops)</span></label></li>
-                <li><label><input type="checkbox"><span>Drying racks (jerky)</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.fridge-1-gear-and-3"><span>Fridge (1 gear) and <strong>3 crock pots</strong> placed right next to it</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.chests-and-a-fire-pit"><span>Chests and a <strong>fire pit</strong> (12 rocks, 2 logs)</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.plant-pinecones-to-start-a"><span>Plant pinecones to start a tree farm</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.farm-garden-digamajig-4-makes"><span><strong>Farm:</strong> Garden Digamajig ×4 makes a 2×2 farm. Use a <strong>garden hoe</strong> and plant seeds, but <strong>save 5 seeds</strong>.</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.beefalo-bell-shave-beefalo-at"><span><strong>Beefalo bell:</strong> shave beefalo at night (8+ wool), kill some for a <strong>horn</strong> (6–7 hits, then dodge), and <strong>never kill the last one in a herd</strong>. Leash one and keep it 1–2 screens from base as your <strong>hound bodyguard</strong>.</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.birdcage-2-seeds-6-gold"><span><strong>Birdcage</strong> (2 seeds, 6 gold, 2 papyrus from 8 reeds found in a swamp) plus a bird trap (3 twigs, 4 silk)</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.gardener-hat-lets-you-identify"><span>Gardener hat (lets you identify crops)</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.drying-racks-jerky"><span>Drying racks (jerky)</span></label></li>
               </ul>
             </div>
 
@@ -198,38 +200,38 @@
         </details>
 
         <!-- WINTER -->
-        <details class="chapter" id="winter" data-season="winter" data-start="21">
+        <details class="chapter" id="winter" data-season="winter" data-start="21" data-events="30|Deerclops|boss">
           <summary>
-            <svg class="ico ch-ico"><use href="#i-winter"/></svg>
+            <svg class="ico ch-ico" aria-hidden="true"><use href="#i-winter"/></svg>
             <h2 class="ch-name">Winter</h2>
             <span class="ch-days">Days 21–35</span>
             <span class="ch-danger">Freezing, and <strong>Deerclops on day 30</strong>.</span>
-            <svg class="ico chev"><use href="#i-chevron"/></svg>
+            <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
           </summary>
           <div class="ch-body">
             <div class="block">
               <h3>Prepare on day 20</h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span><strong>Thermal stone</strong> (warm it at a fire). Recommended, because your head slot stays free for armour.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Beefalo hat</strong> (horn + wool). Slows how fast you get cold.</span></label></li>
-                <li><label><input type="checkbox"><span>A torch, plus logs and grass for an emergency campfire</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.thermal-stone-warm-it-at"><span><strong>Thermal stone</strong> (warm it at a fire). Recommended, because your head slot stays free for armour.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.beefalo-hat-horn-wool-slows"><span><strong>Beefalo hat</strong> (horn + wool). Slows how fast you get cold.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.a-torch-plus-logs-and"><span>A torch, plus logs and grass for an emergency campfire</span></label></li>
               </ul>
             </div>
 
             <div class="block">
               <h3>To-do</h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span><strong>MacTusk</strong> (Moonstone forest): run straight at the big walrus and kill him as he walks home. He drops the <strong>walrus tusk</strong>, which makes a <strong>walking cane</strong> (+25% speed), and the <strong>Tam o' Shanter</strong> (big sanity boost). He respawns in 2.5 days.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Ice hounds:</strong> wait a few seconds between kills, because killing two quickly freezes you. Kill them first in a hound attack, since they freeze the other hounds.</span></label></li>
-                <li><label><input type="checkbox"><span>Keep the <strong>hound's teeth</strong> for spring</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Ice:</strong> mine the penguin nests by the water. Get about 40 and <strong>save 15 for summer</strong>.</span></label></li>
-                <li><label><input type="checkbox"><span>Put 20 light bulbs in the fridge as spares</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.mactusk-moonstone-forest-run-straight"><span><strong>MacTusk</strong> (Moonstone forest): run straight at the big walrus and kill him as he walks home. He drops the <strong>walrus tusk</strong>, which makes a <strong>walking cane</strong> (+25% speed), and the <strong>Tam o' Shanter</strong> (big sanity boost). He respawns in 2.5 days.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.ice-hounds-wait-a-few"><span><strong>Ice hounds:</strong> wait a few seconds between kills, because killing two quickly freezes you. Kill them first in a hound attack, since they freeze the other hounds.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.keep-the-hound-s-teeth"><span>Keep the <strong>hound's teeth</strong> for spring</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.ice-mine-the-penguin-nests"><span><strong>Ice:</strong> mine the penguin nests by the water. Get about 40 and <strong>save 15 for summer</strong>.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.put-20-light-bulbs-in"><span>Put 20 light bulbs in the fridge as spares</span></label></li>
               </ul>
-              <p class="tip"><svg class="ico"><use href="#i-tip"/></svg><span>A hot (orange) thermal stone also protects you from darkness</span></p>
+              <p class="tip"><svg class="ico" aria-hidden="true"><use href="#i-tip"/></svg><span>A hot (orange) thermal stone also protects you from darkness</span></p>
             </div>
 
             <div class="block boss" id="deerclops">
-              <h3><svg class="ico"><use href="#i-boss"/></svg>Deerclops <small>day 30, at night</small></h3>
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-boss"/></svg>Deerclops <small>day 30, at night</small></h3>
               <p><strong>Bring:</strong> 2 sets of armour, healing food, <strong>15 cactus</strong> (desert), a fresh ham bat, a pre-crafted campfire and a sign</p>
               <ol class="steps">
                 <li>Leave base before night and stand on a <strong>narrow point of land</strong>. Place the sign away from the tip.</li>
@@ -247,23 +249,23 @@
         </details>
 
         <!-- SPRING -->
-        <details class="chapter" id="spring" data-season="spring" data-start="36">
+        <details class="chapter" id="spring" data-season="spring" data-start="36" data-events="season|Rain and lightning|hazard;season|Frog rain|hazard;season|Moose/Goose (optional)|optional">
           <summary>
-            <svg class="ico ch-ico"><use href="#i-spring"/></svg>
+            <svg class="ico ch-ico" aria-hidden="true"><use href="#i-spring"/></svg>
             <h2 class="ch-name">Spring</h2>
             <span class="ch-days">Days 36–55</span>
             <span class="ch-danger">Rain, lightning and frog rain.</span>
-            <svg class="ico chev"><use href="#i-chevron"/></svg>
+            <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
           </summary>
           <div class="ch-body">
             <div class="block">
               <h3>Gear and base</h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span><strong>Eyebrella</strong> (eyeball, bone shards, 15 twigs): 100% protection from rain and lightning</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Lightning rod</strong> at your base</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Sewing kit:</strong> repair clothing below 45% durability (it doesn't work on armour)</span></label></li>
-                <li><label><input type="checkbox"><span>Dig up 16 saplings and 16 grass tufts and replant them at base. Fertilise the grass.</span></label></li>
-                <li><label><input type="checkbox"><span>Find the <strong>Clockwork Knight statue area</strong> for <strong>2 gears</strong> (needed in summer)</span></label></li>
+                <li><label><input type="checkbox" data-key="spring.eyebrella-eyeball-bone-shards-15"><span><strong>Eyebrella</strong> (eyeball, bone shards, 15 twigs): 100% protection from rain and lightning</span></label></li>
+                <li><label><input type="checkbox" data-key="spring.lightning-rod-at-your-base"><span><strong>Lightning rod</strong> at your base</span></label></li>
+                <li><label><input type="checkbox" data-key="spring.sewing-kit-repair-clothing-below"><span><strong>Sewing kit:</strong> repair clothing below 45% durability (it doesn't work on armour)</span></label></li>
+                <li><label><input type="checkbox" data-key="spring.dig-up-16-saplings-and"><span>Dig up 16 saplings and 16 grass tufts and replant them at base. Fertilise the grass.</span></label></li>
+                <li><label><input type="checkbox" data-key="spring.find-the-clockwork-knight-statue"><span>Find the <strong>Clockwork Knight statue area</strong> for <strong>2 gears</strong> (needed in summer)</span></label></li>
               </ul>
               <p class="aside-note"><strong>No eyebrella yet?</strong> Football helmet with an umbrella (no lightning protection), or a raincoat (tentacle spots)</p>
             </div>
@@ -282,13 +284,13 @@
         </details>
 
         <!-- SUMMER -->
-        <details class="chapter" id="summer" data-season="summer" data-start="56">
+        <details class="chapter" id="summer" data-season="summer" data-start="56" data-events="season|Overheating and wildfires|hazard;season|Fire hounds|hazard;season|Antlion (optional)|optional">
           <summary>
-            <svg class="ico ch-ico"><use href="#i-summer"/></svg>
+            <svg class="ico ch-ico" aria-hidden="true"><use href="#i-summer"/></svg>
             <h2 class="ch-name">Summer</h2>
             <span class="ch-days">Days 56–70</span>
             <span class="ch-danger">Overheating and wildfires.</span>
-            <svg class="ico chev"><use href="#i-chevron"/></svg>
+            <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
           </summary>
           <div class="ch-body">
             <div class="block">
@@ -304,10 +306,10 @@
             <div class="block">
               <h3>Must-have</h3>
               <ul class="checklist">
-                <li><label><input type="checkbox"><span><strong>Ice Flingomatic</strong> (2 gears, 15 ice…) in the <strong>centre of your base</strong>. It puts out wildfires and waters your plants. Turn it off while using the fire pit.</span></label></li>
+                <li><label><input type="checkbox" data-key="summer.ice-flingomatic-2-gears-15"><span><strong>Ice Flingomatic</strong> (2 gears, 15 ice…) in the <strong>centre of your base</strong>. It puts out wildfires and waters your plants. Turn it off while using the fire pit.</span></label></li>
               </ul>
               <ul class="notes"><li>Food spoils 25% faster</li></ul>
-              <p class="warn"><svg class="ico"><use href="#i-alert"/></svg><span><strong>Fire hounds</strong> explode in flames when they die, so don't kill them near your base</span></p>
+              <p class="warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span><strong>Fire hounds</strong> explode in flames when they die, so don't kill them near your base</span></p>
             </div>
 
             <div class="block">
@@ -321,17 +323,17 @@
         </details>
 
         <!-- AUTUMN II -->
-        <details class="chapter" id="autumn2" data-season="autumn2" data-start="71">
+        <details class="chapter" id="autumn2" data-season="autumn2" data-start="71" data-events="season|Bearger|boss">
           <summary>
-            <svg class="ico ch-ico"><use href="#i-bear"/></svg>
+            <svg class="ico ch-ico" aria-hidden="true"><use href="#i-bear"/></svg>
             <h2 class="ch-name">Autumn II</h2>
             <span class="ch-days">Day 71 on</span>
             <span class="ch-danger"><strong>Bearger</strong>.</span>
-            <svg class="ico chev"><use href="#i-chevron"/></svg>
+            <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
           </summary>
           <div class="ch-body">
             <div class="block boss">
-              <h3><svg class="ico"><use href="#i-boss"/></svg>Bearger</h3>
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-boss"/></svg>Bearger</h3>
               <ul class="notes">
                 <li><strong>Beginner tip:</strong> don't fight him. Make him angry, then lead him through forests. His charges knock trees down for free logs, and Treeguards will fight him.</li>
                 <li><strong>If you do fight him:</strong> dodge the slam, slide behind him to avoid the 3 swipes, hit him, repeat. His fur makes an <strong>insulated pack</strong>.</li>
@@ -354,9 +356,9 @@
           <div class="block">
             <h3>The three meters</h3>
             <dl class="meters">
-              <div><dt><svg class="ico"><use href="#i-health"/></svg>Health</dt><dd>At 0 you die</dd></div>
-              <div><dt><svg class="ico"><use href="#i-hunger"/></svg>Hunger</dt><dd>Drains about 75 per day (around 6 carrots). At 0 you starve and lose health, dying in about 2 minutes</dd></div>
-              <div><dt><svg class="ico"><use href="#i-sanity"/></svg>Sanity</dt><dd>Below 50%, shadow figures appear. <strong class="danger">Below 15%, they attack you</strong></dd></div>
+              <div><dt><svg class="ico" aria-hidden="true"><use href="#i-health"/></svg>Health</dt><dd>At 0 you die</dd></div>
+              <div><dt><svg class="ico" aria-hidden="true"><use href="#i-hunger"/></svg>Hunger</dt><dd>Drains about 75 per day (around 6 carrots). At 0 you starve and lose health, dying in about 2 minutes</dd></div>
+              <div><dt><svg class="ico" aria-hidden="true"><use href="#i-sanity"/></svg>Sanity</dt><dd>Below 50%, shadow figures appear. <strong class="danger">Below 15%, they attack you</strong></dd></div>
             </dl>
           </div>
           <div class="block">
@@ -393,7 +395,7 @@
               <li><strong>Meat value:</strong> meat and monster meat count 1, a morsel counts ½</li>
               <li><strong>Birdcage tricks:</strong> feed it meat and get an egg. Feed it a crop and get that crop's seed. Feed it extra seeds and you might get guano.</li>
             </ul>
-            <p class="warn"><svg class="ico"><use href="#i-alert"/></svg><span><strong>Never use more than 1 monster meat</strong> in a dish or you'll get Monster Lasagna</span></p>
+            <p class="warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span><strong>Never use more than 1 monster meat</strong> in a dish or you'll get Monster Lasagna</span></p>
           </div>
         </section>
 
@@ -407,9 +409,9 @@
               <li><strong>Keep crops happy:</strong> talk to them and water them at every growth stage, and dig up weeds</li>
             </ul>
             <dl class="by-season">
-              <div><dt><svg class="ico"><use href="#i-winter"/></svg>Winter</dt><dd>potatoes only</dd></div>
-              <div><dt><svg class="ico"><use href="#i-spring"/></svg>Spring</dt><dd>both</dd></div>
-              <div><dt><svg class="ico"><use href="#i-summer"/></svg>Summer</dt><dd>tomatoes only</dd></div>
+              <div><dt><svg class="ico" aria-hidden="true"><use href="#i-winter"/></svg>Winter</dt><dd>potatoes only</dd></div>
+              <div><dt><svg class="ico" aria-hidden="true"><use href="#i-spring"/></svg>Spring</dt><dd>both</dd></div>
+              <div><dt><svg class="ico" aria-hidden="true"><use href="#i-summer"/></svg>Summer</dt><dd>tomatoes only</dd></div>
             </dl>
           </div>
         </section>
@@ -423,6 +425,7 @@
     </footer>
   </main>
 
+  <p id="announce" class="sr-only" aria-live="polite"></p>
   <script src="app.js"></script>
 </body>
 </html>

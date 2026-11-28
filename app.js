@@ -1,14 +1,15 @@
 (() => {
   // localStorage can throw (private mode, blocked storage), so never let it break the page.
+  let storageWorks = true;
   const store = {
     get(key, fallback) {
       try {
         const v = localStorage.getItem(key);
         return v === null ? fallback : JSON.parse(v);
-      } catch { return fallback; }
+      } catch { storageWorks = false; return fallback; }
     },
     set(key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch { storageWorks = false; }
     },
   };
 
@@ -20,7 +21,16 @@
   $('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
 
   /* ---------- Checklists ---------- */
+  // Ticks are saved under each checkbox's stable data-key. Older visits saved them under
+  // "chapter:item text"; migrate those once so nobody loses progress.
   const checked = new Set(store.get('dst-checked', []));
+  const legacyKey = (box) => `${box.closest('.chapter, .ref').id}:${box.nextElementSibling.textContent.trim()}`;
+  let migrated = false;
+  for (const box of $$('.checklist input')) {
+    const old = legacyKey(box);
+    if (checked.delete(old)) { checked.add(box.dataset.key); migrated = true; }
+  }
+  if (migrated) store.set('dst-checked', [...checked]);
 
   // One updater per chapter/section with a checklist; each owns its boxes and progress pill.
   const updaters = $$('.chapter, .ref')
@@ -38,10 +48,9 @@
       };
 
       for (const box of boxes) {
-        const key = `${section.id}:${box.nextElementSibling.textContent.trim()}`;
-        box.checked = checked.has(key);
+        box.checked = checked.has(box.dataset.key);
         box.addEventListener('change', () => {
-          box.checked ? checked.add(key) : checked.delete(key);
+          box.checked ? checked.add(box.dataset.key) : checked.delete(box.dataset.key);
           store.set('dst-checked', [...checked]);
           update();
         });
@@ -58,18 +67,30 @@
     updaters.forEach((update) => update());
   });
 
-  /* ---------- Seasons and events ---------- */
-  // Season start days live on each chapter's data-start; names come from its heading.
+  /* ---------- Seasons and events (all read from the HTML) ---------- */
+  // Each chapter carries data-start, and optionally data-events="when|label|kind;…"
+  // where when is a day number or "season", and kind is boss, hazard or optional.
   const seasons = $$('.chapter[data-start]').map((el) => ({
     el,
     id: el.id,
     start: Number(el.dataset.start),
     name: $('.ch-name', el).textContent.trim(),
+    icon: $('use', el).getAttribute('href').slice(3),
   }));
   const seasonAt = (day) => seasons.findLast((s) => day >= s.start);
-  const BOSS_DAYS = new Map([[30, 'Deerclops']]);
+
+  const events = seasons.flatMap((season) =>
+    (season.el.dataset.events || '').split(';').filter(Boolean).map((raw) => {
+      const [when, label, kind] = raw.split('|');
+      return { season, day: when === 'season' ? null : Number(when), label, kind };
+    })
+  );
+  const bossOn = new Map(events.filter((e) => e.day && e.kind === 'boss').map((e) => [e.day, e.label]));
+
+  const YEAR_END = 90; // autumn II ends here; the guide stops at the end of year one
   const isFullMoon = (day) => day >= 11 && (day - 11) % 20 === 0;
   const nextFullMoon = (day) => (day <= 11 ? 11 : 11 + Math.ceil((day - 11) / 20) * 20);
+  const BOSS_WARNING_DAYS = 5; // a boss row is only hatched this close, so hatching stays rare
 
   /* ---------- Moon glyph ---------- */
   // 20-day cycle: new moon on day 1, full on day 11. Drawn as a disc plus a lit region
@@ -80,7 +101,7 @@
     const r = 9, cx = 11, cy = 11;
     const rx = Math.abs(Math.cos(2 * Math.PI * p)) * r;
     const waxing = p <= 0.5;
-    const outer = waxing ? 1 : 0;                       // right half when waxing, left when waning
+    const outer = waxing ? 1 : 0;                         // right half when waxing, left when waning
     const inner = (waxing ? p > 0.25 : p > 0.75) ? 1 : 0; // terminator bulge: gibbous waxing / crescent waning curve left
     const svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('viewBox', '0 0 22 22');
@@ -110,9 +131,10 @@
     strip.replaceChildren(...Array.from({ length: cells }, (_, i) => {
       const d = start + i;
       const season = seasons.find((s) => s.start === d);
-      const boss = BOSS_DAYS.get(d);
-      // Short marks fit a day cell; the full names live in the aria-label and "Coming up".
-      const mark = boss ? 'Boss' : season ? season.name : isFullMoon(d) ? 'Full' : d === day ? 'Today' : '';
+      const boss = bossOn.get(d);
+      // Today is always labelled "Today". Short marks fit a day cell; the full
+      // names live in the aria-label and in "Coming up".
+      const mark = d === day ? 'Today' : boss ? 'Boss' : season ? season.name : isFullMoon(d) ? 'Full' : '';
       const label = [boss, season && `${season.name} begins`, isFullMoon(d) && 'full moon'].filter(Boolean).join(', ');
 
       const btn = document.createElement('button');
@@ -149,37 +171,62 @@
   /* ---------- Day tracker ---------- */
   const dayInput = $('#day');
   const seasonNow = $('#season-now');
+  const seasonLine = $('#season-line');
   const upcoming = $('#upcoming');
+  const announce = $('#announce');
   const navLinks = $$('.chapter-nav a');
   const when = (n) => (n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`);
   const icon = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const KIND_ICON = { boss: 'boss', optional: 'boss', hazard: 'alert' };
 
-  function renderDay(day, seasonChanged) {
+  function upcomingRows(day, season, next) {
+    const dated = [{ label: 'Full moon', day: nextFullMoon(day), kind: 'moon' }];
+    for (const e of events) if (e.day && e.day >= day) dated.push(e);
+    if (next) dated.push({ label: `${next.name} begins`, day: next.start, kind: 'season', icon: next.icon });
+    dated.sort((a, b) => a.day - b.day);
+
+    const rows = dated.map((e) => ({ ...e, n: e.day - day, text: when(e.day - day) }));
+    // Dangers that last the whole season sit after the dated ones, so they never drop out of view.
+    for (const e of events) if (e.day === null && e.season === season) rows.push({ ...e, n: Infinity, text: 'this season' });
+    return rows;
+  }
+
+  function renderDay(day, seasonChanged, speak) {
+    const beyond = day > YEAR_END;
     const idx = seasons.indexOf(seasonAt(day));
     const season = seasons[idx];
     const next = seasons[idx + 1];
+    const into = day - season.start + 1;
+    const length = next ? next.start - season.start : YEAR_END - season.start + 1;
 
-    seasonNow.textContent = `${season.name}, day ${day - season.start + 1}`;
+    const longText = beyond ? 'Beyond year one' : `${season.name}, day ${into}`;
+    seasonNow.textContent = longText;
+    seasonLine.innerHTML = beyond
+      ? 'Beyond year one <span>this guide ends here</span>'
+      : `${season.name} <span>day ${into} of ${length}</span>`;
     seasons.forEach((s) => s.el.classList.toggle('now', s === season));
     navLinks.forEach((a) => a.classList.toggle('now', a.dataset.season === season.id));
-    if (seasonChanged) season.el.open = true;
+    // Moving to a new season opens its chapter and folds the others, so the page always leads with now.
+    if (seasonChanged) seasons.forEach((s) => { s.el.open = s === season; });
 
-    const moonDay = nextFullMoon(day);
-    const events = [{ label: 'Full moon', day: moonDay, ico: null }];
-    for (const [d, name] of BOSS_DAYS) if (day <= d) events.push({ label: name, day: d, ico: 'boss', boss: true });
-    if (next) events.push({ label: `${next.name} begins`, day: next.start, ico: next.el.querySelector('use').getAttribute('href').slice(3) });
-    events.sort((a, b) => a.day - b.day);
-
-    upcoming.replaceChildren(...events.map((e) => {
-      const n = e.day - day;
+    const rows = upcomingRows(day, season, next);
+    upcoming.replaceChildren(...rows.map((e) => {
       const li = document.createElement('li');
-      li.className = [n <= 2 ? 'soon' : '', e.boss ? 'boss' : ''].join(' ').trim();
-      li.innerHTML = `${e.ico ? icon(e.ico) : ''}<span class="what">${e.label}</span><span class="when">${when(n)}</span>`;
-      if (!e.ico) li.prepend(moon(e.day));
+      const hatched = e.kind === 'boss' && (e.n <= BOSS_WARNING_DAYS || e.day === null);
+      li.className = [e.n <= 2 ? 'soon' : '', hatched ? 'boss' : '', e.kind === 'hazard' ? 'hazard' : '', e.kind === 'optional' ? 'optional' : '']
+        .filter(Boolean).join(' ');
+      li.innerHTML = `<span class="what">${e.label}</span><span class="when">${e.text}</span>`;
+      if (e.kind === 'moon') li.prepend(moon(e.day));
+      else li.insertAdjacentHTML('afterbegin', icon(e.icon || KIND_ICON[e.kind]));
       return li;
     }));
 
     renderStrip(day);
+
+    if (speak) {
+      const first = rows[0];
+      announce.textContent = `Day ${day}. ${longText}.${first ? ` Next: ${first.label}, ${first.text}.` : ''}`;
+    }
   }
 
   let currentDay;
@@ -188,9 +235,10 @@
     dayInput.value = day;
     if (day === currentDay) return;
     const seasonChanged = currentDay === undefined || seasonAt(day) !== seasonAt(currentDay);
+    const speak = currentDay !== undefined;
     currentDay = day;
     store.set('dst-day', day);
-    renderDay(day, seasonChanged);
+    renderDay(day, seasonChanged, speak);
   }
 
   dayInput.addEventListener('input', () => { if (dayInput.value !== '') setDay(dayInput.value); });
@@ -201,12 +249,26 @@
       setDay(dayInput.value);
     })
   );
+  // [ and ] step the day from anywhere on the page, except while typing in a field.
+  addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select')) return;
+    if (e.key === '[' || e.key === ']') {
+      e.preventDefault();
+      setDay(currentDay + (e.key === ']' ? 1 : -1));
+    }
+  });
   setDay(store.get('dst-day', 1));
+
+  // If the browser blocks storage (private window, strict settings), say so once.
+  if (!storageWorks) {
+    const note = $('.colophon p:last-child');
+    if (note) note.textContent = 'An unofficial fan guide. Your browser is blocking saved data, so ticks and the day will reset when you close this tab.';
+  }
 
   let resizeTimer;
   addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { stripStart = null; renderStrip(currentDay); }, 150);
+    resizeTimer = setTimeout(() => { stripStart = null; renderStrip(currentDay); fadeNav(); }, 150);
   });
 
   /* ---------- Nav: open chapters on jump, mark the section in view ---------- */
@@ -220,6 +282,14 @@
     if (target && target.tagName === 'DETAILS') target.open = true;
   }));
   openFromHash();
+
+  // A fade at the right edge hints that the chapter nav scrolls sideways.
+  const nav = $('.chapter-nav');
+  function fadeNav() {
+    nav.classList.toggle('more', nav.scrollWidth > nav.clientWidth + nav.scrollLeft + 4);
+  }
+  nav.addEventListener('scroll', fadeNav, { passive: true });
+  fadeNav();
 
   const byId = new Map(navLinks.map((a) => [a.hash.slice(1), a]));
   let activeLink;
