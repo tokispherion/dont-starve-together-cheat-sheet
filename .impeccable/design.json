@@ -4,10 +4,10 @@
   "title": "Design System: DST First-Year Almanac",
   "extensions": {
     "colorMeta": {
-      "input-base": { "role": "input", "displayName": "Input 1 · Base (night, rules, winter)", "canonical": "--color-1: #202940", "tonalRamp": ["#090b10", "#23262f", "#3f4552", "#5f6677", "#82899a", "#a8aebc", "#ccd1db", "#ebeef6"] },
-      "input-alert": { "role": "input", "displayName": "Input 2 · Alert (danger, bosses, autumn)", "canonical": "--color-2: #4B4038", "tonalRamp": ["#140801", "#38200c", "#5f3b1f", "#8a5932", "#ad7d59", "#cca589", "#e8cbb6", "#ffeadb"] },
-      "input-highlight": { "role": "input", "displayName": "Input 3 · Highlight (today, ticks, moons, summer)", "canonical": "--color-3: #9A8678", "tonalRamp": ["#130903", "#342214", "#5a3e29", "#835c40", "#a68065", "#c6a792", "#e3ccbc", "#fbebe0"] },
-      "input-text": { "role": "input", "displayName": "Input 4 · Text (headings, body, spring)", "canonical": "--color-4: #CAAA98", "tonalRamp": ["#100906", "#30231c", "#544035", "#7a5f50", "#9d8374", "#bea99d", "#ddcdc4", "#f7ece6"] },
+      "input-base": { "role": "input", "displayName": "Input 1 · Base (night, rules, winter)", "canonical": "--color-1: #331D2C", "tonalRamp": ["#090b10", "#23262f", "#3f4552", "#5f6677", "#82899a", "#a8aebc", "#ccd1db", "#ebeef6"] },
+      "input-alert": { "role": "input", "displayName": "Input 2 · Alert (danger, bosses, autumn)", "canonical": "--color-2: #3F2E3E", "tonalRamp": ["#140801", "#38200c", "#5f3b1f", "#8a5932", "#ad7d59", "#cca589", "#e8cbb6", "#ffeadb"] },
+      "input-highlight": { "role": "input", "displayName": "Input 3 · Highlight (today, ticks, moons, summer)", "canonical": "--color-3: #A78295", "tonalRamp": ["#130903", "#342214", "#5a3e29", "#835c40", "#a68065", "#c6a792", "#e3ccbc", "#fbebe0"] },
+      "input-text": { "role": "input", "displayName": "Input 4 · Text (headings, body, spring)", "canonical": "--color-4: #EFE1D1", "tonalRamp": ["#100906", "#30231c", "#544035", "#7a5f50", "#9d8374", "#bea99d", "#ddcdc4", "#f7ece6"] },
       "night-ground": { "role": "neutral", "displayName": "Night Ground", "canonical": "--bg: oklch(from var(--color-1) 0.17 calc(c * .7) h)", "tonalRamp": ["#090b10", "#23262f", "#3f4552", "#5f6677", "#82899a", "#a8aebc", "#ccd1db", "#ebeef6"] },
       "night-surface": { "role": "neutral", "displayName": "Night Surface", "canonical": "--surface: oklch(from var(--color-1) 0.205 calc(c * .7) h)", "tonalRamp": ["#090b10", "#23262f", "#3f4552", "#5f6677", "#82899a", "#a8aebc", "#ccd1db", "#ebeef6"] },
       "night-surface-raised": { "role": "neutral", "displayName": "Night Surface Raised", "canonical": "--surface-2: oklch(from var(--color-1) 0.24 calc(c * .7) h)", "tonalRamp": ["#090b10", "#23262f", "#3f4552", "#5f6677", "#82899a", "#a8aebc", "#ccd1db", "#ebeef6"] },
@@ -25,7 +25,7 @@
     },
     "paletteGenerator": {
       "inputs": ["--color-1", "--color-2", "--color-3", "--color-4"],
-      "method": "OKLCH relative colour: each role keeps its input's hue and chroma (scaled or floored) and fixes lightness, so any four inputs re-theme the page and it stays dark and legible. Frontmatter colour values are the resolved roles for the binding default inputs #202940 #4B4038 #9A8678 #CAAA98.",
+      "method": "OKLCH relative colour: each role keeps its input's hue and chroma (scaled or floored) and fixes lightness, so any four inputs re-theme the page and it stays dark and legible. Frontmatter colour values are the resolved roles for the binding default inputs #331D2C #3F2E3E #A78295 #EFE1D1.",
       "hatch": "--hatch: repeating-linear-gradient(135deg, color-mix(in oklch, var(--alert) 22%, transparent) 0 2px, transparent 2px 8px)"
     },
     "typographyMeta": {
@@ -161,7 +161,7 @@
       "**Don't** add drop shadows or raised cards. Depth is tonal and ruled.",
       "**Don't** use emoji or a second icon style.",
       "**Don't** add a second authored motion. The strip slide is the only choreographed movement.",
-      "**Don't** use Klei logos, character art or game assets. Moons and icons are drawn for this page."
+      "**Don't** add Klei logos or game art beyond the owner-supplied logo.png. Moons and icons are drawn for this page."
     ]
   }
 }

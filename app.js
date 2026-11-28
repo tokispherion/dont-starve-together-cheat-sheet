@@ -242,7 +242,12 @@
   }
 
   dayInput.addEventListener('input', () => { if (dayInput.value !== '') setDay(dayInput.value); });
-  dayInput.addEventListener('change', () => setDay(dayInput.value)); // restores an emptied field
+  // An empty or unreadable field (Firefox lets you type any character into a number box and then
+  // reports it as empty) puts the current day back, never jumps to day 1 and loses your place.
+  dayInput.addEventListener('change', () => {
+    if (dayInput.value === '') dayInput.value = currentDay;
+    else setDay(dayInput.value);
+  });
   $$('.step').forEach((btn) =>
     btn.addEventListener('click', () => {
       btn.dataset.step > 0 ? dayInput.stepUp() : dayInput.stepDown();

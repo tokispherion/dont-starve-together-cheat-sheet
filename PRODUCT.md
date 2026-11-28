@@ -39,13 +39,13 @@ A personal, opinionated first-year route rather than a wiki. It knows what day i
 
 ## Brand Commitments
 
-- Palette (user-supplied, binding): `#202940`, `#4B4038`, `#9A8678`, `#CAAA98`.
+- Palette (user-supplied, binding): `#331D2C`, `#3F2E3E`, `#A78295`, `#EFE1D1`.
 - Voice: plain, direct, second person ("Mine the gold…", "Don't fight anything yet").
-- Unofficial fan guide. It must not use Klei's logos, character art or game assets.
+- Unofficial fan guide. The owner supplied `logo.png` (Klei's Don't Starve Together artwork of Wilson and Willow) and chose to use it for the tab icon, masthead, page art and share image. No other Klei logos or game assets.
 
 ## Evidence on Hand
 
-- Real content: `first-year-cheat-sheet.md`. There are no screenshots, art or other assets, and none should be invented.
+- Real content: `first-year-cheat-sheet.md`. Art: only the owner-supplied `logo.png` (derived crops and a WebP are generated from it). No other art should be invented.
 
 ## Product Principles
 

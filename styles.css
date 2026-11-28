@@ -16,10 +16,10 @@
        2  alert      danger, warnings, boss nights, autumn
        3  highlight  today, ticks, moon glyphs, progress, summer
        4  text       headings and body text, spring                       */
-  --color-1: #202940;
-  --color-2: #4B4038;
-  --color-3: #9A8678;
-  --color-4: #CAAA98;
+  --color-1: #331D2C;
+  --color-2: #3F2E3E;
+  --color-3: #A78295;
+  --color-4: #EFE1D1;
   /* ==================================================================== */
 
   /* Derived from the palette. No need to edit below. */
@@ -34,7 +34,8 @@
   --text:      oklch(from var(--color-4) 0.91 c h);
   --text-soft: oklch(from var(--color-4) 0.82 calc(c * .8) h);
   --muted:     color-mix(in oklch, var(--text) 58%, var(--bg));
-  --hatch: repeating-linear-gradient(135deg,
+  /* "in srgb": Firefox draws hard-edged stripes in oklch as hairlines, so blend in srgb */
+  --hatch: repeating-linear-gradient(135deg in srgb,
              color-mix(in oklch, var(--alert) 22%, transparent) 0 2px,
              transparent 2px 8px);
 
@@ -46,7 +47,7 @@
   --sans: "Alegreya Sans", system-ui, sans-serif;
   --sc: "Alegreya SC", "Alegreya Sans", serif;
   --ease: cubic-bezier(.16, 1, .3, 1);
-  --wrap: 1280px;
+  --wrap: 1360px;
   --mast-h: 68px;
 }
 
@@ -106,6 +107,26 @@ button { font: inherit; color: inherit; }
   min-height: var(--mast-h);
   display: flex; align-items: center; gap: 28px;
 }
+
+.brand { display: flex; align-items: center; gap: 14px; flex: none; }
+
+/* The supplied art, printed as a duotone from the palette (shadows = night, light = text colour),
+   so it re-themes with --color-1..4 like everything else. Used as a medallion, a plate and a moon. */
+.medallion, .moonmark {
+  position: relative; isolation: isolate; display: block; flex: none;
+  border-radius: 50%; overflow: hidden; background: var(--text);
+}
+.medallion img, .moonmark img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply;
+}
+.medallion::after, .moonmark::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--surface-2); mix-blend-mode: lighten;
+}
+/* Ringed like an almanac plate: a hairline, a gap of night, then the art */
+.brand .medallion { width: 44px; height: 44px; outline: 1px solid var(--rule-strong); outline-offset: 3px; margin: 3px; }
+.brand .medallion img { object-position: 50% 30%; }
 
 .title { font: 700 23px/1.1 var(--sc); letter-spacing: .01em; white-space: nowrap; }
 .title a { text-decoration: none; }
@@ -394,8 +415,23 @@ li, p, td { text-wrap: pretty; }
   .day-ctl { gap: 4px; }
 }
 
-.colophon { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
+.colophon {
+  display: flex; align-items: center; gap: 24px;
+  margin-top: 56px; padding-top: 24px; border-top: 3px double var(--rule-strong);
+  font-size: 15px; color: var(--muted);
+}
 .colophon p { margin: 0 0 4px; }
+.colophon .plate { width: 104px; height: 104px; outline: 1px solid var(--rule-strong); outline-offset: 5px; margin: 5px; }
+.colophon .plate img { object-position: 50% 28%; }
+
+/* A faint moon behind the almanac, kept quiet so no text loses contrast over it */
+main { position: relative; isolation: isolate; overflow-x: clip; }
+.moonmark {
+  position: absolute; z-index: -1; top: 150px; right: -60px;
+  width: 640px; height: 640px; pointer-events: none; opacity: .04;
+  mask-image: radial-gradient(circle, #000 50%, transparent 70%);
+}
+.moonmark img { object-position: 50% 30%; }
 
 /* ---------- Narrower screens ---------- */
 /* Mid widths: drop nav icons (chapter heads keep theirs) so the masthead stays one row */
@@ -404,9 +440,9 @@ li, p, td { text-wrap: pretty; }
   .chapter-nav a.now { color: var(--highlight); }
 }
 
-@media (max-width: 1300px) {
+@media (max-width: 1360px) {
   .mast-in { flex-wrap: wrap; gap: 6px 20px; padding: 10px 24px 0; }
-  .title { flex: 1; }
+  .brand { flex: 1; }
   .chapter-nav { order: 3; flex-basis: 100%; margin: 0 -11px; padding-bottom: 6px; }
   :root { --mast-h: 112px; }
   main { padding: 24px 24px 64px; }
@@ -416,6 +452,7 @@ li, p, td { text-wrap: pretty; }
   /* "Coming up" stays above the chapters; the rest of the margin moves below them */
   .spread { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; gap: 0; }
   .margin { display: contents; }
+  .moonmark { display: none; }
   .margin > * { order: 3; }
   /* "Coming up" and the leave-base check stay together above the chapters */
   .margin > :nth-child(-n+4) { order: 1; }
@@ -437,6 +474,11 @@ li, p, td { text-wrap: pretty; }
   .mast-in { padding: 8px 16px 0; }
   .title { font-size: 19px; }
   .title span { display: none; }
+  .brand { gap: 10px; }
+  .brand .medallion { width: 38px; height: 38px; }
+  .moonmark { display: none; }
+  .colophon { gap: 16px; }
+  .colophon .plate { width: 72px; height: 72px; }
   .season-now { display: none; }
   :root { --mast-h: 100px; }
   main { padding: 18px 16px 56px; }

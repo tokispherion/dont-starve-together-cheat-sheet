@@ -18,6 +18,15 @@
         ],
         "createdAt": "2026-11-28T08:42:01.034Z",
         "reason": "Claude + finish reviewer: first .block inside a closed <details> chapter; .ch-body > .block:first-child removes its border-top on purpose, so no text sits against a visible boundary"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T10:55:47.916Z",
+        "reason": "Claude: palette is user-supplied and binding (PRODUCT.md Brand Commitments); the only gradients are the 2px danger-hatch stripes tinted with that palette, not a decorative gradient background"
       }
     ]
   }

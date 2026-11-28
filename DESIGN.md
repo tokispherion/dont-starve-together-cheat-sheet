@@ -2,21 +2,21 @@
 name: DST First-Year Almanac
 description: A season-by-season almanac for a first year in Don't Starve Together, read at a glance on a second monitor.
 colors:
-  input-base: "#202940"
-  input-alert: "#4B4038"
-  input-highlight: "#9A8678"
-  input-text: "#CAAA98"
-  night-ground: "oklch(0.17 0.031 267.3)"
-  night-surface: "oklch(0.205 0.031 267.3)"
-  night-surface-raised: "oklch(0.24 0.031 267.3)"
-  hairline: "oklch(0.29 0.027 267.3)"
-  hairline-strong: "oklch(0.40 0.027 267.3)"
-  winter-frost: "oklch(0.70 0.044 267.3)"
-  ember-alert: "oklch(0.70 0.09 58.1)"
-  moonlit-tan: "oklch(0.82 0.07 57.1)"
-  peach-ink: "oklch(0.91 0.045 51.1)"
-  peach-ink-soft: "oklch(0.82 0.036 51.1)"
-  faded-ink: "oklch(0.60 0.039 350.7)"
+  input-base: "#331D2C"
+  input-alert: "#3F2E3E"
+  input-highlight: "#A78295"
+  input-text: "#EFE1D1"
+  night-ground: "oklch(0.17 0.030 339.5)"
+  night-surface: "oklch(0.205 0.030 339.5)"
+  night-surface-raised: "oklch(0.24 0.030 339.5)"
+  hairline: "oklch(0.29 0.025 339.5)"
+  hairline-strong: "oklch(0.40 0.025 339.5)"
+  winter-frost: "oklch(0.70 0.042 339.5)"
+  ember-alert: "oklch(0.70 0.09 328.3)"
+  moonlit-tan: "oklch(0.82 0.07 346.4)"
+  peach-ink: "oklch(0.91 0.026 71.1)"
+  peach-ink-soft: "oklch(0.82 0.021 71.1)"
+  faded-ink: "oklch(0.60 0.028 32.6)"
   food-fresh: "#8fc47a"
   food-stale: "#e5a04b"
   food-rotten: "#e06a5a"
@@ -121,7 +121,7 @@ components:
 
 <!-- impeccable:design-map -->
 Name: DST First-Year Almanac
-Colors: primary: moonlit-tan oklch(0.82 0.07 57.1); secondary: ember-alert oklch(0.70 0.09 58.1); tertiary: winter-frost oklch(0.70 0.044 267.3); neutral: night-ground oklch(0.17 0.031 267.3) (+14 more in the sidecar)
+Colors: primary: moonlit-tan oklch(0.82 0.07 346.4); secondary: ember-alert oklch(0.70 0.09 328.3); tertiary: winter-frost oklch(0.70 0.042 339.5); neutral: night-ground oklch(0.17 0.030 339.5) (+14 more in the sidecar)
 Fonts: Alegreya SC (display, headline, title, figure, label); Alegreya Sans (body)
 Spacing: gutter-sm 16px, gutter-md 24px, gutter-lg 32px, section 36px, column-gap 56px, wrap 1280px, margin-column 300px
 Radius: xs 4px, sm 6px, md 8px, lg 10px, pill 99px
@@ -141,7 +141,7 @@ Don't:
 - Don't add drop shadows or raised cards.
 - Don't use emoji or a second icon style.
 - Don't add a second authored motion.
-- Don't use Klei logos, character art or game assets.
+- Don't add Klei logos or game art beyond the owner-supplied logo.png. Moons and icons are drawn for this page.
 Do:
 - Do change the look only through the four inputs `--color-1`..`--color-4`.
 - Do derive any new colour role with `oklch(from var(--color-N) <fixed L> <scaled c> h)`, giving it a fixed lightness.
