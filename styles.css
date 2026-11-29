@@ -358,6 +358,7 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 28px 32px 72px; }
 }
 .chapter summary::-webkit-details-marker { display: none; }
 .ch-ico { width: 26px; height: 26px; color: var(--accent); align-self: center; }
+#start .ch-ico { color: var(--highlight); }
 .ch-name { font: 700 32px/1.1 var(--sc); letter-spacing: .005em; }
 .ch-days { font: 500 17px var(--sc); color: var(--muted); white-space: nowrap; font-variant-numeric: lining-nums; }
 .ch-danger { font-size: 16px; color: var(--muted); }

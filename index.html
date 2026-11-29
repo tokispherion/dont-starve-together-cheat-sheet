@@ -66,6 +66,9 @@
         <a href="#summer" data-season="summer"><svg class="ico" aria-hidden="true"><use href="#i-summer"/></svg>Summer</a>
         <a href="#autumn2" data-season="autumn2"><svg class="ico" aria-hidden="true"><use href="#i-bear"/></svg>Autumn II</a>
         <span class="nav-rule" aria-hidden="true"></span>
+        <a href="#start">Start here</a>
+        <a href="#world">World</a>
+        <a href="#survive">Stay alive</a>
         <a href="#basics">Basics</a>
         <a href="#recipes">Recipes</a>
         <a href="#farming">Farming</a>
@@ -113,19 +116,143 @@
         </ul>
 
         <h2 class="margin-head">If you fall behind</h2>
-        <p class="margin-note">What keeps you alive in winter: a <strong>thermal stone, armour and some pierogi</strong>.</p>
+        <p class="margin-note">What keeps you alive in winter: <strong>earmuffs, a thermal stone and a campfire's worth of grass and logs</strong>. Then armour and some pierogi for Deerclops.</p>
+
+        <h2 class="margin-head">Hurt right now?</h2>
+        <ul class="leave">
+          <li>Back off, then heal</li>
+          <li>Raw blue cap: +20 health</li>
+          <li>Cooked green cap: +15 sanity</li>
+        </ul>
+        <p class="margin-note"><a href="#survive">What heals, and what keeps killing you</a></p>
 
         <button id="reset" class="reset" type="button">Untick everything</button>
       </aside>
 
       <div class="chapters">
+        <!-- START HERE: for absolute beginners. Opens by itself in the first days (app.js). -->
+        <details class="chapter" id="start">
+          <summary>
+            <svg class="ico ch-ico" aria-hidden="true"><use href="#i-tip"/></svg>
+            <h2 class="ch-name">Start here</h2>
+            <span class="ch-days">Never played?</span>
+            <span class="ch-danger">World setup, controls, your first days and how not to die.</span>
+            <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="ch-body">
+            <div class="block">
+              <h3>1. Pick the right world <small>before you press Play</small></h3>
+              <ul class="notes">
+                <li><strong>Choose Endless</strong> when you create the world. When you die, walk your ghost to the portal you started at (the Florid Postern), haunt it and you're back. Your world is never wiped.</li>
+                <li><strong>Relaxed</strong> is gentler again: hunger, cold, heat and darkness can't kill you. Good for learning the map with no pressure.</li>
+                <li><strong>Survival</strong> can reset the whole world once everyone is dead. Save it for when you can get through winter.</li>
+                <li>Keep <strong>caves</strong> on</li>
+              </ul>
+              <p class="tip"><svg class="ico" aria-hidden="true"><use href="#i-tip"/></svg><span>If you keep losing your world and starting over, this is why. <strong>Endless lets every death teach you something</strong> instead of costing you everything.</span></p>
+            </div>
+
+            <div class="block">
+              <h3>2. Controls <small>keyboard and mouse</small></h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Key</th><th>Does</th></tr></thead>
+                  <tbody>
+                    <tr><td>WASD or left-click</td><td>Walk</td></tr>
+                    <tr class="star"><td><strong>Space</strong></td><td>Pick up or harvest the nearest thing. Hold it and you keep gathering.</td></tr>
+                    <tr><td>F</td><td>Attack the nearest enemy</td></tr>
+                    <tr><td>Right-click an item</td><td>Eat, wear or use it</td></tr>
+                    <tr><td>M</td><td>Map. Tab shows the player list.</td></tr>
+                    <tr><td>Q and E</td><td>Turn the camera</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul class="notes">
+                <li>The <strong>crafting menu</strong> is on the left. A dimmed recipe means you're missing an ingredient or need a machine nearby.</li>
+                <li>Something different on your keyboard? Check <strong>Options, then Controls</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>3. Read the clock <small>top right of the screen</small></h3>
+              <ul class="notes">
+                <li>Yellow is day, red is dusk, dark blue is night</li>
+                <li>When it turns red, <strong>start making light</strong>. Night is pitch black, and the dark itself kills you.</li>
+                <li>The three meters next to it: stomach (hunger), brain (sanity) and heart (health). See <a href="#basics">Basics</a>.</li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>4. Day 1, step by step</h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox" data-key="start.pick-up-everything"><span><strong>Pick up everything</strong> as you walk: twigs, grass, flint, carrots, berries. Keep tapping Space.</span></label></li>
+                <li><label><input type="checkbox" data-key="start.axe-pickaxe"><span>Craft an <strong>axe</strong> (1 twig, 1 flint) and a pickaxe (2 twigs, 2 flint)</span></label></li>
+                <li><label><input type="checkbox" data-key="start.chop-logs"><span>Chop <strong>about 10 logs</strong></span></label></li>
+                <li><label><input type="checkbox" data-key="start.torch"><span>Craft a <strong>torch</strong> (2 grass, 2 twigs). Keep it ready, but don't light it in daylight.</span></label></li>
+                <li><label><input type="checkbox" data-key="start.campfire"><span>At dusk, build a <strong>campfire</strong> (3 grass, 2 logs) in an open spot, away from trees. Stay in its light all night, and add grass or logs when it shrinks.</span></label></li>
+                <li><label><input type="checkbox" data-key="start.cook"><span><strong>Cook</strong> your carrots, berries and meat on the fire</span></label></li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>5. Days 2–5: find a home</h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox" data-key="start.follow-roads"><span><strong>Follow the roads.</strong> They link the different areas. Check your map (M) often. <a href="#world">Know the world</a> shows what each area looks like and what lives there.</span></label></li>
+                <li><label><input type="checkbox" data-key="start.look-for"><span>Look for <strong>gold</strong> (for the Science Machine), a pig village, beefalo, and reeds in a swamp</span></label></li>
+                <li><label><input type="checkbox" data-key="start.science-machine"><span>Build the <strong>Science Machine</strong> where you want to live. That spot is now your base. Near pigs or beefalo is best, because they fight hounds for you.</span></label></li>
+                <li><label><input type="checkbox" data-key="start.armour-weapon"><span><strong>Log suit</strong> (8 logs, 2 rope) and spear (2 twigs, 1 rope, 1 flint) before you fight anything. 3 grass makes a rope.</span></label></li>
+                <li><label><input type="checkbox" data-key="start.traps"><span>Set a few <strong>traps</strong> (6 grass, 2 twigs) by rabbit holes for easy meat</span></label></li>
+              </ul>
+              <p class="aside-note">Then carry on with <a href="#autumn">Autumn</a>, which picks up from here.</p>
+            </div>
+
+            <div class="block">
+              <h3>6. Every day, the same loop</h3>
+              <ol class="steps">
+                <li><strong>Morning:</strong> head out. Gather and explore in one direction.</li>
+                <li><strong>Afternoon:</strong> start back home with what you found</li>
+                <li><strong>Dusk:</strong> be at your fire, or have a torch in hand</li>
+                <li><strong>Night:</strong> cook, craft and keep the fire fed. Don't wander off.</li>
+              </ol>
+            </div>
+
+            <div class="block">
+              <h3>7. How to fight</h3>
+              <ul class="notes">
+                <li>Only fight with <strong>armour on, a weapon and full health</strong></li>
+                <li><strong>Watch for the wind-up.</strong> Almost every enemy rears back before it hits. Hit it, step away while it winds up, then step back in. Players call this kiting.</li>
+                <li><strong>One enemy at a time.</strong> If several come at you, run.</li>
+                <li>At <strong>half health, walk away</strong> and heal. You can always come back.</li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>8. Food and sanity without thinking</h3>
+              <ul class="notes">
+                <li><strong>Eat at half hunger,</strong> not at zero. Always carry about 5 bits of food.</li>
+                <li><strong>Always cook meat.</strong> Raw meat costs 10 sanity.</li>
+                <li><strong>Monster meat</strong> (from spiders) costs you 20 health raw. Only ever put 1 into a crock pot dish.</li>
+                <li><strong>Pick flowers:</strong> +5 sanity each. 12 petals make a flower garland, which slowly restores sanity while you wear it.</li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>9. When you die</h3>
+              <ul class="notes">
+                <li>The death screen says <strong>what killed you</strong>. Look it up in <a href="#survive">Staying alive</a>, so the same thing can't get you twice.</li>
+                <li>In <strong>Endless</strong>, walk your ghost to the portal you started at and haunt it</li>
+                <li>Otherwise, a friend can use a <strong>telltale heart</strong> on you, or you can haunt a Touch Stone if there's one nearby</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
         <!-- AUTUMN -->
-        <details class="chapter" id="autumn" data-season="autumn" data-start="1">
+        <details class="chapter" id="autumn" data-season="autumn" data-start="1" data-events="season|Hound attacks|hazard">
           <summary>
             <svg class="ico ch-ico" aria-hidden="true"><use href="#i-autumn"/></svg>
             <h2 class="ch-name">Autumn</h2>
             <span class="ch-days">Days 1–20</span>
-            <span class="ch-danger">No real danger. Gather and build everything.</span>
+            <span class="ch-danger">Mild, but <strong>hounds from day 6</strong>. Gather and build.</span>
             <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
           </summary>
           <div class="ch-body">
@@ -137,7 +264,11 @@
                 <li><label><input type="checkbox" data-key="autumn.craft-an-axe-a-pickaxe"><span>Craft an <strong>axe</strong>, a <strong>pickaxe</strong> and a <strong>torch</strong></span></label></li>
                 <li><label><input type="checkbox" data-key="autumn.20-logs"><span>20 logs</span></label></li>
               </ul>
-              <ul class="notes"><li>Don't fight anything yet. If something attacks you, run.</li></ul>
+              <ul class="notes">
+                <li>Don't fight anything yet. If something attacks you, run.</li>
+                <li><strong>Leave wild berry bushes in the ground.</strong> They never need fertiliser. Only bushes you dig up and replant do.</li>
+                <li>Hear growling? That's a <strong>hound attack</strong> coming. See <a href="#survive">Staying alive</a>.</li>
+              </ul>
               <p class="aside-note">If your world has <strong>twiggy trees</strong> (chop them for twigs), <strong>grass geckos</strong> (walk near them and they drop grass) or <strong>juicy berries</strong> (they spoil fast), those replace the normal versions.</p>
             </div>
 
@@ -160,7 +291,7 @@
             <div class="block">
               <h3>Pig forest <small>dark green turf</small></h3>
               <ul class="checklist">
-                <li><label><input type="checkbox" data-key="autumn.hammer-down-pig-houses-fight"><span>Hammer down pig houses. Fight <strong>one pig at a time</strong> around dusk.</span></label></li>
+                <li><label><input type="checkbox" data-key="autumn.hammer-down-pig-houses-fight"><span>Hammer down pig houses <strong>far from your base</strong>. Leave the ones near home standing, because those pigs fight hounds for you. Fight one pig at a time around dusk.</span></label></li>
                 <li><label><input type="checkbox" data-key="autumn.goal-2-meat-10-boards"><span>Goal: <strong>2 meat, 10 boards, 10 cut stone, 10 pigskin</strong> (about 5 houses)</span></label></li>
               </ul>
               <ul class="notes"><li><strong>Combat:</strong> hit 3–4 times, step back, repeat. Hitting one pig makes the nearby pigs join in.</li></ul>
@@ -205,7 +336,7 @@
               <h3>Gears <small>for the fridge</small></h3>
               <ul class="notes">
                 <li>Clockworks: <strong>Bishop</strong> (just keep attacking), <strong>Knight</strong> (2–3 hits, then dodge), <strong>Rook</strong> (stay close, hit as it charges)</li>
-                <li>No clockworks? Search the <strong>junk piles</strong> in the Mandrake forest, or dig graves (−15 sanity each).</li>
+                <li>No clockworks, or not confident fighting them yet? Search the <strong>junk piles</strong> in the Mandrake forest, or dig graves (−15 sanity each).</li>
               </ul>
             </div>
 
@@ -232,6 +363,11 @@
                 <li><strong>Pig King:</strong> gives 1 gold per meat, and a lot more gold for trinkets</li>
               </ul>
             </div>
+
+            <div class="block">
+              <h3>Days 15–20: get ready for winter</h3>
+              <p class="warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span>Winter starts on day 21, and it's where most new players die. <strong>Stop exploring on day 15 and build the <a href="#winter">winter kit</a>.</strong> Rabbit earmuffs, a thermal stone, campfire supplies and stored food matter more than anything else left in this chapter.</span></p>
+            </div>
           </div>
         </details>
 
@@ -246,12 +382,52 @@
           </summary>
           <div class="ch-body">
             <div class="block">
-              <h3>Prepare on day 20</h3>
-              <ul class="checklist">
-                <li><label><input type="checkbox" data-key="winter.thermal-stone-warm-it-at"><span><strong>Thermal stone</strong> (warm it at a fire). Recommended, because your head slot stays free for armour.</span></label></li>
-                <li><label><input type="checkbox" data-key="winter.beefalo-hat-horn-wool-slows"><span><strong>Beefalo hat</strong> (horn + wool). Slows how fast you get cold.</span></label></li>
-                <li><label><input type="checkbox" data-key="winter.a-torch-plus-logs-and"><span>A torch, plus logs and grass for an emergency campfire</span></label></li>
+              <h3>Why winter kills you <small>read this once</small></h3>
+              <ul class="notes">
+                <li>When you get cold, <strong>ice creeps in from the edges of the screen</strong>. That's your warning.</li>
+                <li>Once you're fully frozen you lose <strong>1.25 health every second</strong>. That's about 2 minutes from full health to dead.</li>
+                <li><strong>A fire fixes it at once.</strong> Stand next to one and the damage stops as soon as you warm up.</li>
+                <li><strong>Nights are much longer</strong> in winter, so you have less daylight to travel</li>
+                <li><strong>Getting wet</strong> makes you freeze faster</li>
+                <li>Grass, saplings and berry bushes <strong>stop growing</strong>. What you stored in autumn is what you have.</li>
               </ul>
+              <p class="warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span>Freezing far from home? <strong>Build a campfire right where you are.</strong> Don't try to run back: 2 minutes isn't enough.</span></p>
+            </div>
+
+            <div class="block">
+              <h3>Winter kit <small>have it by day 20</small></h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox" data-key="winter.rabbit-earmuffs"><span><strong>Rabbit earmuffs</strong> (2 rabbits, 1 twig). The easiest warm hat, and you don't need a machine.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.thermal-stone-warm-it-at"><span><strong>Thermal stone</strong> (10 rocks, 3 flint, 1 pickaxe, at the Alchemy Engine). Leave it by a fire until it's hot, then carry it. It keeps you warm for a long time.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.campfire-kits"><span><strong>3 campfires' worth</strong> in your pockets: 9 grass and 6 logs. That's 3 emergency fires.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.a-torch-plus-logs-and"><span>A torch, and <strong>a fire pit at base</strong> with a full stack of logs next to it</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.food-stock"><span><strong>Food for the season</strong> in your fridge or chests: jerky, meatballs and cooked meat</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.beefalo-hat-horn-wool-slows"><span>Upgrade: <strong>beefalo hat</strong> (8 beefalo wool, 1 horn). Twice as warm as a winter hat, four times as warm as earmuffs.</span></label></li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h3>A safe winter day</h3>
+              <ol class="steps">
+                <li><strong>Morning:</strong> heat your thermal stone at the fire before you leave</li>
+                <li><strong>Stay close to home.</strong> Winter is not the time for long trips.</li>
+                <li>Ice at the edge of the screen? <strong>Stop and light a campfire</strong>, warm up fully, and reheat the stone.</li>
+                <li><strong>Be home before dusk.</strong> Spend the long night by the fire pit: cook, craft, and keep it fed.</li>
+              </ol>
+            </div>
+
+            <div class="block">
+              <h3>Still freezing? <small>check these one by one</small></h3>
+              <ul class="checklist">
+                <li><label><input type="checkbox" data-key="winter.fix-character"><span><strong>Playing Willow?</strong> She handles cold worse than anyone, so either try Wilson for your first winter or use her trick. Fire can't hurt her: drop grass or logs one at a time (a stack burns as one fire), light them with her lighter and stand right in the flames. Keep away from trees and your base, and only hold the lighter when you need it, because it wears out while held.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.fix-beard"><span><strong>Playing Wilson? Don't shave in autumn.</strong> His beard keeps him warm, and a full one (16 days of growth) beats a winter hat. Shave in spring instead.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.fix-stone"><span><strong>Is your stone still hot?</strong> A hot stone glows orange-red. Once it fades back to plain grey it does nothing, so head to a fire and reheat it.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.fix-hat"><span><strong>Earmuffs on while you walk.</strong> They share the head slot with your football helmet, so swap to the helmet only for a fight. The stone sits in your pockets and costs no slot.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.fix-fire"><span><strong>Fire going out at night?</strong> Keep logs right next to the fire pit and add one each time the flames shrink. A dying fire gives less heat.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.fix-close"><span><strong>Stand right next to the fire.</strong> The warm area is small, so the edge of the light isn't enough.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.fix-distance"><span><strong>Turn back when your stone starts to fade,</strong> not when you start to freeze</span></label></li>
+              </ul>
+              <p class="aside-note">Later, a <strong>puffy vest</strong> (made from a winter koalefant's trunk) is one of the warmest things you can wear. It takes the body slot, so you can't wear it with your backpack or log suit.</p>
             </div>
 
             <div class="block">
@@ -264,11 +440,16 @@
                 <li><label><input type="checkbox" data-key="winter.put-20-light-bulbs-in"><span>Put 20 light bulbs in the fridge as spares</span></label></li>
               </ul>
               <p class="tip"><svg class="ico" aria-hidden="true"><use href="#i-tip"/></svg><span>A hot (orange) thermal stone also protects you from darkness</span></p>
+              <ul class="notes">
+                <li><strong>Banana pop</strong> (1 cave banana, 1 ice, 1 twig in a crock pot): 20 health and 33 sanity. Cave bananas grow on trees in the caves, and winter gives you all the ice you need.</li>
+                <li>Out of twigs? Saplings stop growing in winter, but <strong>digging up a planted pine cone</strong> gives you twigs.</li>
+              </ul>
             </div>
 
             <div class="block boss" id="deerclops">
               <h3><svg class="ico" aria-hidden="true"><use href="#i-boss"/></svg>Deerclops <small>day 30, at night</small></h3>
               <p><strong>Bring:</strong> 2 sets of armour, healing food, <strong>15 cactus</strong> (desert), a fresh ham bat, a pre-crafted campfire and a sign</p>
+              <p class="aside-note">Picking cactus hurts. <strong>Wear armour (a helmet counts) while you pick it</strong> and you take less damage, so you arrive at the fight with full health.</p>
               <ol class="steps">
                 <li>Leave base before night and stand on a <strong>narrow point of land</strong>. Place the sign away from the tip.</li>
                 <li>When she smashes the sign, run to her, then lead her back to your fire</li>
@@ -310,7 +491,7 @@
               <h3>Threats and fights</h3>
               <ul class="notes">
                 <li><strong>Lureplants:</strong> cut through to the centre bulb and kill it</li>
-                <li><strong>Treeguards:</strong> hit 4–5 times, then dodge with the cane. They drop <strong>living logs</strong>.</li>
+                <li><strong>Treeguards:</strong> hit 4–5 times, then dodge with the cane. They drop <strong>living logs</strong>. Not ready to fight? <strong>Plant pine cones next to it</strong> and it goes back to sleep for a while.</li>
                 <li><strong>Moose/Goose (optional):</strong> hit 3 times, dodge, and pick your weapon back up after each honk. Get <strong>5 down feathers</strong> for summer.</li>
                 <li><strong>Frog rain:</strong> run to a Moose/Goose nest and let them fight. Free loot.</li>
                 <li><strong>Lord of the Fruit Flies</strong> (if 15+ crops are close together): easy fight, and it drops a <strong>friendly fruit fly</strong> that looks after your crops for you</li>
@@ -337,6 +518,7 @@
                 <li><strong>Two thermal stones and a fridge:</strong> keep swapping them</li>
                 <li><strong>Endothermic fire</strong> (nitre + grass)</li>
               </ol>
+              <p class="tip"><svg class="ico" aria-hidden="true"><use href="#i-tip"/></svg><span>Emergency: <strong>eat raw ice</strong>. It drops your body temperature a lot, straight away. Keep a few on you all summer.</span></p>
             </div>
 
             <div class="block">
@@ -378,15 +560,140 @@
           </div>
         </details>
 
+        <!-- KNOW THE WORLD: where things are, and who to leave alone -->
+        <section class="ref" id="world">
+          <h2 class="ref-head">Know the world</h2>
+          <div class="block">
+            <h3>Where things are <small>tell areas apart by the ground</small></h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Area</th><th>Looks like</th><th>You get</th><th>Watch out</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Grasslands</strong></td><td>Bright green grass</td><td>Grass, twigs, berries, carrots, flowers, rabbits</td><td>Nothing much. A good first home.</td></tr>
+                  <tr><td><strong>Savanna</strong></td><td>Yellow grass</td><td>Lots of grass, rabbits, beefalo herds</td><td>Beefalo with red rumps</td></tr>
+                  <tr><td><strong>Forest</strong></td><td>Dark pine trees</td><td>Logs, pine cones, pig villages</td><td>Spider dens</td></tr>
+                  <tr><td><strong>Deciduous forest</strong></td><td>Orange and yellow leafy trees</td><td>Mushrooms, Glommer's statue, catcoons</td><td>Fairly safe</td></tr>
+                  <tr><td><strong>Rocky land</strong></td><td>Grey ground, big boulders</td><td>Rocks, flint, <strong>gold</strong>, nitre</td><td>Tallbirds by their nests</td></tr>
+                  <tr><td><strong>Desert</strong></td><td>Orange sand, cactus</td><td>Cactus, tumbleweeds</td><td>Hound mounds (bone piles)</td></tr>
+                  <tr class="star"><td><strong>Swamp</strong> <small>most dangerous</small></td><td>Dark purple ground, ponds</td><td>Reeds (for papyrus)</td><td>Tentacles hidden in the ground, merms (fish people), spiders</td></tr>
+                  <tr><td><strong>Caves</strong></td><td>Dark, under a sinkhole</td><td>Light bulbs, bananas, mushrooms all day</td><td>Pitch black away from light flowers. Always bring a light.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="notes">
+              <li><strong>Roads connect the areas.</strong> Follow one when you're lost.</li>
+              <li>Going into a swamp? <strong>Go in daylight, grab reeds from the edge and leave.</strong> If spikes burst out of the ground, back away.</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h3>Leave these alone <small>harmless unless you hit them</small></h3>
+            <ul class="notes">
+              <li><strong>Rabbits, birds, butterflies:</strong> food, but see Krampus below</li>
+              <li><strong>Beefalo:</strong> calm, and they fight hounds for you. Keep away from any with a <strong>red rump</strong>: they're in heat and attack anything close.</li>
+              <li><strong>Pigs:</strong> friendly by day. Hit one and the whole group joins in.</li>
+              <li><strong>Catcoons, Koalefants:</strong> they only fight back if you start it</li>
+              <li><strong>Glommer:</strong> never hurt him. Killing him brings Krampus at once.</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h3>Fight carefully <small>armour on, one at a time</small></h3>
+            <ul class="notes">
+              <li><strong>Spiders:</strong> fight them by day, away from their den. Dens send out more at night. Traps catch them for free.</li>
+              <li><strong>Frogs</strong> come in groups near ponds. Fight one at the edge, or just walk around the pond.</li>
+              <li><strong>Bees:</strong> normal bees only sting when you touch their hive. <strong>Killer bees</strong> (from red, spiky hives) chase you.</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h3><svg class="ico danger" aria-hidden="true"><use href="#i-alert"/></svg>Run from these <small>while you're new</small></h3>
+            <ul class="notes">
+              <li><strong>Tallbirds:</strong> walk away from the nest and they stop chasing</li>
+              <li><strong>A pack of hounds:</strong> lead them to beefalo or pigs</li>
+              <li><strong>Tentacles and merms</strong> in the swamp</li>
+              <li><strong>Werepigs:</strong> on full-moon nights, pigs turn into werepigs. Stay out of pig villages after dark.</li>
+              <li><strong>Clockwork Knights and Bishops</strong> (chess pieces). They kill new players quickly. Get gears from junk piles instead.</li>
+              <li><strong>Treeguards</strong> (walking trees) and <strong>any boss</strong></li>
+            </ul>
+            <p class="warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span><strong>Krampus:</strong> kill too many harmless animals (rabbits, birds, butterflies, pigs, beefalo) and he turns up and steals from your inventory. Hunt for what you need, not for fun.</span></p>
+          </div>
+        </section>
+
+        <!-- STAYING ALIVE -->
+        <section class="ref" id="survive">
+          <h2 class="ref-head">Staying alive</h2>
+          <div class="block">
+            <h3>What usually kills you <small>and the fix</small></h3>
+            <ul class="notes">
+              <li><strong>Darkness.</strong> Screen goes black and something growls: light a torch or campfire at once. Never be caught at dusk without one.</li>
+              <li><strong>Hounds</strong> (from day 6, then every few days). You hear growling about 2 minutes before they arrive. Put armour on and run to a beefalo herd or a pig village and let them fight.</li>
+              <li><strong>Fighting while hurt.</strong> Below half health, walk away, heal, then come back. Nothing in year one is worth dying for.</li>
+              <li><strong>Fighting without armour.</strong> A log suit blocks 80% of damage. Wear it for every fight, even small ones.</li>
+              <li><strong>Sanity left too late.</strong> Fix it at 50%, when shadows first appear. At 15% they attack.</li>
+              <li><strong>Taking fights you don't need.</strong> Tallbirds, Treeguards and bosses can all be walked away from.</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h3>Heal on the spot</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Item</th><th>Health</th><th>How to get it</th></tr></thead>
+                <tbody>
+                  <tr><td>Light bulb</td><td>1</td><td>Light plants in the caves. Tiny, but they're everywhere.</td></tr>
+                  <tr><td>Butterfly wings</td><td>8</td><td>Catch butterflies by day</td></tr>
+                  <tr class="star"><td><strong>Blue cap, raw</strong> <small>fastest early heal</small></td><td>20</td><td>Blue mushrooms come up at night (and all the time in caves). Costs 15 sanity.</td></tr>
+                  <tr><td>Cooked potato or tomato</td><td>20</td><td>Your farm</td></tr>
+                  <tr><td>Jerky</td><td>20</td><td>Drying rack. Also +15 sanity.</td></tr>
+                  <tr><td>Healing salve</td><td>20</td><td>2 ash, 1 rock, 1 spider gland (Science Machine). Burn anything for ash.</td></tr>
+                  <tr><td>Banana pop</td><td>20</td><td>1 cave banana, 1 ice, 1 twig. Also +33 sanity.</td></tr>
+                  <tr><td>Honey poultice</td><td>30</td><td>Honey and papyrus (Alchemy Engine)</td></tr>
+                  <tr><td>Frozen banana daiquiri</td><td>30</td><td>1 cave banana, 1 ice, 2 filler, no meat</td></tr>
+                  <tr><td>Pierogi</td><td>40</td><td>Meat, egg, veg and filler</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span><strong>Never eat red caps raw</strong> (−20 health) or green caps raw (−50 sanity). Mushrooms: red by day, green at dusk, blue at night.</span></p>
+          </div>
+
+          <div class="block">
+            <h3>Sanity on the spot</h3>
+            <ul class="notes">
+              <li><strong>Cooked green cap:</strong> +15 sanity. Pick them at dusk.</li>
+              <li><strong>Cooked cactus:</strong> +15 sanity, same as a green cap. Wear armour while picking it.</li>
+              <li><strong>Banana pop</strong> or banana shake (2 bananas, 2 twigs): +33 sanity</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h3>Let something else do the fighting</h3>
+            <ul class="notes">
+              <li><strong>Traps catch every early spider,</strong> even spider warriors. A warrior has 400 health, which is 12 spear hits or one trap.</li>
+              <li><strong>Bonded beefalo:</strong> use a beefalo bell on one and drop the bell near base. It stays nearby, guards you from hounds and leaves free poop.</li>
+              <li><strong>Treeguard:</strong> plant pine cones next to it and it falls back asleep. It isn't dead, so it can wake up later.</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h3>If a friend dies <small>playing together</small></h3>
+            <ul class="notes">
+              <li><strong>Telltale heart:</strong> 3 cut grass and 1 spider gland, made by hand. It costs you 40 health to make, so make it before you need it.</li>
+              <li>The ghost can <strong>haunt a spider</strong>. While it's scared, it always drops a spider gland, so they can fetch their own.</li>
+              <li>A revived player comes back with lower max health, so let them heal before the next fight.</li>
+            </ul>
+          </div>
+        </section>
+
         <!-- REFERENCE TABLES -->
         <section class="ref" id="basics">
           <h2 class="ref-head">Basics</h2>
           <div class="block">
             <h3>Setup</h3>
             <ul class="notes">
-              <li><strong>World:</strong> Survival playstyle, with <strong>caves enabled</strong></li>
+              <li><strong>World:</strong> Endless while you're learning (you come back at the portal and the world is never wiped), then Survival. Caves on.</li>
               <li><strong>Mods (optional):</strong> Geometric Placement (neat building) and Craft Pot (shows crock pot recipes)</li>
-              <li><strong>Easiest characters:</strong> Wendy or Willow, because both come with a bodyguard. Everything here works for any character.</li>
+              <li><strong>Easiest characters:</strong> Wendy (her ghost sister fights for her) or Wilson (his beard keeps him warm in winter). Willow has a bodyguard too, but she struggles badly with cold. Everything here works for any character.</li>
             </ul>
           </div>
           <div class="block">
@@ -424,11 +731,15 @@
                   <tr><td><strong>Jerky</strong> <small>drying rack</small></td><td>1 meat</td><td>20 health, 15 sanity, 25 hunger</td></tr>
                   <tr><td>Cooked cactus</td><td>campfire</td><td>15 sanity</td></tr>
                   <tr><td>Cooked potato / tomato</td><td>campfire</td><td>20 health</td></tr>
+                  <tr><td><strong>Banana Pop</strong></td><td>1 banana + 1 ice + 1 twig</td><td>20 health, 33 sanity</td></tr>
+                  <tr><td><strong>Frozen Banana Daiquiri</strong></td><td>1 banana + 1 ice + 2 filler, no meat</td><td>30 health</td></tr>
                 </tbody>
               </table>
             </div>
             <ul class="notes">
               <li><strong>Meat value:</strong> meat and monster meat count 1, a morsel counts ½</li>
+              <li><strong>Eat corn raw.</strong> Cooking it halves the hunger it gives.</li>
+              <li><strong>Fish:</strong> raw and cooked give the same stats. Cooking only makes it last longer.</li>
               <li><strong>Birdcage tricks:</strong> feed it meat and get an egg. Feed it a crop and get that crop's seed. Feed it extra seeds and you might get guano.</li>
             </ul>
             <p class="warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span><strong>Never use more than 1 monster meat</strong> in a dish or you'll get Monster Lasagna</span></p>
@@ -449,6 +760,45 @@
               <div><dt><svg class="ico" aria-hidden="true"><use href="#i-spring"/></svg>Spring</dt><dd>both</dd></div>
               <div><dt><svg class="ico" aria-hidden="true"><use href="#i-summer"/></svg>Summer</dt><dd>tomatoes only</dd></div>
             </dl>
+            <ul class="notes"><li><strong>Mushroom planters</strong> stop growing on the surface in winter. In the caves they grow all year.</li></ul>
+          </div>
+        </section>
+
+        <section class="ref" id="later">
+          <h2 class="ref-head">For later</h2>
+          <p class="aside-note">These come from the same tips video, but they matter once you've got through year one. Skip this until you have.</p>
+          <div class="block">
+            <h3>Saving effort</h3>
+            <ul class="notes">
+              <li><strong>Golden tools</strong> last 4 times as long. Same speed and damage.</li>
+              <li>A fire pit drops some <strong>charcoal</strong> when it burns out, as long as it was burning high before.</li>
+              <li>Werepigs eat food off the ground with no pause, so a pile of light bulbs gets you <strong>poop fast</strong>.</li>
+              <li><strong>Need rot fast?</strong> Leave a stack of juicy berries on the ground. Not in the ocean, because fish eat them.</li>
+              <li>Burning stumps clears them and gives <strong>ash</strong> for healing salves</li>
+              <li>The <strong>character ability key</strong> (Z by default on keyboard) opens Maxwell's Codex, Willow's spell wheel, Winona's remote and Wendy's Abigail wheel. Check Controls in the options for your binding.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Birds</h3>
+            <ul class="notes">
+              <li><strong>Crows avoid grass turf.</strong> Redbirds only land on grass, forest and savanna turf. Pick the turf to farm the feather you want.</li>
+              <li>A <strong>friendly scarecrow</strong> makes canaries land nearby: meat, and the rare saffron feather</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Year two and beyond</h3>
+            <ul class="notes">
+              <li><strong>Glass cutter</strong> (lunar island): dark sword damage with no nightmare fuel or sanity cost, a bit less durability. It lasts longer and hits harder against shadow creatures.</li>
+              <li><strong>Banana bushes</strong> (Moon Quay) keep growing in winter. Swap your berry bushes for them over time.</li>
+              <li>Stone fruit bushes grown from a sprouting stone fruit <strong>never need fertiliser</strong>, unless you dig them up</li>
+              <li><strong>Glommer's goop</strong> heals 40. In lunar areas its sanity cost flips, which makes it the best heal for the Celestial Champion fight. Stock up early.</li>
+              <li>A <strong>Star Caller's staff</strong> gives about 70 days of light. The Moon Caller's staff gives about 100.</li>
+              <li><strong>Tin fishing bin:</strong> saltwater fish inside regain freshness, so they never spoil</li>
+              <li>Hammering splumonkey pods in the Ruins <strong>doesn't anger them</strong>, and gives free bananas</li>
+              <li><strong>Burn a sea strider nest</strong> and they never come back to that waterlogged forest</li>
+              <li>Grass gators drop <strong>7 meat</strong> and attack slowly. Easy hunting.</li>
+              <li>A lureplant planted on a boat <strong>grows no eyeplants</strong></li>
+            </ul>
           </div>
         </section>
 

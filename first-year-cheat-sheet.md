@@ -2,10 +2,78 @@
 
 ---
 
+## 🧭 Start Here (never played before?)
+
+### 1. Pick the right world (before you press Play)
+- **Choose Endless** when you create the world. When you die, walk your ghost to the portal you started at (the Florid Postern), haunt it and you're back. Your world is never wiped.
+- **Relaxed** is gentler again: hunger, cold, heat and darkness can't kill you. Good for learning the map with no pressure.
+- **Survival** can reset the whole world once everyone is dead. Save it for when you can get through winter.
+- Keep **caves** on
+- 💡 If you keep losing your world and starting over, this is why. **Endless lets every death teach you something** instead of costing you everything.
+
+### 2. Controls (keyboard and mouse)
+| Key | Does |
+|---|---|
+| WASD or left-click | Walk |
+| **Space** ⭐ | Pick up or harvest the nearest thing. Hold it and you keep gathering. |
+| F | Attack the nearest enemy |
+| Right-click an item | Eat, wear or use it |
+| M | Map. Tab shows the player list. |
+| Q and E | Turn the camera |
+
+- The **crafting menu** is on the left. A dimmed recipe means you're missing an ingredient or need a machine nearby.
+- Something different on your keyboard? Check **Options, then Controls**.
+
+### 3. Read the clock (top right of the screen)
+- Yellow is day, red is dusk, dark blue is night
+- When it turns red, **start making light**. Night is pitch black, and the dark itself kills you.
+- The three meters next to it: stomach (hunger), brain (sanity) and heart (health)
+
+### 4. Day 1, step by step
+- [ ] **Pick up everything** as you walk: twigs, grass, flint, carrots, berries. Keep tapping Space.
+- [ ] Craft an **axe** (1 twig, 1 flint) and a pickaxe (2 twigs, 2 flint)
+- [ ] Chop **about 10 logs**
+- [ ] Craft a **torch** (2 grass, 2 twigs). Keep it ready, but don't light it in daylight.
+- [ ] At dusk, build a **campfire** (3 grass, 2 logs) in an open spot, away from trees. Stay in its light all night, and add grass or logs when it shrinks.
+- [ ] **Cook** your carrots, berries and meat on the fire
+
+### 5. Days 2–5: find a home
+- [ ] **Follow the roads.** They link the different areas. Check your map (M) often. *Know the World* shows what each area looks like and what lives there.
+- [ ] Look for **gold** (for the Science Machine), a pig village, beefalo, and reeds in a swamp
+- [ ] Build the **Science Machine** where you want to live. That spot is now your base. Near pigs or beefalo is best, because they fight hounds for you.
+- [ ] **Log suit** (8 logs, 2 rope) and spear (2 twigs, 1 rope, 1 flint) before you fight anything. 3 grass makes a rope.
+- [ ] Set a few **traps** (6 grass, 2 twigs) by rabbit holes for easy meat
+> Then carry on with Autumn, which picks up from here.
+
+### 6. Every day, the same loop
+1. **Morning:** head out. Gather and explore in one direction.
+2. **Afternoon:** start back home with what you found
+3. **Dusk:** be at your fire, or have a torch in hand
+4. **Night:** cook, craft and keep the fire fed. Don't wander off.
+
+### 7. How to fight
+- Only fight with **armour on, a weapon and full health**
+- **Watch for the wind-up.** Almost every enemy rears back before it hits. Hit it, step away while it winds up, then step back in. Players call this kiting.
+- **One enemy at a time.** If several come at you, run.
+- At **half health, walk away** and heal. You can always come back.
+
+### 8. Food and sanity without thinking
+- **Eat at half hunger,** not at zero. Always carry about 5 bits of food.
+- **Always cook meat.** Raw meat costs 10 sanity.
+- **Monster meat** (from spiders) costs you 20 health raw. Only ever put 1 into a crock pot dish.
+- **Pick flowers:** +5 sanity each. 12 petals make a flower garland, which slowly restores sanity while you wear it.
+
+### 9. When you die
+- The death screen says **what killed you**. Look it up in *Staying alive*, so the same thing can't get you twice.
+- In **Endless**, walk your ghost to the portal you started at and haunt it
+- Otherwise, a friend can use a **telltale heart** on you, or you can haunt a Touch Stone if there's one nearby
+
+---
+
 ## ⚙️ Setup
-- **World:** Survival playstyle, with **caves enabled**
+- **World:** Endless while you're learning (you come back at the portal and the world is never wiped), then Survival. Caves on.
 - **Mods (optional):** Geometric Placement (neat building) and Craft Pot (shows crock pot recipes)
-- **Easiest characters:** Wendy or Willow, because both come with a bodyguard. Everything here works for any character.
+- **Easiest characters:** Wendy (her ghost sister fights for her) or Wilson (his beard keeps him warm in winter). Willow has a bodyguard too, but she struggles badly with cold. Everything here works for any character.
 
 ## 💀 The 3 Meters
 | Meter | What happens when it's low |
@@ -24,7 +92,7 @@
 ## 📅 Season Timeline
 | Days | Season | Main danger |
 |---|---|---|
-| 1–20 | 🍂 Autumn | None. Gather and build |
+| 1–20 | 🍂 Autumn | Mild, but **hounds from day 6**. Gather and build |
 | 21–35 | ❄️ Winter | Freezing, **Deerclops on day 30** |
 | 36–55 | 🌧️ Spring | Rain, lightning, frog rain |
 | 56–70 | ☀️ Summer | Overheating, wildfires |
@@ -42,6 +110,8 @@
 - [ ] Craft an **axe**, a **pickaxe** and a **torch**
 - [ ] 20 logs
 - Don't fight anything yet. If something attacks you, run.
+- **Leave wild berry bushes in the ground.** They never need fertiliser. Only bushes you dig up and replant do.
+- Hear growling? That's a **hound attack** coming. See *Staying alive*.
 
 > If your world has **twiggy trees** (chop them for twigs), **grass geckos** (walk near them and they drop grass) or **juicy berries** (they spoil fast), those replace the normal versions.
 
@@ -54,7 +124,7 @@
 - 💡 **Tip:** if you craft a structure and don't place it, the materials stay stored in it. Hammer it down for half the materials back and carry it in your crafting menu instead.
 
 ### Pig forest (dark green turf)
-- [ ] Hammer down pig houses. Fight **one pig at a time** around dusk.
+- [ ] Hammer down pig houses **far from your base**. Leave the ones near home standing, because those pigs fight hounds for you. Fight one pig at a time around dusk.
 - [ ] Goal: **2 meat, 10 boards, 10 cut stone, 10 pigskin** (about 5 houses)
 - **Combat:** hit 3–4 times, step back, repeat. Hitting one pig makes the nearby pigs join in.
 
@@ -79,7 +149,7 @@
 
 ### Gears (for the fridge)
 - Clockworks: **Bishop** (just keep attacking), **Knight** (2–3 hits, then dodge), **Rook** (stay close, hit as it charges)
-- No clockworks? Search the **junk piles** in the Mandrake forest, or dig graves (−15 sanity each).
+- No clockworks, or not confident fighting them yet? Search the **junk piles** in the Mandrake forest, or dig graves (−15 sanity each).
 
 ### 🏠 Build your base
 **Where:** a safe grassy area with a wormhole and a cave entrance nearby. Keep it to a **7×7 tile square with the corners cut off**.
@@ -97,6 +167,9 @@
 - Werepigs: drop non-meat food and they'll poop for you
 - **Pig King:** gives 1 gold per meat, and a lot more gold for trinkets
 
+### ⚠️ Days 15–20: get ready for winter
+Winter starts on day 21, and it's where most new players die. **Stop exploring on day 15 and build the winter kit.** Rabbit earmuffs, a thermal stone, campfire supplies and stored food matter more than anything else left in this chapter.
+
 ---
 
 ## 🍲 Key Recipes
@@ -109,8 +182,12 @@
 | **Jerky** (drying rack) | 1 meat | 20 health, 15 sanity, 25 hunger |
 | Cooked cactus | campfire | 15 sanity |
 | Cooked potato / tomato | campfire | 20 health |
+| **Banana Pop** | 1 banana + 1 ice + 1 twig | 20 health, 33 sanity |
+| **Frozen Banana Daiquiri** | 1 banana + 1 ice + 2 filler, no meat | 30 health |
 
 - **Meat value:** meat and monster meat count 1, a morsel counts ½
+- **Eat corn raw.** Cooking it halves the hunger it gives.
+- **Fish:** raw and cooked give the same stats. Cooking only makes it last longer.
 - ⚠️ **Never use more than 1 monster meat** in a dish or you'll get Monster Lasagna
 - 🐦 **Birdcage tricks:** feed it meat and get an egg. Feed it a crop and get that crop's seed. Feed it extra seeds and you might get guano.
 
@@ -120,14 +197,128 @@
 - **Plant 4 potatoes and 4 tomatoes on each tile.** They feed each other's nutrients.
 - **Keep crops happy:** talk to them and water them at every growth stage, and dig up weeds
 - **Seasons:** ❄️ potatoes only, 🌧️ both, ☀️ tomatoes only
+- **Mushroom planters** stop growing on the surface in winter. In the caves they grow all year.
+
+---
+
+## 🗺️ Know the World
+
+### Where things are (tell areas apart by the ground)
+| Area | Looks like | You get | Watch out |
+|---|---|---|---|
+| **Grasslands** | Bright green grass | Grass, twigs, berries, carrots, flowers, rabbits | Nothing much. A good first home. |
+| **Savanna** | Yellow grass | Lots of grass, rabbits, beefalo herds | Beefalo with red rumps |
+| **Forest** | Dark pine trees | Logs, pine cones, pig villages | Spider dens |
+| **Deciduous forest** | Orange and yellow leafy trees | Mushrooms, Glommer's statue, catcoons | Fairly safe |
+| **Rocky land** | Grey ground, big boulders | Rocks, flint, **gold**, nitre | Tallbirds by their nests |
+| **Desert** | Orange sand, cactus | Cactus, tumbleweeds | Hound mounds (bone piles) |
+| **Swamp** ⚠️ most dangerous | Dark purple ground, ponds | Reeds (for papyrus) | Tentacles hidden in the ground, merms (fish people), spiders |
+| **Caves** | Dark, under a sinkhole | Light bulbs, bananas, mushrooms all day | Pitch black away from light flowers. Always bring a light. |
+
+- **Roads connect the areas.** Follow one when you're lost.
+- Going into a swamp? **Go in daylight, grab reeds from the edge and leave.** If spikes burst out of the ground, back away.
+
+### Leave these alone (harmless unless you hit them)
+- **Rabbits, birds, butterflies:** food, but see Krampus below
+- **Beefalo:** calm, and they fight hounds for you. Keep away from any with a **red rump**: they're in heat and attack anything close.
+- **Pigs:** friendly by day. Hit one and the whole group joins in.
+- **Catcoons, Koalefants:** they only fight back if you start it
+- **Glommer:** never hurt him. Killing him brings Krampus at once.
+
+### Fight carefully (armour on, one at a time)
+- **Spiders:** fight them by day, away from their den. Dens send out more at night. Traps catch them for free.
+- **Frogs** come in groups near ponds. Fight one at the edge, or just walk around the pond.
+- **Bees:** normal bees only sting when you touch their hive. **Killer bees** (from red, spiky hives) chase you.
+
+### ⚠️ Run from these (while you're new)
+- **Tallbirds:** walk away from the nest and they stop chasing
+- **A pack of hounds:** lead them to beefalo or pigs
+- **Tentacles and merms** in the swamp
+- **Werepigs:** on full-moon nights, pigs turn into werepigs. Stay out of pig villages after dark.
+- **Clockwork Knights and Bishops** (chess pieces). They kill new players quickly. Get gears from junk piles instead.
+- **Treeguards** (walking trees) and **any boss**
+- ⚠️ **Krampus:** kill too many harmless animals (rabbits, birds, butterflies, pigs, beefalo) and he turns up and steals from your inventory. Hunt for what you need, not for fun.
+
+---
+
+## 🛟 Staying Alive
+
+### What usually kills you (and the fix)
+- **Darkness.** Screen goes black and something growls: light a torch or campfire at once. Never be caught at dusk without one.
+- **Hounds** (from day 6, then every few days). You hear growling about 2 minutes before they arrive. Put armour on and run to a beefalo herd or a pig village and let them fight.
+- **Fighting while hurt.** Below half health, walk away, heal, then come back. Nothing in year one is worth dying for.
+- **Fighting without armour.** A log suit blocks 80% of damage. Wear it for every fight, even small ones.
+- **Sanity left too late.** Fix it at 50%, when shadows first appear. At 15% they attack.
+- **Taking fights you don't need.** Tallbirds, Treeguards and bosses can all be walked away from.
+
+### Heal on the spot
+| Item | Health | How to get it |
+|---|---|---|
+| Light bulb | 1 | Light plants in the caves. Tiny, but they're everywhere. |
+| Butterfly wings | 8 | Catch butterflies by day |
+| **Blue cap, raw** ⭐ | 20 | Blue mushrooms come up at night (and all the time in caves). Costs 15 sanity. |
+| Cooked potato or tomato | 20 | Your farm |
+| Jerky | 20 | Drying rack. Also +15 sanity. |
+| Healing salve | 20 | 2 ash, 1 rock, 1 spider gland (Science Machine). Burn anything for ash. |
+| Banana pop | 20 | 1 cave banana, 1 ice, 1 twig. Also +33 sanity. |
+| Honey poultice | 30 | Honey and papyrus (Alchemy Engine) |
+| Frozen banana daiquiri | 30 | 1 cave banana, 1 ice, 2 filler, no meat |
+| Pierogi | 40 | Meat, egg, veg and filler |
+
+- ⚠️ **Never eat red caps raw** (−20 health) or green caps raw (−50 sanity). Mushrooms: red by day, green at dusk, blue at night.
+
+### Sanity on the spot
+- **Cooked green cap:** +15 sanity. Pick them at dusk.
+- **Cooked cactus:** +15 sanity, same as a green cap. Wear armour while picking it.
+- **Banana pop** or banana shake (2 bananas, 2 twigs): +33 sanity
+
+### Let something else do the fighting
+- **Traps catch every early spider,** even spider warriors. A warrior has 400 health, which is 12 spear hits or one trap.
+- **Bonded beefalo:** use a beefalo bell on one and drop the bell near base. It stays nearby, guards you from hounds and leaves free poop.
+- **Treeguard:** plant pine cones next to it and it falls back asleep. It isn't dead, so it can wake up later.
+
+### If a friend dies (playing together)
+- **Telltale heart:** 3 cut grass and 1 spider gland, made by hand. It costs you 40 health to make, so make it before you need it.
+- The ghost can **haunt a spider**. While it's scared, it always drops a spider gland, so they can fetch their own.
+- A revived player comes back with lower max health, so let them heal before the next fight.
 
 ---
 
 ## ❄️ WINTER (Days 21–35)
-**Prepare on day 20:**
-- [ ] **Thermal stone** (warm it at a fire). Recommended, because your head slot stays free for armour.
-- [ ] **Beefalo hat** (horn + wool). Slows how fast you get cold.
-- [ ] A torch, plus logs and grass for an emergency campfire
+### Why winter kills you (read this once)
+- When you get cold, **ice creeps in from the edges of the screen**. That's your warning.
+- Once you're fully frozen you lose **1.25 health every second**. That's about 2 minutes from full health to dead.
+- **A fire fixes it at once.** Stand next to one and the damage stops as soon as you warm up.
+- **Nights are much longer** in winter, so you have less daylight to travel
+- **Getting wet** makes you freeze faster
+- Grass, saplings and berry bushes **stop growing**. What you stored in autumn is what you have.
+- ⚠️ Freezing far from home? **Build a campfire right where you are.** Don't try to run back: 2 minutes isn't enough.
+
+### Winter kit (have it by day 20)
+- [ ] **Rabbit earmuffs** (2 rabbits, 1 twig). The easiest warm hat, and you don't need a machine.
+- [ ] **Thermal stone** (10 rocks, 3 flint, 1 pickaxe, at the Alchemy Engine). Leave it by a fire until it's hot, then carry it. It keeps you warm for a long time.
+- [ ] **3 campfires' worth** in your pockets: 9 grass and 6 logs. That's 3 emergency fires.
+- [ ] A torch, and **a fire pit at base** with a full stack of logs next to it
+- [ ] **Food for the season** in your fridge or chests: jerky, meatballs and cooked meat
+- [ ] Upgrade: **beefalo hat** (8 beefalo wool, 1 horn). Twice as warm as a winter hat, four times as warm as earmuffs.
+
+### A safe winter day
+1. **Morning:** heat your thermal stone at the fire before you leave
+2. **Stay close to home.** Winter is not the time for long trips.
+3. Ice at the edge of the screen? **Stop and light a campfire**, warm up fully, and reheat the stone.
+4. **Be home before dusk.** Spend the long night by the fire pit: cook, craft, and keep it fed.
+
+### Still freezing? (check these one by one)
+- [ ] **Playing Willow?** She handles cold worse than anyone, so either try Wilson for your first winter or use her trick. Fire can't hurt her: drop grass or logs one at a time (a stack burns as one fire), light them with her lighter and stand right in the flames. Keep away from trees and your base, and only hold the lighter when you need it, because it wears out while held.
+- [ ] **Playing Wilson? Don't shave in autumn.** His beard keeps him warm, and a full one (16 days of growth) beats a winter hat. Shave in spring instead.
+- [ ] **Is your stone still hot?** A hot stone glows orange-red. Once it fades back to plain grey it does nothing, so head to a fire and reheat it.
+- [ ] **Earmuffs on while you walk.** They share the head slot with your football helmet, so swap to the helmet only for a fight. The stone sits in your pockets and costs no slot.
+- [ ] **Fire going out at night?** Keep logs right next to the fire pit and add one each time the flames shrink. A dying fire gives less heat.
+- [ ] **Stand right next to the fire.** The warm area is small, so the edge of the light isn't enough.
+- [ ] **Turn back when your stone starts to fade,** not when you start to freeze
+
+> Later, a **puffy vest** (made from a winter koalefant's trunk) is one of the warmest things you can wear. It takes the body slot, so you can't wear it with your backpack or log suit.
+
 
 **To-do:**
 - [ ] **MacTusk** (Moonstone forest): run straight at the big walrus and kill him as he walks home. He drops the **walrus tusk**, which makes a **walking cane** (+25% speed), and the **Tam o' Shanter** (big sanity boost). He respawns in 2.5 days.
@@ -136,9 +327,13 @@
 - [ ] **Ice:** mine the penguin nests by the water. Get about 40 and **save 15 for summer**.
 - [ ] Put 20 light bulbs in the fridge as spares
 - 💡 A hot (orange) thermal stone also protects you from darkness
+- **Banana pop** (1 cave banana, 1 ice, 1 twig in a crock pot): 20 health and 33 sanity. Cave bananas grow on trees in the caves, and winter gives you all the ice you need.
+- Out of twigs? Saplings stop growing in winter, but **digging up a planted pine cone** gives you twigs.
 
 ### 🦌 Deerclops: day 30, at night
 **Bring:** 2 sets of armour, healing food, **15 cactus** (desert), a fresh ham bat, a pre-crafted campfire and a sign
+> Picking cactus hurts. **Wear armour (a helmet counts) while you pick it** and you take less damage.
+
 1. Leave base before night and stand on a **narrow point of land**. Place the sign away from the tip.
 2. When she smashes the sign, run to her, then lead her back to your fire
 3. Fight **next to the fire** so you don't freeze, and stand at the edge of melee range, **not under her**
@@ -156,7 +351,7 @@
 - [ ] **Sewing kit:** repair clothing below 45% durability (it doesn't work on armour)
 - [ ] Dig up 16 saplings and 16 grass tufts and replant them at base. Fertilise the grass.
 - **Lureplants:** cut through to the centre bulb and kill it
-- **Treeguards:** hit 4–5 times, then dodge with the cane. They drop **living logs**.
+- **Treeguards:** hit 4–5 times, then dodge with the cane. They drop **living logs**. Not ready to fight? **Plant pine cones next to it** and it goes back to sleep for a while.
 - **🦆 Moose/Goose (optional):** hit 3 times, dodge, and pick your weapon back up after each honk. Get **5 down feathers** for summer.
 - **🐸 Frog rain:** run to a Moose/Goose nest and let them fight. Free loot.
 - **🪰 Lord of the Fruit Flies** (if 15+ crops are close together): easy fight, and it drops a **friendly fruit fly** that looks after your crops for you
@@ -170,6 +365,8 @@
 2. **Thermal stone and watering can:** set something on fire next to the stone, then hold down water to chill the stone to −20°
 3. **Two thermal stones and a fridge:** keep swapping them
 4. **Endothermic fire** (nitre + grass)
+
+💡 Emergency: **eat raw ice**. It drops your body temperature a lot, straight away. Keep a few on you all summer.
 
 **Must-have:**
 - [ ] **Ice Flingomatic** (2 gears, 15 ice…) in the **centre of your base**. It puts out wildfires and waters your plants. Turn it off while using the fire pit.
@@ -188,6 +385,35 @@
 
 ---
 
+## 🔭 For Later
+*From the same tips video, but these matter once you've got through year one.*
+
+**Saving effort**
+- **Golden tools** last 4 times as long. Same speed and damage.
+- A fire pit drops some **charcoal** when it burns out, as long as it was burning high before.
+- Werepigs eat food off the ground with no pause, so a pile of light bulbs gets you **poop fast**.
+- **Need rot fast?** Leave a stack of juicy berries on the ground. Not in the ocean, because fish eat them.
+- Burning stumps clears them and gives **ash** for healing salves
+- The **character ability key** (Z by default on keyboard) opens Maxwell's Codex, Willow's spell wheel, Winona's remote and Wendy's Abigail wheel. Check Controls in the options for your binding.
+
+**Birds**
+- **Crows avoid grass turf.** Redbirds only land on grass, forest and savanna turf.
+- A **friendly scarecrow** makes canaries land nearby: meat, and the rare saffron feather
+
+**Year two and beyond**
+- **Glass cutter** (lunar island): dark sword damage with no nightmare fuel or sanity cost, a bit less durability. Better against shadow creatures.
+- **Banana bushes** (Moon Quay) keep growing in winter. Swap your berry bushes for them over time.
+- Stone fruit bushes grown from a sprouting stone fruit **never need fertiliser**, unless you dig them up
+- **Glommer's goop** heals 40. In lunar areas its sanity cost flips, which makes it the best heal for the Celestial Champion fight.
+- A **Star Caller's staff** gives about 70 days of light. The Moon Caller's staff gives about 100.
+- **Tin fishing bin:** saltwater fish inside regain freshness, so they never spoil
+- Hammering splumonkey pods in the Ruins **doesn't anger them**, and gives free bananas
+- **Burn a sea strider nest** and they never come back to that waterlogged forest
+- Grass gators drop **7 meat** and attack slowly. Easy hunting.
+- A lureplant planted on a boat **grows no eyeplants**
+
+---
+
 ### Notes
 - The day numbers (like Deerclops on day 30) can change with your world settings, so use them as a guide.
-- If you fall behind, the things that keep you alive in winter are a **thermal stone, armour and some pierogi**.
+- If you fall behind, the things that keep you alive in winter are **earmuffs, a thermal stone and a campfire's worth of grass and logs**. Then armour and some pierogi for Deerclops.

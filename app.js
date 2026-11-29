@@ -285,6 +285,10 @@
     }
   });
   setDay(store.get('dst-day', 1));
+  // "Start here" is for brand-new players: it opens by itself in the first five days and stays
+  // folded after that (you can still open it from the nav).
+  const start = $('#start');
+  if (start) start.open = currentDay <= 5;
 
   // If the browser blocks storage (private window, strict settings), say so once.
   if (!storageWorks) {
