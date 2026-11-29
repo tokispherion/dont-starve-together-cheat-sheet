@@ -24,20 +24,39 @@
 - The **crafting menu** is on the left. A dimmed recipe means you're missing an ingredient or need a machine nearby.
 - Something different on your keyboard? Check **Options, then Controls**.
 
-### 3. Read the clock (top right of the screen)
+### 3. How to do the basics (exact clicks)
+Your **inventory** is the bar along the bottom of the screen. The slots at its right end are for what you're **wearing and holding** (hand, body, head).
+
+| To… | Do this |
+|---|---|
+| **Pick something up** | Walk next to it and tap **Space**, or click it |
+| **Craft** | 1. Open the crafting menu on the left of the screen. 2. Find the item with the filter icons or the search box. 3. Click it. If a Craft button appears, click that too. A dimmed item means you're missing something. Hover over it to see what. |
+| **Place a structure** (campfire, Science Machine) | 1. Craft it, and a see-through copy follows your mouse. 2. Move it where you want it and **left-click** to place it. Right-click cancels. It stays in your crafting menu, ready to place later for free. |
+| **Equip** (axe, armour, hat) | **Right-click** the item in your inventory. It moves to the wear-and-hold slots. To take it off, right-click it there. |
+| **Chop or mine** | 1. Equip the axe (for trees) or the pickaxe (for boulders). 2. **Click the tree or boulder**, and keep clicking until it breaks. 3. Tap Space to pick up what drops. |
+| **Cook** ⭐ | 1. **Left-click** the food in your inventory, so it sticks to your mouse pointer. 2. Move the pointer over a **burning** fire until it says **Cook**. 3. **Left-click.** You walk over and cook one, and the cooked food goes back into your inventory. 4. Repeat for each piece. |
+| **Add fuel to a fire** | Same as cooking: left-click a log or some grass so it sticks to the pointer, move it over the fire until it says **Add Fuel**, then left-click |
+| **Light your torch** | Equip it (right-click) and it lights itself. It burns out in **about 75 seconds** while held, so equip it only when it's dark, and right-click to put it away. |
+| **Eat** | **Right-click** the food in your inventory |
+| **Use the crock pot** | 1. Click the pot to open it. 2. Click 4 pieces of food in your inventory to put them in. 3. Click **Cook**. 4. When it's done, click the pot (or tap Space) to take the dish. |
+| **Set a trap** | 1. Left-click the trap in your inventory so it sticks to the pointer. 2. Click the ground next to a rabbit hole to drop it. 3. Once a rabbit has walked in, tap Space next to the trap to collect both. |
+| **Attack** | Press **F**, or click the enemy. To hit something that isn't attacking you (like a pig), hold Ctrl and click it. |
+| **Use a chest** | Click it to open it, then click items to move them between the chest and your inventory |
+
+### 4. Read the clock (top right of the screen)
 - Yellow is day, red is dusk, dark blue is night
 - When it turns red, **start making light**. Night is pitch black, and the dark itself kills you.
 - The three meters next to it: stomach (hunger), brain (sanity) and heart (health)
 
-### 4. Day 1, step by step
+### 5. Day 1, step by step (not sure how? see How to do the basics)
 - [ ] **Pick up everything** as you walk: twigs, grass, flint, carrots, berries. Keep tapping Space.
 - [ ] Craft an **axe** (1 twig, 1 flint) and a pickaxe (2 twigs, 2 flint)
-- [ ] Chop **about 10 logs**
-- [ ] Craft a **torch** (2 grass, 2 twigs). Keep it ready, but don't light it in daylight.
+- [ ] Equip the axe (right-click it) and chop **about 10 logs**: click a tree until it falls, then tap Space to pick up the logs
+- [ ] Craft a **torch** (2 grass, 2 twigs). Leave it in your inventory: holding it lights it, and it burns out in about 75 seconds.
 - [ ] At dusk, build a **campfire** (3 grass, 2 logs) in an open spot, away from trees. Stay in its light all night, and add grass or logs when it shrinks.
-- [ ] **Cook** your carrots, berries and meat on the fire
+- [ ] **Cook** your carrots, berries and meat: left-click a piece in your inventory, move it over the fire until it says Cook, and left-click again. Do this once for each piece.
 
-### 5. Days 2–5: find a home
+### 6. Days 2–5: find a home
 - [ ] **Follow the roads.** They link the different areas. Check your map (M) often. *Know the World* shows what each area looks like and what lives there.
 - [ ] Look for **gold** (for the Science Machine), a pig village, beefalo, and reeds in a swamp
 - [ ] Build the **Science Machine** where you want to live. That spot is now your base. Near pigs or beefalo is best, because they fight hounds for you.
@@ -45,25 +64,26 @@
 - [ ] Set a few **traps** (6 grass, 2 twigs) by rabbit holes for easy meat
 > Then carry on with Autumn, which picks up from here.
 
-### 6. Every day, the same loop
+### 7. Every day, the same loop
 1. **Morning:** head out. Gather and explore in one direction.
 2. **Afternoon:** start back home with what you found
 3. **Dusk:** be at your fire, or have a torch in hand
 4. **Night:** cook, craft and keep the fire fed. Don't wander off.
+5. **Before bed:** fill the crock pots, so tomorrow starts with food. Playing with friends? Make enough for them too. That's how you become the carry.
 
-### 7. How to fight
+### 8. How to fight
 - Only fight with **armour on, a weapon and full health**
 - **Watch for the wind-up.** Almost every enemy rears back before it hits. Hit it, step away while it winds up, then step back in. Players call this kiting.
 - **One enemy at a time.** If several come at you, run.
 - At **half health, walk away** and heal. You can always come back.
 
-### 8. Food and sanity without thinking
+### 9. Food and sanity without thinking
 - **Eat at half hunger,** not at zero. Always carry about 5 bits of food.
 - **Always cook meat.** Raw meat costs 10 sanity.
 - **Monster meat** (from spiders) costs you 20 health raw. Only ever put 1 into a crock pot dish.
 - **Pick flowers:** +5 sanity each. 12 petals make a flower garland, which slowly restores sanity while you wear it.
 
-### 9. When you die
+### 10. When you die
 - The death screen says **what killed you**. Look it up in *Staying alive*, so the same thing can't get you twice.
 - In **Endless**, walk your ghost to the portal you started at and haunt it
 - Otherwise, a friend can use a **telltale heart** on you, or you can haunt a Touch Stone if there's one nearby
@@ -158,7 +178,7 @@
 - [ ] Plant pinecones to start a tree farm
 - [ ] **Farm:** Garden Digamajig ×4 makes a 2×2 farm. Use a **garden hoe** and plant seeds, but **save 5 seeds**.
 - [ ] **Beefalo bell:** shave beefalo at night (8+ wool), kill some for a **horn** (6–7 hits, then dodge), and **never kill the last one in a herd**. Leash one and keep it 1–2 screens from base as your **hound bodyguard**.
-- [ ] **Birdcage** (2 seeds, 6 gold, 2 papyrus from 8 reeds found in a swamp) plus a bird trap (3 twigs, 4 silk)
+- [ ] **Birdcage** (2 seeds, 6 gold, 2 papyrus from 8 reeds found in a swamp) plus a bird trap (3 twigs, 4 silk). Feed the bird raw monster meat for eggs: that's your pierogi supply.
 - [ ] Gardener hat (lets you identify crops)
 - [ ] Drying racks (jerky)
 
@@ -189,7 +209,7 @@ Winter starts on day 21, and it's where most new players die. **Stop exploring o
 - **Eat corn raw.** Cooking it halves the hunger it gives.
 - **Fish:** raw and cooked give the same stats. Cooking only makes it last longer.
 - ⚠️ **Never use more than 1 monster meat** in a dish or you'll get Monster Lasagna
-- 🐦 **Birdcage tricks:** feed it meat and get an egg. Feed it a crop and get that crop's seed. Feed it extra seeds and you might get guano.
+- 🐦 **Birdcage tricks:** feed it meat and get an egg. Raw monster meat works too, but cooked monster meat doesn't. Feed it a crop and get that crop's seed. Feed it extra seeds and you might get guano.
 
 ## 🌱 Farming (the essentials)
 - **Grow only potatoes and tomatoes.** They cover hunger, health and sanity.
@@ -198,6 +218,44 @@ Winter starts on day 21, and it's where most new players die. **Stop exploring o
 - **Keep crops happy:** talk to them and water them at every growth stage, and dig up weeds
 - **Seasons:** ❄️ potatoes only, 🌧️ both, ☀️ tomatoes only
 - **Mushroom planters** stop growing on the surface in winter. In the caves they grow all year.
+
+---
+
+## 💪 Become the Carry
+> Strong players aren't strong because of exploits. They **never run out of food or healing**, they can kite anything, and they plan a season ahead. Climb these in order. Each step is what lets you keep a teammate alive.
+
+### Milestones
+- [ ] **Days 1–10: survive alone.** No deaths to darkness, hunger or hounds. *Start here* covers it.
+- [ ] **Learn to kite.** Practise on single spiders until you can kill one without being hit. Every boss fight is this same skill, just bigger.
+- [ ] **By day 15: start the egg engine.** Feed *raw* monster meat (from spiders) to your caged bird and it lays an egg. Egg + meat + vegetable + filler in a crock pot makes pierogi (40 health).
+- [ ] **Turn monster meat into food:** 1 monster meat + 3 filler (berries, ice) makes meatballs, 62.5 hunger with no monster penalty
+- [ ] **By day 20: a spare winter kit for a teammate:** extra earmuffs and a second thermal stone
+- [ ] **By day 30: be the team's pantry.** 10 pierogi and a fridge of meatballs. Now nobody on your team starves or fights hurt.
+- [ ] **Day 30: lead the Deerclops fight.** You hold her attention and kite. Teammates hit her from the side.
+- [ ] **Let bosses work for you.** Lead an angry Bearger through a forest and his charges knock the trees down: free logs.
+- [ ] **Year two: go deeper.** The Ruins in the caves give thulecite gear, some of the best armour in the game. Bee Queen drops the bundling wrap, and food wrapped in it stops spoiling.
+
+### Carry habits (every day)
+- **Before you leave base,** carry extra for someone else: a torch, 5 food, a healing item and a pre-made telltale heart
+- **Every night, refill the crock pots** and leave the meals in a shared fridge or chest for the team
+- **In a fight, take the hits on purpose:** pull the enemy toward you and kite it, so your teammates can hit it safely
+- **Hound attack:** you lead the pack to the beefalo while your team stays with you
+- **Someone dies?** Revive them straight away, then hand them food and a healing item. A revived player has less max health.
+
+### Characters that carry (once you've beaten a winter)
+| Character | Why they're strong | The catch |
+|---|---|---|
+| **Wilson** ⭐ learn on him | Simple, and his beard keeps him warm in winter | No special power, which is why he's a good teacher |
+| **Wolfgang** | Huge damage and speed while Mighty | His Mighty meter drains over time. Refill it by lifting weights (dumbbells or the gym). Old guides say "keep his hunger high", but that's outdated. |
+| **Wickerbottom** | Books that grow a whole farm at once, put enemies to sleep or summon tentacles to fight for you | She can't sleep to restore sanity, and her books cost sanity to read |
+| **WX-78** | Eating gears heals all three of his meters. Upgrades come from circuits. | Complicated to manage, and rain hurts him |
+| **Wanda** | Her Alarming Clock hits up to 1.75× harder as she ages. The Backtrek Watch warps her back to a point she marked. | Her health is her age. The hardest character to keep alive. |
+
+### Advanced tricks (checked, but for later)
+- **Go insane on purpose** (raw green caps: −50 sanity) to fight shadow creatures for nightmare fuel. Only with armour, a weapon and cooked green caps to come back.
+- **Gunpowder** deals 200 damage per explosion, and rotten eggs help make it
+- **Lureplants on a boat** grow no eyeplants, so you can harvest their leafy meat safely
+- The **Construction Amulet** cuts crafting costs. Thulecite gear made with it can work out cheaper overall, but it's a Ruins-era trick.
 
 ---
 
