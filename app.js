@@ -244,6 +244,7 @@
     }));
 
     renderStrip(day);
+    if (beardReady) renderBeard();
 
     if (speak) {
       const first = rows[0];
@@ -252,6 +253,7 @@
   }
 
   let currentDay;
+  let beardReady = false; // the beard planner is wired up further down
   function setDay(value) {
     const day = Math.min(999, Math.max(1, Math.round(Number(value)) || 1));
     dayInput.value = day;
@@ -303,24 +305,99 @@
   });
 
   /* ---------- Nav: open chapters on jump, mark the section in view ---------- */
-  function openFromHash() {
-    const target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target && target.tagName === 'DETAILS') target.open = true;
+  // A fade at the right edge hints that the chapter nav scrolls sideways.
+  const navs = $$('.chapter-nav');
+  function fadeNav() {
+    for (const nav of navs) nav.classList.toggle('more', nav.scrollWidth > nav.clientWidth + nav.scrollLeft + 4);
   }
-  addEventListener('hashchange', openFromHash);
+  navs.forEach((nav) => nav.addEventListener('scroll', fadeNav, { passive: true }));
+
+  /* ---------- Guide tabs: First year / Wilson ---------- */
+  // Each tab owns a panel (#year, #wilson) and a nav. A link into the other panel switches tabs first.
+  const tabButtons = $$('.tab');
+  const panelOf = (name) => document.getElementById(name);
+  const navOf = (name) => document.getElementById(`nav-${name}`);
+  let currentTab = 'year';
+
+  function showTab(name, save = true) {
+    if (!panelOf(name)) name = 'year';
+    currentTab = name;
+    for (const btn of tabButtons) {
+      const on = btn.dataset.tab === name;
+      btn.setAttribute('aria-selected', String(on));
+      btn.tabIndex = on ? 0 : -1;
+      panelOf(btn.dataset.tab).hidden = !on;
+      navOf(btn.dataset.tab).hidden = !on;
+    }
+    if (save) store.set('dst-tab', name);
+    fadeNav();
+  }
+  const hashTarget = () => (location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null);
+  function goToHash() {
+    const target = hashTarget();
+    const tab = target?.closest('[data-panel]')?.dataset.panel;
+    if (tab && tab !== currentTab) showTab(tab);
+    if (target && target.tagName === 'DETAILS') target.open = true;
+    if (target && tab) target.scrollIntoView();
+  }
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      showTab(btn.dataset.tab);
+      history.replaceState(null, '', `#${btn.dataset.tab}`);
+      scrollTo({ top: 0 });
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const step = e.key === 'ArrowRight' ? 1 : -1;
+      const next = tabButtons[(tabButtons.indexOf(btn) + step + tabButtons.length) % tabButtons.length];
+      next.focus();
+      next.click();
+    });
+  });
+  addEventListener('hashchange', goToHash);
   navLinks.forEach((a) => a.addEventListener('click', () => {
     const target = document.getElementById(a.hash.slice(1));
     if (target && target.tagName === 'DETAILS') target.open = true;
   }));
-  openFromHash();
 
-  // A fade at the right edge hints that the chapter nav scrolls sideways.
-  const nav = $('.chapter-nav');
-  function fadeNav() {
-    nav.classList.toggle('more', nav.scrollWidth > nav.clientWidth + nav.scrollLeft + 4);
+  /* ---------- Wilson's beard planner ---------- */
+  // Days of growth until the short, long and magnificent beard: no skills, then Growth I, II, III.
+  const GROWTH = [[4, 8, 16], [3, 7, 15], [3, 6, 12], [2, 5, 10]];
+  const shaveInput = $('#shave-day');
+  const growthSelect = $('#beard-growth');
+  const beardOut = $('#beard-out');
+  const beardNote = $('#beard-note');
+  shaveInput.value = store.get('dst-shave', 1);
+  growthSelect.value = store.get('dst-growth', 0);
+
+  function renderBeard() {
+    const shaved = Math.max(1, Math.round(Number(shaveInput.value)) || 1);
+    const level = Number(growthSelect.value) || 0;
+    const stages = ['Short beard', 'Long beard', 'Magnificent beard'];
+    beardOut.replaceChildren(...stages.map((name, i) => {
+      const day = shaved + GROWTH[level][i];
+      const n = day - currentDay;
+      const li = document.createElement('li');
+      li.className = n >= 0 && n <= 2 ? 'soon' : '';
+      li.innerHTML = `${icon('tip')}<span class="what">${name} · day ${day}</span><span class="when">${n < 0 ? 'reached' : when(n)}</span>`;
+      return li;
+    }));
+    const summer = seasons.find((s) => s.id === 'summer');
+    const full = shaved + GROWTH[level][2];
+    beardNote.textContent = summer && currentDay <= summer.start
+      ? `Summer begins on day ${summer.start}. ${full <= summer.start ? 'Your beard is full by then, so shave that day.' : "Your beard won't be full by then. Shave that day anyway."}`
+      : '';
   }
-  nav.addEventListener('scroll', fadeNav, { passive: true });
-  fadeNav();
+  function saveBeard() {
+    store.set('dst-shave', Math.max(1, Math.round(Number(shaveInput.value)) || 1));
+    store.set('dst-growth', Number(growthSelect.value) || 0);
+    renderBeard();
+  }
+  shaveInput.addEventListener('input', saveBeard);
+  growthSelect.addEventListener('change', saveBeard);
+  $('#shave-today').addEventListener('click', () => { shaveInput.value = currentDay; saveBeard(); });
+  beardReady = true;
+  renderBeard();
 
   const byId = new Map(navLinks.map((a) => [a.hash.slice(1), a]));
   let activeLink;
@@ -374,4 +451,9 @@
     $('.title a')?.focus({ preventScroll: true });
   });
   onScroll();
+
+  // Open on the tab in the link, else the one you used last
+  const linked = hashTarget()?.closest('[data-panel]')?.dataset.panel;
+  showTab(linked || store.get('dst-tab', 'year'), false);
+  goToHash();
 })();

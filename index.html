@@ -59,7 +59,12 @@
         <h1 class="title"><a href="#top">First-Year Almanac</a> <span>Don't Starve Together</span></h1>
       </div>
 
-      <nav class="chapter-nav" aria-label="Chapters">
+      <div class="tabs" role="tablist" aria-label="Guides">
+        <button class="tab" type="button" role="tab" id="tab-year" data-tab="year" aria-controls="year" aria-selected="true">First year</button>
+        <button class="tab" type="button" role="tab" id="tab-wilson" data-tab="wilson" aria-controls="wilson" aria-selected="false">Wilson</button>
+      </div>
+
+      <nav class="chapter-nav" id="nav-year" aria-label="Chapters">
         <a href="#autumn" data-season="autumn"><svg class="ico" aria-hidden="true"><use href="#i-autumn"/></svg>Autumn</a>
         <a href="#winter" data-season="winter"><svg class="ico" aria-hidden="true"><use href="#i-winter"/></svg>Winter</a>
         <a href="#spring" data-season="spring"><svg class="ico" aria-hidden="true"><use href="#i-spring"/></svg>Spring</a>
@@ -73,6 +78,17 @@
         <a href="#basics">Basics</a>
         <a href="#recipes">Recipes</a>
         <a href="#farming">Farming</a>
+      </nav>
+      <nav class="chapter-nav" id="nav-wilson" aria-label="Wilson sections" hidden>
+        <a href="#w-overview">Overview</a>
+        <a href="#w-beard">Beard</a>
+        <a href="#w-build">The build</a>
+        <a href="#w-torch">Torch</a>
+        <a href="#w-alchemy">Alchemy</a>
+        <a href="#w-beardskills">Beard skills</a>
+        <a href="#w-affinity">Affinity</a>
+        <a href="#w-food">Food</a>
+        <a href="#w-plan">Run plan</a>
       </nav>
 
       <div class="day-ctl">
@@ -96,6 +112,7 @@
          drifts slowly as you scroll (parallax). The layer fills the viewport so its mask can
          keep it dim under the text column and let it show in the side margins. -->
     <div class="moonlayer" aria-hidden="true"><div class="moonmark"><img src="logo.webp" width="223" height="237" alt=""></div></div>
+    <div id="year" class="panel" data-panel="year" role="tabpanel" aria-labelledby="tab-year">
     <section class="strip-wrap" aria-label="Days around today">
       <p id="season-line" class="season-line"></p>
       <div class="strip-viewport">
@@ -447,7 +464,7 @@
               <h3>Still freezing? <small>check these one by one</small></h3>
               <ul class="checklist">
                 <li><label><input type="checkbox" data-key="winter.fix-character"><span><strong>Playing Willow?</strong> She handles cold worse than anyone, so either try Wilson for your first winter or use her trick. Fire can't hurt her: drop grass or logs one at a time (a stack burns as one fire), light them with her lighter and stand right in the flames. Keep away from trees and your base, and only hold the lighter when you need it, because it wears out while held.</span></label></li>
-                <li><label><input type="checkbox" data-key="winter.fix-beard"><span><strong>Playing Wilson? Don't shave in autumn.</strong> His beard keeps him warm, and a full one (16 days of growth) beats a winter hat. Shave in spring instead.</span></label></li>
+                <li><label><input type="checkbox" data-key="winter.fix-beard"><span><strong>Playing Wilson? Don't shave in autumn or winter.</strong> His beard keeps him warm, and a full one (16 days of growth) beats a winter hat. The beard skills make it warmer still and grow it faster. Shave when summer begins. <a href="#wilson">Wilson guide</a></span></label></li>
                 <li><label><input type="checkbox" data-key="winter.fix-stone"><span><strong>Is your stone still hot?</strong> A hot stone glows orange-red. Once it fades back to plain grey it does nothing, so head to a fire and reheat it.</span></label></li>
                 <li><label><input type="checkbox" data-key="winter.fix-hat"><span><strong>Earmuffs on while you walk.</strong> They share the head slot with your football helmet, so swap to the helmet only for a fight. The stone sits in your pockets and costs no slot.</span></label></li>
                 <li><label><input type="checkbox" data-key="winter.fix-fire"><span><strong>Fire going out at night?</strong> Keep logs right next to the fire pit and add one each time the flames shrink. A dying fire gives less heat.</span></label></li>
@@ -749,7 +766,7 @@
               <table>
                 <thead><tr><th>Character</th><th>Why they're strong</th><th>The catch</th></tr></thead>
                 <tbody>
-                  <tr class="star"><td><strong>Wilson</strong> <small>learn on him</small></td><td>Simple, and his beard keeps him warm in winter</td><td>No special power, which is why he's a good teacher</td></tr>
+                  <tr class="star"><td><strong>Wilson</strong> <small>learn on him</small></td><td>Beard keeps him warm, torches last twice as long and he transmutes spare rocks, gems and twigs into rarer ones</td><td>Plain stats until you spend skill points, so it pays to plan the 15. <a href="#wilson">Wilson guide</a></td></tr>
                   <tr><td><strong>Wolfgang</strong></td><td>Huge damage and speed while Mighty</td><td>His Mighty meter drains over time. Refill it by lifting weights (dumbbells or the gym). Old guides say "keep his hunger high", but that's outdated.</td></tr>
                   <tr><td><strong>Wickerbottom</strong></td><td>Books that grow a whole farm at once, put enemies to sleep or summon tentacles to fight for you</td><td>She can't sleep to restore sanity, and her books cost sanity to read</td></tr>
                   <tr><td><strong>WX-78</strong></td><td>Eating gears heals all three of his meters. Upgrades come from circuits.</td><td>Complicated to manage, and rain hurts him</td></tr>
@@ -778,7 +795,7 @@
             <ul class="notes">
               <li><strong>World:</strong> Endless while you're learning (you come back at the portal and the world is never wiped), then Survival. Caves on.</li>
               <li><strong>Mods (optional):</strong> Geometric Placement (neat building) and Craft Pot (shows crock pot recipes)</li>
-              <li><strong>Easiest characters:</strong> Wendy (her ghost sister fights for her) or Wilson (his beard keeps him warm in winter). Willow has a bodyguard too, but she struggles badly with cold. Everything here works for any character.</li>
+              <li><strong>Easiest characters:</strong> Wendy (her ghost sister fights for her) or Wilson (his beard keeps him warm in winter, and he has <a href="#wilson">his own guide</a>). Willow has a bodyguard too, but she struggles badly with cold. Everything here works for any character.</li>
             </ul>
           </div>
           <div class="block">
@@ -888,6 +905,273 @@
         </section>
 
       </div>
+    </div>
+    </div>
+
+    <!-- WILSON TAB: a character guide built from the skill-tree transcript. Checklist keys start with "wilson." -->
+    <div id="wilson" class="panel solo" data-panel="wilson" role="tabpanel" aria-label="Wilson guide" hidden>
+
+      <section class="ref first" id="w-overview">
+        <h2 class="ref-head">Wilson, the Gentleman Scientist</h2>
+        <p class="aside-note">Wilson has no flashy power. His strength is that he <strong>never freezes, never runs out of light and turns spare junk into rare materials</strong>. With the right 15 skill points he needs less gear than anyone else, and that is what "overpowered" means for him. Start with <a href="#w-build">the build</a>, then come back for the details.</p>
+
+        <div class="block">
+          <h3>Stats <small>the standard</small></h3>
+          <dl class="meters">
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#i-health"/></svg>Health</dt><dd>150</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#i-hunger"/></svg>Hunger</dt><dd>150</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#i-sanity"/></svg>Sanity</dt><dd>200</dd></div>
+          </dl>
+        </div>
+
+        <div class="block">
+          <h3>Why he gets strong</h3>
+          <ul class="notes">
+            <li><strong>Winter is solved by his face.</strong> A full beard already beats a winter hat, and the insulation skills make it better still.</li>
+            <li><strong>Light never runs out.</strong> Torches last twice as long, light a wider circle and can be thrown. Night, caves and bad moods are all easier.</li>
+            <li><strong>Junk becomes gold.</strong> Rocks turn into flint, flint into gold, gold into nitre, plus gems, marble, moon rock and more. Your stockpile problems mostly go away.</li>
+            <li><strong>A shave is a sanity potion.</strong> Every shave gives 10 sanity and beard hair you can use or transmute.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ref" id="w-beard">
+        <h2 class="ref-head">The beard</h2>
+        <p class="aside-note">Wilson's only starting power. It grows by itself, so the whole game is <strong>when to let it grow and when to shave</strong>.</p>
+
+        <div class="block">
+          <h3>Stages and warmth <small>insulation helps in winter and makes summer hotter</small></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Stage</th><th>No skills</th><th>+20%</th><th>+40%</th><th>+70%</th><th>Hair when shaved off</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Short</strong> <small>from day 4</small></td><td>15</td><td>18</td><td>21</td><td>25.5</td><td>1</td></tr>
+                <tr><td><strong>Long</strong> <small>8 days</small></td><td>45</td><td>54</td><td>63</td><td>76.5</td><td>2</td></tr>
+                <tr class="star"><td><strong>Magnificent</strong> <small>16 days</small></td><td>135</td><td>162</td><td>189</td><td>229.5</td><td>6</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Insulation columns are the three <strong>Beard Insulation</strong> skills. Shaving drops the beard one stage, gives <strong>10 sanity</strong> each time and hair as in the last column (9 hair and 30 sanity if you shave all the way down).</p>
+        </div>
+
+        <div class="block">
+          <h3>When to shave</h3>
+          <ul class="notes">
+            <li><strong>Don't shave in autumn or winter.</strong> You want the full beard when the cold comes.</li>
+            <li><strong>Shave when summer begins</strong> (or anytime you want hair or sanity). A thick beard in summer means overheating.</li>
+            <li>A beard works against some summer gear: the luxury fan with an eyebrella doesn't work while you have one.</li>
+            <li><strong>Need sanity in a hurry?</strong> Shave. Magnificent to nothing is 30 sanity in three shaves.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>Beard planner <small>works out the dates for you</small></h3>
+          <div class="planner">
+            <label>Day you last shaved <input id="shave-day" type="number" min="1" max="999" inputmode="numeric" value="1"></label>
+            <label>Beard Growth skills
+              <select id="beard-growth">
+                <option value="0">None</option>
+                <option value="1">Growth I</option>
+                <option value="2">Growth II</option>
+                <option value="3">Growth III</option>
+              </select>
+            </label>
+            <button id="shave-today" class="reset" type="button">I shaved today</button>
+          </div>
+          <ul id="beard-out" class="upcoming planner-out"></ul>
+          <p id="beard-note" class="margin-note"></p>
+        </div>
+
+        <div class="block">
+          <h3>Beard hair <small>what to do with it</small></h3>
+          <ul class="notes">
+            <li><strong>Meat effigies</strong> (a respawn point) and beard hair rugs both use it</li>
+            <li><strong>Beefalo wool:</strong> 2 beard hair makes 1 wool (Icky Transmutation II), so shaving feeds a beefalo hat</li>
+            <li><strong>Beard Hair Storage</strong> (a skill) turns the beard into extra pockets. See the skill tree below.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ref" id="w-build">
+        <h2 class="ref-head">The 15-point build</h2>
+        <p class="aside-note">Everyone earns <strong>15 Insight points over about 68 days</strong>, roughly one every four or five days. Wilson's tree has <strong>26 skills</strong>, so you can't buy everything. You can only respin the tree when you pick your character: a new world, or the celestial portal. Choose with a plan.</p>
+
+        <div class="block">
+          <h3>Gentleman Scientist <small>the recommended build, in the order to buy it</small></h3>
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-key="wilson.p1"><span><strong>Points 1–3: Beard Insulation I, II, III.</strong> Your first winter is now mostly free. Beard is 229.5 insulation at full size.</span></label></li>
+            <li><label><input type="checkbox" data-key="wilson.p4"><span><strong>Points 4–6: Beard Growth I, II, III.</strong> Beard stages come after 2, 5 and 10 days, so you can grow it out almost twice before winter and shave for sanity and hair.</span></label></li>
+            <li><label><input type="checkbox" data-key="wilson.p7"><span><strong>Points 7–9: Torch Longevity I, II, III.</strong> Torches last 150 seconds, double the normal 75.</span></label></li>
+            <li><label><input type="checkbox" data-key="wilson.p10"><span><strong>Points 10–12: Torch Range I, II, III.</strong> A bigger light circle. This is also what lets you buy Torch Toss.</span></label></li>
+            <li><label><input type="checkbox" data-key="wilson.p13"><span><strong>Point 13: Torch Toss.</strong> Right-click with a torch to throw it. It lands upright and lights the area.</span></label></li>
+            <li><label><input type="checkbox" data-key="wilson.p14"><span><strong>Point 14: Transmutation.</strong> 3 twigs into 1 log, 1 log into 2 twigs. It also opens the other alchemy columns.</span></label></li>
+            <li><label><input type="checkbox" data-key="wilson.p15"><span><strong>Point 15: your Affinity</strong> (Shadow Courtier or Lunar Innovator), once you've beaten the right boss. Until then, leave the point unspent: you can't take a spent point back.</span></label></li>
+          </ul>
+          <p>That's 3 + 3 + 3 + 3 + 1 + 1 + 1 = 15. If you'd rather have light before warmth (for example, a cave start), swap the insulation and torch groups.</p>
+        </div>
+
+        <div class="block">
+          <h3>Alchemist <small>the alternative: a resource machine</small></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Group</th><th>Points</th><th>What you get</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Beard Insulation I–III</strong></td><td>3</td><td>You still don't freeze</td></tr>
+                <tr><td><strong>Beard Growth I–III</strong></td><td>3</td><td>Fast beard, shaves for hair and sanity</td></tr>
+                <tr><td><strong>Transmutation + Ore I–III</strong></td><td>4</td><td>Infinite flint, gold, nitre, marble and moon rock from rocks</td></tr>
+                <tr><td><strong>Gems I–III</strong></td><td>3</td><td>Every gem colour, up to iridescent</td></tr>
+                <tr><td><strong>Affinity</strong></td><td>1</td><td>10% combat edge</td></tr>
+                <tr><td><strong>Icky Transmutation I</strong></td><td>1</td><td>Morsels into meat, and a fresh spoilage timer</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Total 15. You trade the torch skills for materials. Pick this when you have a base and a standing stack of rocks, flint and gems, and mostly play at home.</p>
+        </div>
+
+        <div class="block">
+          <h3>Rules to remember</h3>
+          <ul class="notes">
+            <li>The <strong>first Transmutation skill</strong> must be bought before any other alchemy column</li>
+            <li><strong>Torch Toss</strong> needs the earlier torch skills first (the video says three)</li>
+            <li><strong>Beard Hair Storage</strong> needs any three beard skills</li>
+            <li><strong>Affinity</strong> needs 12 points already spent, plus a boss kill. See below.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ref" id="w-torch">
+        <h2 class="ref-head">Torch tree</h2>
+        <div class="block">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Longevity I / II / III</strong></td><td>A torch lasts <strong>100 / 125 / 150</strong> seconds. Normal is 75.</td></tr>
+                <tr><td><strong>Range I / II / III</strong></td><td>A bigger light radius with each skill</td></tr>
+                <tr><td><strong>Torch Toss</strong></td><td>Right-click to throw a torch. It lands right side up and lights the ground around it. Useful for a lit camp at dusk, or to see where you're going in the caves.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="ref" id="w-alchemy">
+        <h2 class="ref-head">Alchemy: every recipe</h2>
+        <p class="aside-note"><strong>Turning a resource back and forth always loses some</strong>, so use it to fix a shortage, not as a loop.</p>
+
+        <div class="block">
+          <h3>Transmutation <small>the base skill, 1 point</small></h3>
+          <ul class="notes">
+            <li>3 twigs → 1 log</li>
+            <li>1 log → 2 twigs</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>Ore I, II, III <small>left column</small></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Level</th><th>Makes</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Ore I</strong></td><td>3 rocks → 1 flint · 2 flint → 1 rock</td></tr>
+                <tr><td><strong>Ore II</strong></td><td>3 flint → 1 gold nugget · 2 gold nuggets → 1 nitre</td></tr>
+                <tr><td><strong>Ore III</strong></td><td>2 cut stone → 1 marble · 1 marble → 1 cut stone · 2 marble → 1 moon rock</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>In rocks: <strong>9 rocks make a gold nugget</strong> and <strong>18 make a nitre</strong>. That keeps you in gold and nitre without a mine nearby.</p>
+        </div>
+
+        <div class="block">
+          <h3>Gems I, II, III <small>centre column</small></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Level</th><th>Makes</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Gems I</strong></td><td>2 red → 1 blue · 2 blue → 1 red · 1 red + 1 blue → 1 purple. (Purple normally needs the Prestihatitator, so this is magic without the magic.)</td></tr>
+                <tr><td><strong>Gems II</strong></td><td>3 purple → 1 orange · 3 orange → 1 yellow</td></tr>
+                <tr><td><strong>Gems III</strong></td><td>3 yellow → 1 green · 1 of every colour → 1 iridescent</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>It's expensive.</strong> Turning plain red and blue gems into one iridescent gem took 41 of each in a test. A dragonfly kill is still the cheaper source, so don't stack the points here unless you have a gem surplus.</p>
+        </div>
+
+        <div class="block">
+          <h3>Icky I, II, III <small>right column</small></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Level</th><th>Makes</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Icky I</strong></td><td>3 morsels → 1 meat · 1 meat → 2 morsels. You lose some, but it <strong>resets the spoilage timer</strong>, which saves old meat.</td></tr>
+                <tr><td><strong>Icky II</strong></td><td>2 beard hair → 1 beefalo wool · 2 beefalo wool → 1 beard hair</td></tr>
+                <tr><td><strong>Icky III</strong></td><td>6 rot → 1 manure · 2 hound teeth → 1 bone shard · 2 bone shards → 1 hound tooth</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="ref" id="w-beardskills">
+        <h2 class="ref-head">Beard skills</h2>
+        <div class="block">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Insulation I / II / III</strong></td><td>Beard warmth <strong>+20% / +40% / +70%</strong></td></tr>
+                <tr><td><strong>Growth I / II / III</strong></td><td>Short / long / magnificent come after <strong>3, 7, 15</strong> / <strong>3, 6, 12</strong> / <strong>2, 5, 10</strong> days. Normal is 4, 8, 16.</td></tr>
+                <tr><td><strong>Beard Hair Storage</strong></td><td>Needs any three beard skills. A magnificent beard holds <strong>3 extra items</strong>, mostly perishables. It doesn't slow spoiling, but <strong>meat inside is hidden from bunnymen</strong>, so they won't steal it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The beard holds food you'd otherwise lose a slot for. Just don't take the meat back out near bunnymen.</p>
+        </div>
+      </section>
+
+      <section class="ref" id="w-affinity">
+        <h2 class="ref-head">Affinity <small>pick one</small></h2>
+        <p class="aside-note"><strong>Unlock:</strong> 12 points spent on other skills, <strong>and</strong> a boss kill: the Ancient Fuel Weaver opens Shadow Courtier, the Celestial Champion opens Lunar Innovator. You can only use one of them.</p>
+
+        <div class="block">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th></th><th>Shadow Courtier</th><th>Lunar Innovator</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Combat</strong></td><td>+10% damage to <strong>lunar</strong> creatures, 10% less damage from <strong>shadow</strong> ones</td><td>+10% damage to <strong>shadow</strong> creatures, 10% less damage from <strong>lunar</strong> ones</td></tr>
+                <tr><td><strong>Crafts</strong></td><td>1 dreadstone → 2 pure horror · 3 pure horror → 1 dreadstone · 1 pure horror → 2 nightmare fuel</td><td>3 infused moon shards → 1 pure brilliance · 1 pure brilliance → 2 infused moon shards</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Which one?</strong> Pick the side of the next big fight. Going into the Ruins and Nightmare creatures: Shadow Courtier. Heading for the lunar island and the Celestial Champion: Lunar Innovator. Both are small combat edges, so don't hold up the build for it.</p>
+        </div>
+      </section>
+
+      <section class="ref" id="w-food">
+        <h2 class="ref-head">Favourite food: bacon and eggs</h2>
+        <div class="block">
+          <p class="aside-note">For anyone else it gives 75 hunger, <strong>for Wilson 90 hunger</strong>, plus <strong>20 health and 5 sanity</strong>.</p>
+          <ul class="notes">
+            <li><strong>Needs:</strong> at least 1.25 meat value, at least 2 egg items, and a filler that isn't a vegetable</li>
+            <li><strong>Example:</strong> 2 eggs + 1 meat + 1 morsel (1.5 meat). With 2 morsels instead of meat you only reach 1.0, which is too low.</li>
+            <li><strong>Careful:</strong> two monster meat and two eggs can give monster lasagna instead. Use normal meat.</li>
+            <li><strong>Eggs:</strong> the egg engine from <a href="#carry">Become the carry</a> (raw monster meat into a caged bird) is the steady supply</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ref" id="w-plan">
+        <h2 class="ref-head">How a Wilson run goes</h2>
+        <div class="block">
+          <ol class="steps">
+            <li><strong>Days 1–4:</strong> play like anyone. Light, food, a base. Your beard appears around day 4.</li>
+            <li><strong>First points:</strong> Insulation, then Growth. By the first winter you want a long or magnificent beard, so check the planner before you shave.</li>
+            <li><strong>Winter:</strong> beard plus a <a href="#start">thermal stone</a> and a campfire. Don't buy extra winter clothing until you know you need it.</li>
+            <li><strong>Summer:</strong> shave at the start. Spend the hair on a beefalo hat or an effigy.</li>
+            <li><strong>After you've killed a boss:</strong> take your Affinity and move into <a href="#carry">carry mode</a>: food, healing and light for the whole team.</li>
+          </ol>
+        </div>
+      </section>
     </div>
 
     <footer class="colophon">

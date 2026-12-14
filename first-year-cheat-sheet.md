@@ -245,7 +245,7 @@ Winter starts on day 21, and it's where most new players die. **Stop exploring o
 ### Characters that carry (once you've beaten a winter)
 | Character | Why they're strong | The catch |
 |---|---|---|
-| **Wilson** ⭐ learn on him | Simple, and his beard keeps him warm in winter | No special power, which is why he's a good teacher |
+| **Wilson** ⭐ learn on him | Beard keeps him warm, torches last twice as long and he transmutes spare rocks, gems and twigs into rarer ones | Plain stats until you spend skill points, so it pays to plan the 15 |
 | **Wolfgang** | Huge damage and speed while Mighty | His Mighty meter drains over time. Refill it by lifting weights (dumbbells or the gym). Old guides say "keep his hunger high", but that's outdated. |
 | **Wickerbottom** | Books that grow a whole farm at once, put enemies to sleep or summon tentacles to fight for you | She can't sleep to restore sanity, and her books cost sanity to read |
 | **WX-78** | Eating gears heals all three of his meters. Upgrades come from circuits. | Complicated to manage, and rain hurts him |
@@ -368,7 +368,7 @@ Winter starts on day 21, and it's where most new players die. **Stop exploring o
 
 ### Still freezing? (check these one by one)
 - [ ] **Playing Willow?** She handles cold worse than anyone, so either try Wilson for your first winter or use her trick. Fire can't hurt her: drop grass or logs one at a time (a stack burns as one fire), light them with her lighter and stand right in the flames. Keep away from trees and your base, and only hold the lighter when you need it, because it wears out while held.
-- [ ] **Playing Wilson? Don't shave in autumn.** His beard keeps him warm, and a full one (16 days of growth) beats a winter hat. Shave in spring instead.
+- [ ] **Playing Wilson? Don't shave in autumn or winter.** His beard keeps him warm, and a full one (16 days of growth) beats a winter hat. The beard skills make it warmer still and grow it faster. Shave when summer begins.
 - [ ] **Is your stone still hot?** A hot stone glows orange-red. Once it fades back to plain grey it does nothing, so head to a fire and reheat it.
 - [ ] **Earmuffs on while you walk.** They share the head slot with your football helmet, so swap to the helmet only for a fight. The stone sits in your pockets and costs no slot.
 - [ ] **Fire going out at night?** Keep logs right next to the fire pit and add one each time the flames shrink. A dying fire gives less heat.
